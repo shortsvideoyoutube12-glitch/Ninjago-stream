@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NINJAGO STREAM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial}
+header{background:#080808;padding:22px 6%;display:flex;
+justify-content:space-between;align-items:center}
+.logo{color:#e50914;font-size:26px;font-weight:bold}
+.hero{padding:65px 6%;background:linear-gradient(90deg,#111,#361010)}
+.hero h1{font-size:42px;margin-bottom:10px}
+main{padding:25px 6%}
+select,button{padding:12px;border:0;border-radius:6px;
+background:#e50914;color:white;font-weight:bold;cursor:pointer}
+select{margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:15px}
+.card{background:#202020;border-radius:9px;overflow:hidden}
+.thumb{height:100px;background:linear-gradient(135deg,#a40000,#222);
+display:flex;align-items:center;justify-content:center;font-size:30px}
+.card h3{padding:0 12px}
+.card p{padding:0 12px;color:#bbb}
+.card button{margin:0 12px 15px}
+footer{text-align:center;padding:30px;color:#888}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NINJAGO STREAM</div>
+<div>⚡</div>
+</header>
+
+<section class="hero">
+<h1>NINJAGO</h1>
+<p>Świat ninja. Wszystkie sezony w jednym miejscu.</p>
+</section>
+
+<main>
+<h2>Wybierz sezon</h2>
+<select id="season" onchange="showEpisodes()">
+<option value="1">Sezon 1</option>
+<option value="2">Sezon 2</option>
+<option value="3">Sezon 3</option>
+<option value="4">Sezon 4</option>
+<option value="5">Sezon 5</option>
+<option value="6">Sezon 6</option>
+<option value="7">Sezon 7</option>
+<option value="8">Sezon 8</option>
+<option value="9">Sezon 9</option>
+<option value="10">Sezon 10</option>
+</select>
+
+<h2 id="heading">Sezon 1</h2>
+<div class="grid" id="episodes"></div>
+</main>
+
+<footer>Fanowska strona Ninjago • Nieoficjalna</footer>
+
+<script>
+function showEpisodes(){
+ const season=document.getElementById("season").value;
+ document.getElementById("heading").textContent="Sezon "+season;
+ const grid=document.getElementById("episodes");
+ grid.innerHTML="";
+ for(let i=1;i<=10;i++){
+  grid.innerHTML+=`
+  <div class="card">
+   <div class="thumb">🥷</div>
+   <h3>Odcinek ${i}</h3>
+   <p>Sezon ${season}</p>
+   <button onclick="alert('Dodaj tutaj legalny link do odcinka')">
+   Oglądaj
+   </button>
+  </div>`;
+ }
+}
+showEpisodes();
+</script>
+</body>
+</html>
