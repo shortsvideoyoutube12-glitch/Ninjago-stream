@@ -7,372 +7,259 @@
 <title>Ninjago.Watch</title>
 
 <style>
-:root {
-  --bg:#070b16;
-  --panel:rgba(255,255,255,.075);
-  --text:#f4f7ff;
-  --muted:#a8b2c8;
-  --accent:#60a5fa;
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+background:#070b15;
+color:#fff;
 }
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:radial-gradient(circle at top,#17294b,var(--bg) 60%);
-  color:var(--text);
-  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
-  min-height:100vh;
+header{
+position:sticky;
+top:10px;
+margin:10px;
+padding:15px;
+border-radius:20px;
+background:rgba(25,35,55,.85);
+border:1px solid #ffffff20;
+backdrop-filter:blur(20px);
+display:flex;
+align-items:center;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:12px;
+z-index:10;
 }
-
-header {
-  position:sticky;
-  top:12px;
-  z-index:10;
-  margin:12px auto;
-  width:calc(100% - 24px);
-  max-width:1250px;
-  padding:13px 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  border:1px solid rgba(255,255,255,.13);
-  border-radius:24px;
-  background:rgba(15,22,39,.65);
-  backdrop-filter:blur(25px);
-  -webkit-backdrop-filter:blur(25px);
-  box-shadow:0 10px 40px #0005;
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#60a5fa}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+button{
+border:0;
+padding:11px 15px;
+border-radius:12px;
+background:#ffffff12;
+color:white;
+cursor:pointer;
 }
-
-.logo {
-  font-size:21px;
-  font-weight:900;
-  letter-spacing:-1px;
+button:hover{background:#2563eb}
+main{max-width:1100px;margin:auto;padding:20px}
+.hero{
+padding:40px 25px;
+border-radius:25px;
+background:linear-gradient(135deg,#10264d,#07101f);
+border:1px solid #ffffff15;
 }
-.logo span { color:#60a5fa; }
-
-nav {
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
+.hero h1{font-size:clamp(35px,7vw,65px);margin:10px 0}
+.hero p{color:#b9c7df;line-height:1.6}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
 }
-
-button {
-  cursor:pointer;
-  border:0;
-  color:white;
-  background:rgba(255,255,255,.08);
-  padding:11px 16px;
-  border-radius:14px;
-  font-weight:600;
-  transition:.2s;
+.card{
+background:#111b2d;
+border:1px solid #ffffff12;
+border-radius:20px;
+padding:22px;
 }
-
-button:hover {
-  background:rgba(96,165,250,.25);
-  transform:translateY(-1px);
+.card p{color:#aab8d0}
+.tag{color:#60a5fa;font-size:12px;font-weight:bold}
+h2{margin-top:35px}
+input{
+width:100%;
+padding:14px;
+border-radius:12px;
+border:1px solid #ffffff20;
+background:#111b2d;
+color:white;
+margin:15px 0;
 }
-
-main {
-  max-width:1250px;
-  margin:auto;
-  padding:20px;
-}
-
-.hero {
-  min-height:340px;
-  border-radius:30px;
-  padding:40px;
-  display:flex;
-  flex-direction:column;
-  justify-content:end;
-  background:
-    linear-gradient(90deg,#050914ee,#05091455),
-    url("https://www.lego.com/cdn/cs/set/assets/blt8f3d9b8a5d6e5f42/Ninjago_Hero.jpg");
-  background-size:cover;
-  background-position:center;
-  border:1px solid #ffffff20;
-  overflow:hidden;
-}
-
-.hero h1 {
-  font-size:clamp(35px,6vw,65px);
-  margin:0;
-  letter-spacing:-2px;
-}
-
-.hero p {
-  color:#d5def1;
-  max-width:600px;
-  line-height:1.6;
-}
-
-.section-title {
-  margin:35px 0 16px;
-  font-size:25px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:18px;
-}
-
-.card {
-  padding:23px;
-  border-radius:23px;
-  background:var(--panel);
-  border:1px solid #ffffff12;
-  backdrop-filter:blur(15px);
-  min-height:150px;
-  transition:.2s;
-}
-
-.card:hover {
-  transform:translateY(-4px);
-  border-color:#60a5fa66;
-}
-
-.card h3 { margin-top:5px; }
-.card p { color:var(--muted); line-height:1.5; }
-
-.tag {
-  display:inline-block;
-  color:#93c5fd;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:1px;
-}
-
-.search {
-  width:100%;
-  margin:20px 0;
-  padding:15px 18px;
-  color:white;
-  background:rgba(255,255,255,.07);
-  border:1px solid #ffffff20;
-  border-radius:17px;
-  outline:none;
-  font-size:16px;
-}
-
-.hidden { display:none!important; }
-
-footer {
-  text-align:center;
-  padding:40px 20px;
-  color:#7f8aa4;
-  font-size:13px;
-}
-
-@media(max-width:650px) {
-  header { flex-direction:column; }
-  .hero { padding:25px; min-height:280px; }
-  nav { justify-content:center; }
-  main { padding:13px; }
-}
+.hidden{display:none}
+footer{text-align:center;color:#718096;padding:35px}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">NINJAGO<span>.WATCH</span></div>
-  <nav>
-    <button onclick="showPage('home')">Home</button>
-    <button onclick="showPage('series')">Series</button>
-    <button onclick="showPage('account')">Account</button>
-    <button onclick="showPage('settings')">Settings</button>
-  </nav>
+<div class="logo">NINJAGO<span>.WATCH</span></div>
+<nav>
+<button onclick="page('home')">Home</button>
+<button onclick="page('series')">Series</button>
+<button onclick="page('account')">Account</button>
+<button onclick="page('settings')">Settings</button>
+</nav>
 </header>
 
 <main>
 
 <section id="home">
-  <div class="hero">
-    <span class="tag">THE NINJAGO UNIVERSE</span>
-    <h1>Masters of Spinjitzu.</h1>
-    <p>Explore legendary seasons, discover characters and browse the world of Ninjago.</p>
-    <div>
-      <button onclick="showPage('series')">Explore Series →</button>
-      <button onclick="official()">Official LEGO</button>
-    </div>
-  </div>
+<div class="hero">
+<div class="tag">WELCOME TO THE NINJAGO UNIVERSE</div>
+<h1>Become a Ninja.</h1>
+<p>Explore legendary adventures, seasons and the world of Ninjago.</p>
+<button onclick="page('series')">Explore Series →</button>
+</div>
 
-  <h2 class="section-title">Featured Collections</h2>
-  <div class="grid">
-    <div class="card">
-      <span class="tag">CLASSIC</span>
-      <h3>Seasons 1–10</h3>
-      <p>The original adventures of the ninja.</p>
-      <button onclick="openCollection('classic')">Explore</button>
-    </div>
-
-    <div class="card">
-      <span class="tag">NEXT ERA</span>
-      <h3>Seasons 11–16</h3>
-      <p>New challenges, realms and enemies.</p>
-      <button onclick="openCollection('later')">Explore</button>
-    </div>
-
-    <div class="card">
-      <span class="tag">NEW GENERATION</span>
-      <h3>Dragons Rising</h3>
-      <p>A new generation enters the merged realms.</p>
-      <button onclick="openCollection('rising')">Explore</button>
-    </div>
-  </div>
+<h2>Featured Collections</h2>
+<div class="grid">
+<div class="card">
+<div class="tag">CLASSIC ERA</div>
+<h3>Seasons 1–10</h3>
+<p>The original ninja adventures.</p>
+<button onclick="collection('classic')">Explore</button>
+</div>
+<div class="card">
+<div class="tag">NEXT ERA</div>
+<h3>Seasons 11–16</h3>
+<p>Discover new challenges.</p>
+<button onclick="collection('later')">Explore</button>
+</div>
+<div class="card">
+<div class="tag">NEW GENERATION</div>
+<h3>Dragons Rising</h3>
+<p>Explore the merged realms.</p>
+<button onclick="collection('rising')">Explore</button>
+</div>
+</div>
 </section>
 
 <section id="series" class="hidden">
-  <h1>Series Library</h1>
-  <p style="color:var(--muted)">Choose a collection to browse.</p>
-  <div class="grid">
-    <div class="card"><h3>Seasons 1–10</h3><button onclick="openCollection('classic')">Open</button></div>
-    <div class="card"><h3>Seasons 11–16</h3><button onclick="openCollection('later')">Open</button></div>
-    <div class="card"><h3>Dragons Rising</h3><button onclick="openCollection('rising')">Open</button></div>
-  </div>
+<h1>Series Library</h1>
+<input id="search" placeholder="Search collections..." oninput="searchCollections()">
+<div id="collections" class="grid">
+<div class="card searchable"><h3>Seasons 1–10</h3><button onclick="collection('classic')">Open</button></div>
+<div class="card searchable"><h3>Seasons 11–16</h3><button onclick="collection('later')">Open</button></div>
+<div class="card searchable"><h3>Dragons Rising</h3><button onclick="collection('rising')">Open</button></div>
+</div>
 </section>
 
 <section id="library" class="hidden">
-  <button onclick="showPage('series')">← Back to collections</button>
-  <h1 id="collectionTitle"></h1>
-  <div id="seasonGrid" class="grid"></div>
+<button onclick="page('series')">← Back</button>
+<h1 id="libraryTitle">Seasons</h1>
+<div id="seasonList" class="grid"></div>
 </section>
 
 <section id="episodes" class="hidden">
-  <button onclick="showPage('library')">← Back to seasons</button>
-  <h1 id="episodeTitle"></h1>
-  <p style="color:var(--muted)">Episode guide</p>
-  <div id="episodeGrid" class="grid"></div>
+<button onclick="page('library')">← Back to Seasons</button>
+<h1 id="episodeTitle">Episodes</h1>
+<div id="episodeList" class="grid"></div>
 </section>
 
 <section id="account" class="hidden">
-  <h1>Your Account</h1>
-  <div class="card">
-    <span class="tag">LOCAL DEMO PROFILE</span>
-    <h2 id="profileName">Guest Ninja</h2>
-    <p>This demo profile is stored in your browser only.</p>
-    <input class="search" id="username" placeholder="Enter a display name">
-    <button onclick="saveProfile()">Save Profile</button>
-  </div>
+<h1>Account</h1>
+<div class="card">
+<div class="tag">LOCAL DEMO PROFILE</div>
+<h2 id="profile">Guest Ninja</h2>
+<input id="nameInput" placeholder="Your display name">
+<button onclick="saveName()">Save Profile</button>
+<p>Your profile is stored locally in this browser.</p>
+</div>
 </section>
 
 <section id="settings" class="hidden">
-  <h1>Settings</h1>
-  <div class="card">
-    <h3>Appearance</h3>
-    <p>Switch between dark and lighter backgrounds.</p>
-    <button onclick="toggleTheme()">Toggle Theme</button>
-  </div>
-  <div class="card" style="margin-top:15px">
-    <h3>About</h3>
-    <p>Ninjago.Watch — fan-made interface concept.</p>
-  </div>
+<h1>Settings</h1>
+<div class="card">
+<h3>Appearance</h3>
+<button onclick="theme()">Toggle Light / Dark Theme</button>
+</div>
+<div class="card">
+<h3>About</h3>
+<p>Ninjago.Watch fan interface concept.</p>
+</div>
 </section>
 
 </main>
 
-<footer>
-  Ninjago.Watch · Fan-made project · Not affiliated with LEGO
-</footer>
+<footer>Ninjago.Watch · Fan project</footer>
 
 <script>
-const pages = ["home","series","library","episodes","account","settings"];
+var pages=["home","series","library","episodes","account","settings"];
+var activeCollection="classic";
 
-function showPage(page) {
-  pages.forEach(p => document.getElementById(p).classList.add("hidden"));
-  document.getElementById(page).classList.remove("hidden");
-  window.scrollTo({top:0,behavior:"smooth"});
+function page(id){
+pages.forEach(function(p){
+document.getElementById(p).classList.add("hidden");
+});
+document.getElementById(id).classList.remove("hidden");
+window.scrollTo(0,0);
 }
 
-const collections = {
-  classic: {
-    title:"Seasons 1–10",
-    seasons:Array.from({length:10},(_,i)=>i+1)
-  },
-  later: {
-    title:"Seasons 11–16",
-    seasons:Array.from({length:6},(_,i)=>i+11)
-  },
-  rising: {
-    title:"Dragons Rising",
-    seasons:[1,2,3]
-  }
+function collection(type){
+activeCollection=type;
+var seasons=[];
+var title="";
+
+if(type==="classic"){
+title="Seasons 1–10";
+for(var i=1;i<=10;i++)seasons.push(i);
+}
+if(type==="later"){
+title="Seasons 11–16";
+for(var i=11;i<=16;i++)seasons.push(i);
+}
+if(type==="rising"){
+title="Dragons Rising";
+for(var i=1;i<=3;i++)seasons.push(i);
+}
+
+document.getElementById("libraryTitle").textContent=title;
+var list=document.getElementById("seasonList");
+list.innerHTML="";
+
+seasons.forEach(function(s){
+var card=document.createElement("div");
+card.className="card";
+card.innerHTML="<div class='tag'>SEASON</div><h3>Season "+s+"</h3><button>View Episodes</button>";
+card.querySelector("button").onclick=function(){episodes(s);};
+list.appendChild(card);
+});
+page("library");
+}
+
+function episodes(season){
+document.getElementById("episodeTitle").textContent="Season "+season;
+var list=document.getElementById("episodeList");
+list.innerHTML="";
+
+for(var i=1;i<=10;i++){
+var card=document.createElement("div");
+card.className="card";
+card.innerHTML="<div class='tag'>EPISODE "+i+"</div><h3>Episode "+i+"</h3><p>Episode guide entry</p><button>Official Sources</button>";
+card.querySelector("button").onclick=function(){
+window.open("https://kids.lego.com/en-us/ninjago","_blank");
 };
-
-let currentCollection = "classic";
-
-function openCollection(key) {
-  currentCollection = key;
-  const data = collections[key];
-  document.getElementById("collectionTitle").textContent=data.title;
-  const grid=document.getElementById("seasonGrid");
-  grid.innerHTML="";
-
-  data.seasons.forEach(season=>{
-    const card=document.createElement("div");
-    card.className="card";
-    card.innerHTML=`
-      <span class="tag">SEASON</span>
-      <h3>${key==="rising"?"Dragons Rising ":""}Season ${season}</h3>
-      <p>Explore season episode guide.</p>
-      <button>View Episodes</button>`;
-    card.querySelector("button").onclick=()=>openSeason(season);
-    grid.appendChild(card);
-  });
-
-  showPage("library");
+list.appendChild(card);
+}
+page("episodes");
 }
 
-function openSeason(season) {
-  document.getElementById("episodeTitle").textContent=
-    (currentCollection==="rising"?"Dragons Rising — ":"")+"Season "+season;
-
-  const grid=document.getElementById("episodeGrid");
-  grid.innerHTML="";
-
-  for(let i=1;i<=10;i++) {
-    const card=document.createElement("div");
-    card.className="card";
-    card.innerHTML=`
-      <span class="tag">EPISODE ${i}</span>
-      <h3>Episode ${i}</h3>
-      <p>Episode guide entry</p>
-      <button>Find Official Video</button>`;
-    card.querySelector("button").onclick=official;
-    grid.appendChild(card);
-  }
-
-  showPage("episodes");
+function searchCollections(){
+var value=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".searchable").forEach(function(card){
+card.style.display=card.textContent.toLowerCase().includes(value)?"block":"none";
+});
 }
 
-function saveProfile() {
-  const name=document.getElementById("username").value.trim();
-  if(!name) return;
-  localStorage.setItem("ninjagoDemoName",name);
-  document.getElementById("profileName").textContent=name;
+function saveName(){
+var value=document.getElementById("nameInput").value.trim();
+if(value==="")return;
+localStorage.setItem("ninjagoName",value);
+document.getElementById("profile").textContent=value;
 }
 
-function toggleTheme() {
-  if(document.body.dataset.light) {
-    delete document.body.dataset.light;
-    document.body.style.background="";
-    document.body.style.color="";
-  } else {
-    document.body.dataset.light="true";
-    document.body.style.background="#eaf1ff";
-    document.body.style.color="#101828";
-  }
+function theme(){
+if(document.body.style.backgroundColor==="white"){
+document.body.style.backgroundColor="#070b15";
+document.body.style.color="white";
+}else{
+document.body.style.backgroundColor="white";
+document.body.style.color="#111";
+}
 }
 
-function official() {
-  window.open("https://kids.lego.com/en-us/ninjago","_blank");
-}
-
-const saved=localStorage.getItem("ninjagoDemoName");
-if(saved) document.getElementById("profileName").textContent=saved;
+var saved=localStorage.getItem("ninjagoName");
+if(saved)document.getElementById("profile").textContent=saved;
 </script>
 
 </body>
