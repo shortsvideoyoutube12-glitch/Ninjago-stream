@@ -5,251 +5,242 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080c18">
-<title>NinjagoWatch V0.3</title>
+<title>NinjagoWatch V0.5</title>
 
 <style>
 :root{
- --bg:#070b16;
- --text:#f7f9ff;
- --muted:#a5b1ca;
- --blue:#51cfff;
- --purple:#9b7aff;
+ --bg:#080b16;--text:#f7f9ff;--muted:#a5b1ca;
+ --blue:#65dcff;--purple:#a58aff;
  --glass:rgba(255,255,255,.075);
- --glass-border:rgba(255,255,255,.25);
+ --line:rgba(255,255,255,.22);
 }
 *{box-sizing:border-box}
-html{background:var(--bg);min-height:100%}
+html{background:var(--bg);scroll-behavior:smooth}
 body{
  margin:0;color:var(--text);
  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  background:
- radial-gradient(ellipse at 10% 0%,#174b8b88,transparent 35%),
- radial-gradient(ellipse at 90% 15%,#722f9a66,transparent 32%),
- radial-gradient(ellipse at 50% 100%,#145b7960,transparent 40%),var(--bg);
+ radial-gradient(ellipse at 10% 0%,#174b8b77,transparent 35%),
+ radial-gradient(ellipse at 90% 15%,#722f9a55,transparent 32%),
+ var(--bg);
  min-height:100vh;min-height:100dvh;
  padding-bottom:calc(120px + env(safe-area-inset-bottom));
  overflow-x:hidden;
  transition:background .3s,color .3s;
 }
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
- background:radial-gradient(circle at 20% 30%,#3dbbff0b,transparent 35%),
- radial-gradient(circle at 80% 60%,#bb68ff10,transparent 35%);
-}
 body.light{
- --bg:#eaf1ff;--text:#17233b;--muted:#60718e;
- --glass:rgba(255,255,255,.45);--glass-border:rgba(255,255,255,.75);
- background:
- radial-gradient(ellipse at 10% 0%,#8bcaff77,transparent 35%),
- radial-gradient(ellipse at 90% 15%,#d5a5ff77,transparent 32%),#eaf1ff;
+ --bg:#edf2ff;--text:#17233b;--muted:#63718c;
+ --glass:rgba(255,255,255,.55);--line:#ffffffb8;
+ background:radial-gradient(ellipse at 10% 0%,#8bcaff77,transparent 35%),
+ radial-gradient(ellipse at 90% 15%,#d5a5ff66,transparent 32%),#edf2ff;
 }
-body.light .glass,
-body.light .profile-card,
-body.light .detail,
-body.light .settings-panel,
-body.light .top-island,
-body.light .bottom{color:#17233b}
-body.light .nav{color:#435675}
+body.blind{
+ --bg:#000;--text:#fff;--muted:#c5c5c5;
+ --glass:#111;--line:#444;
+ background:#000!important;
+ filter:grayscale(1);
+}
+body.light .glass,body.light .panel,body.light .top-island,
+body.light .bottom,body.light .season-card{color:#17233b}
+body.light input,body.light select{color:#17233b;background:#ffffffa8}
+body.light .nav{color:#52617d}
 body.light .nav.active{color:#087fb4}
-body.light input,body.light select{
- color:#17233b;background:#ffffffa8;
-}
 body.light .secondary{color:#17233b}
-body.light .profile-card p,
-body.light .detail p,
-body.light .settings-panel p{color:#60718e}
-body.light .hero p{color:#e4edff}
-body.light .season-bottom{background:linear-gradient(transparent,#060916dd 55%,#060916f5)}
-body.light .season-bottom h3,body.light .season-bottom p{color:white}
+body.light .season-info{background:linear-gradient(transparent,#ffffffef)}
+body.light .season-info p{color:#596a85}
 
-/* TRANSPARENT LIQUID GLASS */
 header{
- position:sticky;top:calc(env(safe-area-inset-top) + 9px);
+ position:sticky;top:calc(env(safe-area-inset-top) + 10px);
  z-index:100;width:min(650px,calc(100% - 22px));margin:0 auto;
 }
 .top-island{
- position:relative;display:flex;align-items:center;justify-content:space-between;
- gap:14px;padding:10px 14px 10px 22px;min-height:70px;border-radius:38px;
- overflow:hidden;
- background:linear-gradient(125deg,rgba(255,255,255,.17),rgba(255,255,255,.025) 45%,rgba(115,190,255,.09)),rgba(15,22,42,.20);
- border:1px solid rgba(255,255,255,.32);
- backdrop-filter:blur(48px) saturate(230%) brightness(1.13);
- -webkit-backdrop-filter:blur(48px) saturate(230%) brightness(1.13);
- box-shadow:0 12px 45px #0004,inset 0 1px 1px #ffffff90,inset 0 -1px 1px #ffffff18,0 0 25px #65cfff10;
+ position:relative;display:flex;align-items:center;justify-content:center;
+ min-height:65px;padding:13px 22px;border-radius:38px;overflow:hidden;
+ background:linear-gradient(125deg,#ffffff22,#ffffff04 45%,#80baff15),rgba(15,22,42,.35);
+ border:1px solid #ffffff36;
+ backdrop-filter:blur(48px) saturate(230%);
+ -webkit-backdrop-filter:blur(48px) saturate(230%);
+ box-shadow:0 12px 45px #0004,inset 0 1px 1px #ffffff90,inset 0 -1px #ffffff18;
 }
-.top-island:before,.bottom:before{
- content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
- background:linear-gradient(115deg,#ffffff30,transparent 25%,transparent 68%,#ffffff12),radial-gradient(ellipse at 18% 0%,#ffffff19,transparent 55%);
+.top-island:before{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(115deg,#ffffff22,transparent 30%,transparent 70%,#ffffff12);
 }
-.top-island:after{
- content:"";position:absolute;left:12%;right:12%;top:0;height:1px;
- background:linear-gradient(90deg,transparent,#ffffffcc,transparent);
-}
-.logo{position:relative;z-index:2;font-size:clamp(20px,5vw,26px);font-weight:950;letter-spacing:-1.3px;white-space:nowrap}
+.logo{position:relative;font-size:clamp(23px,6vw,29px);font-weight:950;letter-spacing:-1.5px}
 .watch{background:linear-gradient(120deg,#66e6ff,#9ab9ff,#d6a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.avatar{
- position:relative;z-index:2;flex-shrink:0;width:49px;height:49px;border-radius:50%;
- padding:3px;cursor:pointer;display:grid;place-items:center;
- background:linear-gradient(135deg,#fff,#7ce8ff 28%,#a28aff 65%,#ff91d2);
- box-shadow:0 0 22px #65cfff55,0 5px 18px #0005;
-}
-.avatar-inner{
- width:100%;height:100%;border-radius:50%;display:grid;place-items:center;
- overflow:hidden;background:linear-gradient(145deg,#193a69,#17142e 55%,#542d78);
- border:1px solid #ffffff75;font-size:25px;
-}
-main{max-width:1300px;margin:auto;padding:28px 5%}
+
+main{max-width:1250px;margin:auto;padding:28px 5%}
 .page{display:none}
 .page.active{display:block;animation:enter .3s ease}
-@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-button{border:0;border-radius:16px;padding:13px 18px;font-weight:800;cursor:pointer;transition:.2s;font-size:14px}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+button{border:0;border-radius:16px;padding:13px 17px;font-weight:800;cursor:pointer;transition:.2s;font-size:14px}
 button:active{transform:scale(.96)}
 .primary{background:linear-gradient(120deg,#65e7ff,#82baff 55%,#c3a2ff);color:#091324;box-shadow:0 7px 25px #56cfff30,inset 0 1px #ffffffc9}
-.secondary{color:white;background:linear-gradient(135deg,#ffffff20,#ffffff05);border:1px solid #ffffff50;backdrop-filter:blur(20px);box-shadow:inset 0 1px #ffffff40,0 8px 25px #0002}
-.heading{display:flex;align-items:center;justify-content:space-between;margin:32px 0 17px}
-.heading h2{margin:0;font-size:22px;letter-spacing:-.5px}
-.heading button{background:transparent;color:var(--blue)}
+.secondary{color:white;background:linear-gradient(135deg,#ffffff20,#ffffff05);border:1px solid #ffffff50;backdrop-filter:blur(20px)}
+.heading{display:flex;align-items:center;justify-content:space-between;margin:28px 0 17px}
+.heading h2{margin:0;font-size:23px;letter-spacing:-.6px}
+.muted{color:var(--muted)}
+.glass,.panel{
+ border:1px solid var(--line);
+ background:linear-gradient(135deg,#ffffff15,#ffffff03),var(--glass);
+ backdrop-filter:blur(35px) saturate(180%);
+ -webkit-backdrop-filter:blur(35px) saturate(180%);
+ box-shadow:inset 0 1px #ffffff45,0 15px 40px #0002;
+ border-radius:27px;padding:22px;
+}
 .hero{
- min-height:420px;border-radius:34px;padding:clamp(25px,6vw,55px);
- display:flex;align-items:end;position:relative;overflow:hidden;border:1px solid #ffffff55;
- background:radial-gradient(ellipse at 75% 25%,#69e7ff66,transparent 25%),radial-gradient(ellipse at 85% 85%,#a56aff88,transparent 35%),radial-gradient(ellipse at 20% 100%,#ff6ab455,transparent 38%),linear-gradient(125deg,#10294e,#14152d 50%,#321b4b);
- box-shadow:0 25px 90px #0006,inset 0 1px #ffffff99;
+ position:relative;overflow:hidden;border-radius:32px;padding:clamp(22px,5vw,45px);
+ min-height:350px;border:1px solid #ffffff45;
+ background:radial-gradient(circle at 85% 20%,#70e7ff66,transparent 25%),
+ radial-gradient(circle at 80% 90%,#a56aff88,transparent 38%),
+ linear-gradient(125deg,#10294e,#14152d 50%,#321b4b);
+ box-shadow:0 25px 80px #0005,inset 0 1px #ffffff80;
 }
-.hero:before{content:"忍";position:absolute;right:5%;top:-90px;font-size:clamp(220px,40vw,420px);font-weight:950;color:#ffffff0b}
+.hero:after{
+ content:"忍";position:absolute;right:2%;top:-65px;font-size:clamp(180px,40vw,360px);
+ font-weight:950;color:#ffffff0b;pointer-events:none;
+}
 .hero-content{position:relative;z-index:2;max-width:650px}
-.eyebrow{display:inline-flex;font-size:11px;letter-spacing:3px;font-weight:900;color:#8ceaff;border:1px solid #a9edff66;border-radius:30px;padding:9px 14px;background:#ffffff13;backdrop-filter:blur(20px)}
-.hero h1{font-size:clamp(43px,8vw,82px);line-height:.98;margin:22px 0 16px;letter-spacing:-3px}
-.hero p{color:#d6e2f6;font-size:16px;line-height:1.7;max-width:510px}
-.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
-.message,.glass{
- border:1px solid var(--glass-border);
- background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.025)),var(--glass);
- backdrop-filter:blur(35px) saturate(190%);
- -webkit-backdrop-filter:blur(35px) saturate(190%);
- box-shadow:inset 0 1px #ffffff50,0 15px 40px #0002;
- border-radius:25px;padding:22px;
+.eyebrow{display:inline-flex;font-size:10px;letter-spacing:3px;font-weight:900;color:#8ceaff;border:1px solid #a9edff66;border-radius:30px;padding:9px 13px;background:#ffffff13}
+.hero h1{font-size:clamp(40px,8vw,75px);line-height:.98;margin:20px 0 13px;letter-spacing:-3px}
+.hero p{color:#d6e2f6;line-height:1.7;max-width:510px}
+.hero-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.countdown{
+ margin-top:18px;border-radius:28px;padding:22px;
+ background:linear-gradient(135deg,#ffffff18,#ffffff05);
+ border:1px solid #ffffff35;backdrop-filter:blur(25px);
 }
-.message p{color:var(--muted);line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.season-card{
- position:relative;min-height:255px;border-radius:26px;overflow:hidden;cursor:pointer;isolation:isolate;
- background:radial-gradient(circle at 75% 20%,var(--glow),transparent 40%),linear-gradient(145deg,var(--c1),var(--c2));
- border:1px solid #ffffff55;box-shadow:0 14px 35px #0004,inset 0 1px #ffffff88;
- transition:.25s;
+.countdown-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.countdown-head strong{font-size:14px}
+.countdown-head span{font-size:11px;color:#8ceaff;letter-spacing:1px}
+.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.time-box{text-align:center;border-radius:18px;padding:16px 5px;background:#ffffff0c;border:1px solid #ffffff20}
+.time-box strong{font-size:clamp(23px,6vw,35px);display:block;font-variant-numeric:tabular-nums}
+.time-box span{font-size:10px;letter-spacing:1px;color:#aab8d2}
+.home-feature{
+ display:grid;grid-template-columns:1.1fr .9fr;gap:15px;margin-top:18px;
 }
-.season-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px #0005,0 0 25px var(--glow)}
-.season-number{position:absolute;top:17px;left:18px;z-index:3;font-size:10px;font-weight:900;letter-spacing:2px;padding:8px 11px;border-radius:30px;background:#ffffff20;border:1px solid #ffffff55;backdrop-filter:blur(22px)}
-.season-art{position:absolute;inset:0;display:grid;place-items:center;font-size:110px;font-weight:950;color:#ffffff19;transform:rotate(-8deg)}
-.season-art:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;border:1px solid #ffffff35;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff05,0 0 60px var(--glow)}
-.season-bottom{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:25px 19px 19px;background:linear-gradient(transparent,#060916dd 55%,#060916f5)}
-.season-bottom h3{margin:0;font-size:22px}
-.season-bottom p{margin:7px 0 15px;color:#c5d2e8;font-size:12px}
-.season-open{display:flex;justify-content:space-between;color:#aeeaff;font-size:11px;font-weight:900;letter-spacing:1.5px}
-.season-card:nth-child(6n+1){--c1:#9e393a;--c2:#21142d;--glow:#ff9b5b}
-.season-card:nth-child(6n+2){--c1:#1766a5;--c2:#10172e;--glow:#61e5ff}
-.season-card:nth-child(6n+3){--c1:#157b69;--c2:#10252d;--glow:#6bffd3}
-.season-card:nth-child(6n+4){--c1:#7543b5;--c2:#1d1535;--glow:#d6a0ff}
-.season-card:nth-child(6n+5){--c1:#a64d78;--c2:#28162f;--glow:#ff7dbd}
-.season-card:nth-child(6n){--c1:#b06a22;--c2:#29172a;--glow:#ffda68}
-.card{position:relative;min-height:160px;border-radius:22px;overflow:hidden;border:1px solid #ffffff40;cursor:pointer;background:linear-gradient(145deg,#ffffff15,#ffffff04);backdrop-filter:blur(25px);box-shadow:inset 0 1px #ffffff55,0 12px 30px #0003}
-.card-art{position:absolute;inset:0;background:radial-gradient(circle at 75% 20%,var(--glow),transparent 40%),linear-gradient(145deg,var(--c1),var(--c2));display:grid;place-items:center;font-size:75px;color:#ffffff25;font-weight:900}
-.card-info{position:absolute;bottom:0;left:0;right:0;padding:19px 16px 15px;background:linear-gradient(transparent,#050812ee);font-weight:800;z-index:2}
-.card-info small{display:block;color:#d0daee;font-size:12px;margin-top:5px;font-weight:500}
-.card-badge{position:absolute;top:12px;left:12px;z-index:3;font-size:10px;letter-spacing:1px;padding:7px 10px;border-radius:20px;background:#ffffff20;border:1px solid #ffffff50;backdrop-filter:blur(15px)}
+.feature-card{min-height:160px;position:relative;overflow:hidden;border-radius:25px;padding:22px;border:1px solid #ffffff35;background:linear-gradient(135deg,#ffffff15,#ffffff04)}
+.feature-card h3{margin:0 0 9px;font-size:20px}
+.feature-card p{color:var(--muted);font-size:13px;line-height:1.5}
+.feature-art{font-size:70px;position:absolute;right:12px;bottom:0;opacity:.3}
+.feature-card button{position:relative;z-index:2}
+
 input,select{
  width:100%;padding:15px 17px;border-radius:17px;
- background:rgba(255,255,255,.08);border:1px solid #ffffff40;color:white;
+ background:#ffffff0c;border:1px solid #ffffff35;color:var(--text);
  margin:12px 0;outline:none;backdrop-filter:blur(25px);
 }
 select option{background:#17223c;color:white}
-.detail{border-radius:30px;padding:clamp(23px,5vw,40px);background:linear-gradient(135deg,#ffffff18,#ffffff04 55%,#8c6bff18);border:1px solid #ffffff45;backdrop-filter:blur(35px)}
+.search-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.result{
+ border:1px solid #ffffff30;border-radius:20px;padding:18px;
+ background:linear-gradient(135deg,#ffffff13,#ffffff04);
+ cursor:pointer;transition:.2s;
+}
+.result:hover{transform:translateY(-3px);border-color:#75dcff}
+.result strong{display:block;font-size:17px}
+.result span{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+
+.season-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.season-card{
+ position:relative;min-height:210px;border-radius:23px;overflow:hidden;cursor:pointer;
+ isolation:isolate;border:1px solid #ffffff28;
+ background:linear-gradient(145deg,var(--c1),var(--c2));
+ transition:transform .22s,border .22s;
+}
+.season-card:hover{transform:translateY(-4px);border-color:#ffffff70}
+.season-number{position:absolute;top:14px;left:15px;font-size:10px;letter-spacing:2px;color:#ffffffb8}
+.season-art{position:absolute;right:12px;top:8px;font-size:90px;font-weight:950;color:#ffffff13}
+.season-info{position:absolute;bottom:0;left:0;right:0;padding:20px 16px 16px;background:linear-gradient(transparent,#050812ed)}
+.season-info h3{margin:0;font-size:20px;color:white}
+.season-info p{margin:6px 0 0;font-size:11px;color:#c5d2e8}
+.season-open{font-size:10px;letter-spacing:1.5px;color:#8ceaff;margin-top:13px;font-weight:900}
+.season-card:nth-child(6n+1){--c1:#783a38;--c2:#171421}
+.season-card:nth-child(6n+2){--c1:#235a91;--c2:#111829}
+.season-card:nth-child(6n+3){--c1:#26705f;--c2:#111b23}
+.season-card:nth-child(6n+4){--c1:#67439a;--c2:#1a1428}
+.season-card:nth-child(6n+5){--c1:#8a4269;--c2:#211522}
+.season-card:nth-child(6n){--c1:#936321;--c2:#20151c}
+
+.episode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{min-height:145px;border-radius:22px;overflow:hidden;border:1px solid #ffffff30;cursor:pointer;position:relative;background:linear-gradient(145deg,#ffffff15,#ffffff04)}
+.card-art{font-size:70px;font-weight:900;opacity:.35;padding:12px}
+.card-info{position:absolute;bottom:0;left:0;right:0;padding:17px;background:linear-gradient(transparent,#050812ed);font-weight:800}
+.card-info small{display:block;color:#c5d2e8;font-size:12px;margin-top:5px;font-weight:500}
+.detail{border-radius:30px;padding:clamp(23px,5vw,40px);background:linear-gradient(135deg,#ffffff18,#ffffff04);border:1px solid #ffffff45;backdrop-filter:blur(35px)}
 .detail h1{font-size:clamp(30px,5vw,45px);margin:14px 0}
 .detail p{color:var(--muted);line-height:1.6}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
 
 /* PROFILE */
-.profile-card{
- position:relative;overflow:hidden;text-align:center;border-radius:32px;
- padding:25px 22px 30px;border:1px solid #ffffff50;
- background:linear-gradient(135deg,#ffffff15,#ffffff04);
- backdrop-filter:blur(40px) saturate(190%);
- box-shadow:inset 0 1px #ffffff55,0 20px 50px #0004;
-}
-.profile-banner{
- height:145px;border-radius:24px;margin:-5px -5px 25px;
- background:linear-gradient(135deg,#2254a5,#5b35a4);
- border:1px solid #ffffff40;box-shadow:inset 0 1px #ffffff60;
-}
-.profile-banner.green{background:linear-gradient(135deg,#087d68,#55e2a5)}
-.profile-banner.blue{background:linear-gradient(135deg,#0755a7,#50d9ff)}
-.profile-banner.purple{background:linear-gradient(135deg,#5422a0,#c18cff)}
-.profile-banner.red{background:linear-gradient(135deg,#a52c4e,#ff9b6b)}
-.profile-banner.gold{background:linear-gradient(135deg,#87531a,#ffdc70)}
-.profile-banner.pink{background:linear-gradient(135deg,#9a3579,#ff9bd5)}
-.profile-avatar-wrap{
- width:118px;height:118px;margin:-82px auto 15px;padding:5px;
- border-radius:50%;position:relative;
- background:conic-gradient(#6deaff,#a18aff,#ff92d2,#7cf5d2,#6deaff);
- box-shadow:0 0 30px #7f8fff55;
-}
-.big-avatar{
- width:100%;height:100%;border-radius:50%;display:grid;place-items:center;
- background:linear-gradient(145deg,#193d70,#15152f 60%,#512b75);
- border:2px solid #ffffff90;font-size:53px;
-}
-.profile-card h2{margin:12px 0 5px;font-size:27px}
-.profile-card p{color:var(--muted);margin:0 0 15px}
-.profile-stats{display:flex;justify-content:center;gap:35px;margin:22px 0}
+.profile-card{text-align:center;border-radius:30px;padding:25px;border:1px solid #ffffff35;background:linear-gradient(135deg,#ffffff15,#ffffff04);backdrop-filter:blur(35px)}
+.profile-avatar{width:100px;height:100px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#173e71,#542b77);border:3px solid #9deaff;box-shadow:0 0 28px #72dfff35}
+.profile-card h2{margin:8px}
+.profile-stats{display:flex;justify-content:center;gap:35px;margin:20px}
 .profile-stats strong{display:block;font-size:24px}
 .profile-stats span{font-size:12px;color:var(--muted)}
-.profile-edit{margin-top:20px;text-align:left}
-.option-row{display:flex;gap:10px;flex-wrap:wrap}
-.choice{
- padding:12px;border-radius:15px;border:1px solid #ffffff45;
- background:#ffffff0c;font-size:25px;min-width:52px;
-}
-.choice.selected{border:2px solid #69dcff;box-shadow:0 0 20px #51cfff25}
-.color-choice{flex:1;min-width:80px;padding:12px;border-radius:15px;border:1px solid #ffffff45;color:white;font-weight:800}
-.color-choice.selected{outline:2px solid #75e5ff;outline-offset:2px}
-.profile-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:25px 0 15px}
-.profile-tab{padding:15px;border:1px solid #ffffff40;border-radius:18px;background:#ffffff08;color:var(--muted)}
-.profile-tab.active{color:#77e4ff;background:#ffffff17;border-color:#76dfff88}
-.empty{color:var(--muted);padding:15px 0}
+.profile-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 15px}
+.profile-tab{border:1px solid #ffffff30;background:#ffffff08;color:var(--muted)}
+.profile-tab.active{color:#77e4ff;border-color:#76dfff88;background:#ffffff15}
+.profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.profile-item{padding:18px;border-radius:20px;background:#ffffff0b;border:1px solid #ffffff25;cursor:pointer}
+.profile-item strong{display:block}
+.profile-item small{color:var(--muted)}
+.empty{color:var(--muted);padding:15px}
 
 /* SETTINGS */
-.settings-panel{border-radius:26px;padding:22px;border:1px solid #ffffff40;background:linear-gradient(135deg,#ffffff12,#ffffff04);backdrop-filter:blur(30px);margin-bottom:18px}
+.settings-panel{border-radius:25px;padding:22px;border:1px solid #ffffff30;background:linear-gradient(135deg,#ffffff12,#ffffff04);backdrop-filter:blur(30px);margin-bottom:17px}
 .setting-line{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid #ffffff15}
 .setting-line:last-child{border-bottom:0}
-.toggle{padding:10px 15px;border-radius:30px;background:#ffffff15;border:1px solid #ffffff40;color:inherit}
-.release{padding:17px 0;border-bottom:1px solid #ffffff17}
-.release:last-child{border-bottom:0}
-.release h3{margin:0 0 8px;color:#82e5ff}
+.setting-line p{color:var(--muted);font-size:12px;margin:5px 0}
+.account-actions{display:flex;gap:10px;flex-wrap:wrap}
+.account-actions button{flex:1}
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.mode-button{background:#ffffff0b;border:1px solid #ffffff30;color:var(--text);padding:15px 5px}
+.mode-button.active{border-color:#78e3ff;color:#7ce6ff;background:#ffffff16}
+.release{padding:15px 0;border-bottom:1px solid #ffffff15}
+.release:last-child{border:0}
+.release h3{margin:0 0 7px;color:#82e5ff}
 .release p{color:var(--muted);line-height:1.6;margin:0}
-.badge{display:inline-block;font-size:10px;padding:5px 9px;border-radius:20px;background:#6be7ff20;color:#8ceaff;border:1px solid #6be7ff45;margin-left:6px}
+
+/* GLASS TAB BAR */
 .bottom{
  position:fixed;bottom:calc(9px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
- width:min(650px,calc(100% - 20px));padding:8px;border-radius:36px;
- display:flex;justify-content:space-around;align-items:center;z-index:999;overflow:hidden;
- background:linear-gradient(120deg,rgba(255,255,255,.14),rgba(255,255,255,.025) 45%,rgba(120,180,255,.08)),rgba(20,25,45,.20);
- border:1px solid rgba(255,255,255,.32);
+ width:min(680px,calc(100% - 18px));padding:7px;border-radius:38px;
+ display:flex;justify-content:space-around;align-items:stretch;z-index:999;overflow:hidden;
+ background:linear-gradient(120deg,#ffffff20,#ffffff04 45%,#80baff12),rgba(18,23,42,.42);
+ border:1px solid #ffffff38;
  backdrop-filter:blur(48px) saturate(230%) brightness(1.13);
  -webkit-backdrop-filter:blur(48px) saturate(230%) brightness(1.13);
- box-shadow:0 18px 55px #0005,inset 0 1.5px 1px #ffffff80,inset 0 -1px #ffffff15,0 0 28px #82d2ff10;
+ box-shadow:0 18px 55px #0005,inset 0 1.5px 1px #ffffff80,inset 0 -1px #ffffff15;
+ touch-action:none;
 }
-.nav{position:relative;flex:1;min-width:0;text-align:center;padding:11px 3px;border-radius:27px;color:#d5deef;font-size:11px;font-weight:700;cursor:pointer;transition:.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.nav svg{width:24px;height:24px;display:block}
-.nav.active{color:#7de3ff;background:#ffffff12;border:1px solid #ffffff38;box-shadow:inset 0 1px #ffffff65,0 0 22px #51cfff15}
+.bottom:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,#ffffff25,transparent 28%,transparent 70%,#ffffff10)}
+.nav{
+ position:relative;z-index:2;flex:1;min-width:0;text-align:center;padding:10px 2px;
+ border-radius:28px;color:#cbd6eb;font-size:10px;font-weight:800;cursor:pointer;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+ transition:.2s;user-select:none;-webkit-user-select:none;
+}
+.nav svg{width:23px;height:23px;display:block}
+.nav.active{color:#7de3ff;background:#ffffff16;border:1px solid #ffffff40;box-shadow:inset 0 1px #ffffff65,0 0 22px #51cfff18}
+.nav.active svg{filter:drop-shadow(0 0 5px #65dcff55)}
+
 @media(max-width:750px){
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
- .hero{min-height:380px;padding:24px;border-radius:27px}
- .hero h1{letter-spacing:-2px}
- .season-card{min-height:230px;border-radius:23px}
- .season-bottom{padding:21px 14px 15px}
- .season-bottom h3{font-size:19px}
- .season-art{font-size:85px}
- main{padding-top:22px}
+ .season-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .season-card{min-height:190px}
+ .episode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .search-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-feature{grid-template-columns:1fr}
+ main{padding:22px 4%}
+ .hero{border-radius:27px}
+ .profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:380px){.season-card{min-height:205px}.season-bottom h3{font-size:17px}.logo{font-size:20px}}
+@media(max-width:370px){
+ .nav{font-size:9px}.nav svg{width:20px;height:20px}
+ .bottom{padding:5px}.nav{padding:9px 1px}
+}
 </style>
 </head>
 <body>
@@ -257,222 +248,305 @@ select option{background:#17223c;color:white}
 <header>
  <div class="top-island">
   <div class="logo">Ninjago<span class="watch">Watch</span></div>
-  <div class="avatar" onclick="showPage('profile')" title="Profile">
-   <div class="avatar-inner" id="headerAvatar">🥷</div>
-  </div>
  </div>
 </header>
 
 <main>
+
+<!-- HOME -->
 <section id="home" class="page active">
- <div class="hero"><div class="hero-content">
-  <div class="eyebrow">✦ THE NINJA UNIVERSE</div>
-  <h1>Your Ninja<br>Universe.</h1>
-  <p>Step into the world of NINJAGO. Discover legendary seasons, unforgettable characters and epic adventures.</p>
-  <div class="hero-buttons">
-   <button class="primary" onclick="showPage('series')">Explore Seasons ↗</button>
-   <button class="secondary" onclick="showPage('profile')">My Collection</button>
+ <div class="hero">
+  <div class="hero-content">
+   <div class="eyebrow">✦ YOUR NINJA UNIVERSE</div>
+   <h1>A new chapter<br>is coming.</h1>
+   <p>Discover the world of NINJAGO. Explore seasons, track your collection and get ready for the next adventure.</p>
+   <div class="hero-buttons">
+    <button class="primary" onclick="showPage('seasons')">Explore Seasons ↗</button>
+    <button class="secondary" onclick="showPage('search')">⌕ Search</button>
+   </div>
   </div>
- </div></div>
- <div class="heading"><h2>Discover the universe</h2><button onclick="showPage('series')">Browse all ↗</button></div>
- <div class="message"><strong style="font-size:18px">16 seasons. One legendary team.</strong><p>Explore the chapters of the ninja story and build your own collection.</p><button class="primary" onclick="showPage('series')">Enter the collection</button></div>
+ </div>
+
+ <div class="countdown">
+  <div class="countdown-head">
+   <strong>✦ NEXT SEASON COUNTDOWN</strong>
+   <span>APRIL 01 · 2027</span>
+  </div>
+  <div class="time-grid">
+   <div class="time-box"><strong id="days">000</strong><span>DAYS</span></div>
+   <div class="time-box"><strong id="hours">00</strong><span>HOURS</span></div>
+   <div class="time-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
+   <div class="time-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
+  </div>
+ </div>
+
+ <div class="home-feature">
+  <div class="feature-card">
+   <h3>Your collection</h3>
+   <p>Keep your favorite episodes together and revisit your ninja adventures.</p>
+   <button class="secondary" onclick="showPage('profile')">Open Profile ↗</button>
+   <div class="feature-art">🥷</div>
+  </div>
+  <div class="feature-card">
+   <h3>16 chapters</h3>
+   <p>Explore the season collection and choose your next chapter.</p>
+   <button class="primary" onclick="showPage('seasons')">Browse seasons</button>
+   <div class="feature-art">🐉</div>
+  </div>
+ </div>
 </section>
 
-<section id="series" class="page">
- <div class="heading"><h2>Explore Seasons</h2><span style="color:#8edfff">01 — 16</span></div>
- <p style="color:var(--muted)">Choose a chapter and enter its world.</p>
- <input id="search" placeholder="Search seasons..." oninput="filterSeasons()">
- <div class="grid" id="seriesGrid"></div>
+<!-- SEARCH -->
+<section id="search" class="page">
+ <div class="heading"><h2>Search</h2><span class="muted">⌕ Discover</span></div>
+ <p class="muted">Find seasons and episodes in your collection.</p>
+ <input id="searchInput" placeholder="Search seasons or episodes..." oninput="doSearch()">
+ <div id="searchResults" class="search-results"></div>
+ <p class="empty" id="searchEmpty">Start typing to search.</p>
 </section>
 
+<!-- SEASONS -->
+<section id="seasons" class="page">
+ <div class="heading"><h2>Seasons</h2><span class="muted">01 — 16</span></div>
+ <p class="muted">A clean collection of legendary chapters.</p>
+ <div class="season-grid" id="seasonGrid"></div>
+</section>
+
+<!-- EPISODES -->
 <section id="episodes" class="page">
- <div class="heading"><h2 id="episodeHeading">Season</h2></div>
- <div class="message"><p id="seasonDescription">Explore this chapter.</p></div>
- <div class="grid" id="episodeGrid"></div>
+ <div class="heading"><h2 id="episodeHeading">Season</h2><button class="secondary" onclick="showPage('seasons')">← Seasons</button></div>
+ <p class="muted" id="seasonDescription">Choose an episode.</p>
+ <div class="episode-grid" id="episodeGrid"></div>
 </section>
 
+<!-- DETAILS -->
 <section id="details" class="page">
  <div class="detail">
-  <div style="color:#6edfff;font-size:11px;letter-spacing:3px">NINJAGOWATCH COLLECTION</div>
+  <div class="eyebrow">NINJAGOWATCH COLLECTION</div>
   <h1 id="detailTitle">Episode</h1>
-  <p id="detailDesc">Your selected chapter.</p>
-  <div class="actions"><button class="secondary" id="favoriteButton" onclick="toggleFavorite()">♡ Add to Favorites</button></div>
-  <p id="detailMeta"></p>
- </div>
-</section>
-
-<section id="profile" class="page">
- <div class="profile-card">
-  <div class="profile-banner" id="profileBanner"></div>
-  <div class="profile-avatar-wrap"><div class="big-avatar" id="bigAvatar">🥷</div></div>
-  <h2 id="profileName">Ninja Viewer</h2>
-  <p>Your personal ninja space</p>
-  <button class="secondary" onclick="toggleProfileEditor()">✎ Customize Profile</button>
-  <div class="profile-stats">
-   <div><strong id="favCount">0</strong><span>Favorites</span></div>
-   <div><strong id="recentCount">0</strong><span>Recently watched</span></div>
+  <p id="detailDesc">Your selected episode.</p>
+  <div class="actions">
+   <button class="secondary" id="favoriteButton" onclick="toggleFavorite()">♡ Add to Favorites</button>
+   <button class="secondary" onclick="showPage('episodes')">← Back</button>
   </div>
+  <p class="muted" id="detailMeta"></p>
  </div>
-
- <div class="profile-edit glass" id="profileEditor" style="display:none">
-  <h3>Profile customization</h3>
-  <label>Profile name</label>
-  <input id="nameInput" maxlength="24" placeholder="Your ninja name">
-  <button class="secondary" onclick="saveName()">Save name</button>
-  <h3>Choose avatar</h3>
-  <div class="option-row" id="avatarChoices"></div>
-  <h3>Profile banner</h3>
-  <div class="option-row" id="bannerChoices"></div>
- </div>
-
- <div class="profile-tabs">
-  <button class="profile-tab active" id="favTab" onclick="profileTab('favorites')">⭐ Favorites</button>
-  <button class="profile-tab" id="recentTab" onclick="profileTab('recent')">🕘 Recently Watched</button>
- </div>
- <div class="grid" id="profileGrid"></div>
- <p class="empty" id="profileEmpty">Your collection is empty.</p>
 </section>
 
+<!-- SETTINGS -->
 <section id="settings" class="page">
- <div class="heading"><h2>Settings</h2><span class="badge">V0.3</span></div>
+ <div class="heading"><h2>Settings</h2><span class="muted">V0.5</span></div>
+
+ <div class="settings-panel">
+  <h3>Accounts</h3>
+  <p class="muted">Switch between your local profiles or create a new one.</p>
+  <select id="accountSelect" onchange="switchAccount(this.value)"></select>
+  <div class="account-actions">
+   <button class="primary" onclick="createAccount()">＋ Create Account</button>
+   <button class="secondary" onclick="renameAccount()">✎ Rename</button>
+   <button class="secondary" onclick="deleteAccount()">Delete</button>
+  </div>
+  <p class="muted" style="font-size:11px;margin-top:15px">Accounts are stored locally in this browser. They are not online accounts and have no password or cloud sync.</p>
+ </div>
 
  <div class="settings-panel">
   <h3>Appearance</h3>
-  <div class="setting-line"><div><strong>Light / Dark mode</strong><p style="margin:5px 0;color:var(--muted)">Choose your preferred interface.</p></div>
-   <button class="toggle" id="themeToggle" onclick="toggleTheme()">🌙 Dark</button>
+  <p class="muted">Choose your preferred interface.</p>
+  <div class="mode-grid">
+   <button class="mode-button" id="darkMode" onclick="setTheme('dark')">🌙<br>Dark</button>
+   <button class="mode-button" id="lightMode" onclick="setTheme('light')">☀️<br>Light</button>
+   <button class="mode-button" id="blindMode" onclick="setTheme('blind')">◐<br>Blindness</button>
   </div>
-  <div class="setting-line"><div><strong>Current version</strong><p style="margin:5px 0;color:var(--muted)">NinjagoWatch</p></div><strong>V0.3</strong></div>
  </div>
 
  <div class="settings-panel">
   <h3>Update history</h3>
-  <div class="release"><h3>V0.3 <span class="badge">Current</span></h3><p>Profile customization with selectable avatars and banners, light/dark theme, favorites and recently watched episodes, improved settings and upgraded Liquid Glass interface.</p></div>
-  <div class="release"><h3>V0.2</h3><p>Updated visual design, Liquid Glass navigation, season collection cards, improved profile layout and interface polish.</p></div>
-  <div class="release"><h3>V0.1</h3><p>Initial NinjagoWatch concept, home page, season browsing, episode cards and basic navigation.</p></div>
+  <div class="release"><h3>V0.5 · Current</h3><p>Countdown home, separate search, redesigned season cards, swipeable glass navigation, local account switching and three appearance modes.</p></div>
+  <div class="release"><h3>V0.4</h3><p>Improved home layout, Liquid Glass interface and profile redesign.</p></div>
+  <div class="release"><h3>V0.3</h3><p>Profile customization, favorites, viewing history and theme settings.</p></div>
  </div>
 
  <div class="settings-panel">
   <h3>Data</h3>
-  <p style="color:var(--muted)">Your preferences, favorites and viewing history are stored in this browser.</p>
-  <button class="secondary" onclick="clearHistory()">Clear viewing history</button>
+  <p class="muted">Clear the current account's viewing history or favorites.</p>
+  <button class="secondary" onclick="clearHistory()">Clear history</button>
   <button class="secondary" onclick="resetFavorites()">Clear favorites</button>
  </div>
 </section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+ <div class="profile-card">
+  <div class="profile-avatar" id="profileAvatar">🥷</div>
+  <h2 id="profileName">Ninja Viewer</h2>
+  <p class="muted" id="profileSubtitle">Your personal ninja space</p>
+  <div class="profile-stats">
+   <div><strong id="favCount">0</strong><span>Favorites</span></div>
+   <div><strong id="recentCount">0</strong><span>Recently viewed</span></div>
+  </div>
+  <button class="secondary" onclick="changeAvatar()">Change Avatar</button>
+ </div>
+ <div class="profile-tabs">
+  <button class="profile-tab active" id="favTab" onclick="profileTab('favorites')">⭐ Favorites</button>
+  <button class="profile-tab" id="recentTab" onclick="profileTab('recent')">🕘 Recently Viewed</button>
+ </div>
+ <div class="profile-grid" id="profileGrid"></div>
+ <p class="empty" id="profileEmpty">Your collection is empty.</p>
+</section>
+
 </main>
 
-<nav class="bottom">
- <div class="nav active" data-tab="home" onclick="showPage('home',this)">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>Home</div>
- <div class="nav" data-tab="series" onclick="showPage('series',this)">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Seasons</div>
- <div class="nav" data-tab="profile" onclick="showPage('profile',this)">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</div>
- <div class="nav" data-tab="settings" onclick="showPage('settings',this)">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</div>
+<!-- FIVE ITEM GLASS NAV -->
+<nav class="bottom" id="bottomNav">
+ <div class="nav active" data-tab="home" onclick="showPage('home')">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>Home
+ </div>
+ <div class="nav" data-tab="search" onclick="showPage('search')">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg>Search
+ </div>
+ <div class="nav" data-tab="seasons" onclick="showPage('seasons')">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 3v18M3 9h5M3 15h5"/></svg>Seasons
+ </div>
+ <div class="nav" data-tab="settings" onclick="showPage('settings')">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="m19.4 15 .1.1 1.1 1.8-2 3.4-2.1-.4a8 8 0 0 1-1.6.9l-.7 2.1h-4l-.7-2.1a8 8 0 0 1-1.6-.9l-2.1.4-2-3.4 1.1-1.8a8 8 0 0 1 0-1.9l-1.1-1.8 2-3.4 2.1.4a8 8 0 0 1 1.6-.9l.7-2.1h4l.7 2.1a8 8 0 0 1 1.6.9l2.1-.4 2 3.4-1.1 1.8a8 8 0 0 1-.1 1.8z" transform="translate(0 -1) scale(.9)"/></svg>Settings
+ </div>
+ <div class="nav" data-tab="profile" onclick="showPage('profile')">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile
+ </div>
 </nav>
 
 <script>
-const seasons=Array.from({length:16},(_,i)=>i+1);
-const palettes=[
- ["#a13b36","#24152b","#ffb65c"],["#174d9b","#101c3b","#55dfff"],
- ["#19765b","#102d2c","#65f6bd"],["#7541a9","#21153a","#d39bff"],
- ["#a64d78","#28162f","#ff7dbd"],["#b06a22","#29172a","#ffda68"]
-];
-const avatars=["🥷","🐉","🐲","🟢","🔵","🔴","⚡","🔥","❄️","🐯","👑","🌟"];
-const banners=["blue","green","purple","red","gold","pink"];
+const seasonCount=16;
+const accountKey="nwAccountsV05";
+const currentKey="nwCurrentV05";
+const oldTheme=localStorage.getItem("nwTheme")||"dark";
 
-let selected=null,profileSection="favorites";
-let favorites=load("nwFavorites",[]);
-let recent=load("nwRecent",[]);
-let currentTheme=localStorage.getItem("nwTheme")||"dark";
-let avatar=localStorage.getItem("nwAvatar")||"🥷";
-let banner=localStorage.getItem("nwBanner")||"blue";
+function uid(){return "acc_"+Date.now()+"_"+Math.random().toString(36).slice(2,7)}
+function newAccount(name){
+ return {id:uid(),name:name||"Ninja Viewer",avatar:"🥷",theme:"dark",favorites:[],recent:[]};
+}
+let accounts;
+try{accounts=JSON.parse(localStorage.getItem(accountKey))}catch{accounts=null}
+if(!Array.isArray(accounts)||!accounts.length){
+ let oldFav=[],oldRecent=[];
+ try{oldFav=JSON.parse(localStorage.getItem("nwFavorites"))||[]}catch{}
+ try{oldRecent=JSON.parse(localStorage.getItem("nwRecent"))||[]}catch{}
+ let first=newAccount(localStorage.getItem("nwName")||"Ninja Viewer");
+ first.avatar=localStorage.getItem("nwAvatar")||"🥷";
+ first.theme=oldTheme;
+ first.favorites=oldFav;first.recent=oldRecent;
+ accounts=[first];localStorage.setItem(currentKey,first.id);
+}
+let currentId=localStorage.getItem(currentKey)||accounts[0].id;
+if(!accounts.some(a=>a.id===currentId))currentId=accounts[0].id;
+let selected=null,profileSection="favorites",lastSeason=1;
 
-function load(key,fallback){try{let v=JSON.parse(localStorage.getItem(key));return v??fallback}catch{return fallback}}
-function save(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function account(){return accounts.find(a=>a.id===currentId)||accounts[0]}
+function persist(){
+ localStorage.setItem(accountKey,JSON.stringify(accounts));
+ localStorage.setItem(currentKey,currentId);
+}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id);if(!page)return;
+ page.classList.add("active");
+ document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.tab===id));
+ if(id==="profile")renderProfile();
+ if(id==="settings")renderAccounts();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function setTheme(theme){
+ account().theme=theme;persist();applyTheme();
+}
 function applyTheme(){
- document.body.classList.toggle("light",currentTheme==="light");
- document.getElementById("themeToggle").textContent=currentTheme==="light"?"☀️ Light":"🌙 Dark";
- localStorage.setItem("nwTheme",currentTheme);
+ const t=account().theme||"dark";
+ document.body.classList.remove("light","blind");
+ if(t==="light")document.body.classList.add("light");
+ if(t==="blind")document.body.classList.add("blind");
+ ["dark","light","blind"].forEach(x=>document.getElementById(x+"Mode").classList.toggle("active",x===t));
 }
-function toggleTheme(){currentTheme=currentTheme==="dark"?"light":"dark";applyTheme()}
-function toggleProfileEditor(){
- const el=document.getElementById("profileEditor");
- el.style.display=el.style.display==="none"?"block":"none";
-}
-function loadProfile(){
- const name=localStorage.getItem("nwName")||"Ninja Viewer";
- document.getElementById("profileName").textContent=name;
- document.getElementById("nameInput").value=name;
- document.getElementById("bigAvatar").textContent=avatar;
- document.getElementById("headerAvatar").textContent=avatar;
- document.getElementById("profileBanner").className="profile-banner "+banner;
- renderAvatarChoices();renderBannerChoices();
-}
-function saveName(){
- const v=document.getElementById("nameInput").value.trim();
- if(v){localStorage.setItem("nwName",v);loadProfile()}
-}
-function renderAvatarChoices(){
- const el=document.getElementById("avatarChoices");el.innerHTML="";
- avatars.forEach(a=>{
-  const b=document.createElement("button");b.className="choice"+(a===avatar?" selected":"");b.textContent=a;
-  b.onclick=()=>{avatar=a;localStorage.setItem("nwAvatar",a);loadProfile()};
-  el.append(b);
+function renderAccounts(){
+ const sel=document.getElementById("accountSelect");sel.innerHTML="";
+ accounts.forEach(a=>{
+  const o=document.createElement("option");o.value=a.id;o.textContent=a.name;
+  o.selected=a.id===currentId;sel.append(o);
  });
 }
-function renderBannerChoices(){
- const el=document.getElementById("bannerChoices");el.innerHTML="";
- banners.forEach(c=>{
-  const b=document.createElement("button");b.className="color-choice "+c+(c===banner?" selected":"");
-  b.textContent=c[0].toUpperCase()+c.slice(1);
-  b.style.background=getComputedStyle(document.querySelector(".profile-banner."+c)||document.body).background;
-  b.onclick=()=>{banner=c;localStorage.setItem("nwBanner",c);loadProfile()};
-  el.append(b);
- });
+function switchAccount(id){
+ if(!accounts.some(a=>a.id===id))return;
+ currentId=id;persist();applyTheme();renderAccounts();renderProfile();
 }
-function seasonCard(n,action){
+function createAccount(){
+ const name=prompt("Enter a name for your new account:","Ninja Viewer");
+ if(!name||!name.trim())return;
+ const a=newAccount(name.trim().slice(0,24));accounts.push(a);
+ currentId=a.id;persist();applyTheme();renderAccounts();renderProfile();
+}
+function renameAccount(){
+ const name=prompt("New account name:",account().name);
+ if(!name||!name.trim())return;
+ account().name=name.trim().slice(0,24);persist();renderAccounts();renderProfile();
+}
+function deleteAccount(){
+ if(accounts.length===1){alert("You must keep at least one account.");return}
+ if(!confirm("Delete this local account and its favorites/history?"))return;
+ accounts=accounts.filter(a=>a.id!==currentId);currentId=accounts[0].id;
+ persist();applyTheme();renderAccounts();renderProfile();
+}
+function changeAvatar(){
+ const choices=["🥷","🐉","🐲","🟢","🔵","🔴","⚡","🔥","❄️","🐯","👑","🌟"];
+ const current=account().avatar;
+ const next=choices[(choices.indexOf(current)+1)%choices.length];
+ account().avatar=next;persist();renderProfile();
+}
+function renderProfile(){
+ document.getElementById("profileName").textContent=account().name;
+ document.getElementById("profileSubtitle").textContent="Local account · "+account().name;
+ document.getElementById("profileAvatar").textContent=account().avatar;
+ renderProfileCollection();
+}
+function seasonCard(n){
  const d=document.createElement("div");d.className="season-card";
- d.innerHTML=`<div class="season-number">CHAPTER ${String(n).padStart(2,"0")}</div><div class="season-art">${String(n).padStart(2,"0")}</div><div class="season-bottom"><h3>Season ${n}</h3><p>The Ninjago Collection</p><div class="season-open">EXPLORE SEASON <span>↗</span></div></div>`;
- d.onclick=action;return d;
+ d.innerHTML=`<div class="season-number">CHAPTER ${String(n).padStart(2,"0")}</div><div class="season-art">${String(n).padStart(2,"0")}</div><div class="season-info"><h3>Season ${n}</h3><p>NINJAGO COLLECTION</p><div class="season-open">EXPLORE CHAPTER ↗</div></div>`;
+ d.onclick=()=>openSeason(n);return d;
 }
-function episodeCard(s,e,action){
- const p=palettes[(e-1)%palettes.length];
- const d=document.createElement("div");d.className="card";
- d.innerHTML=`<div class="card-art" style="--c1:${p[0]};--c2:${p[1]};--glow:${p[2]}">${String(e).padStart(2,"0")}</div><div class="card-badge">EPISODE ${String(e).padStart(2,"0")}</div><div class="card-info">Episode ${e}<small>Season ${s} · Ninjago</small></div>`;
- d.onclick=action;return d;
-}
-function build(){
- const g=document.getElementById("seriesGrid");g.innerHTML="";
- seasons.forEach(n=>g.append(seasonCard(n,()=>openSeason(n))));
+function buildSeasons(){
+ const g=document.getElementById("seasonGrid");g.innerHTML="";
+ for(let n=1;n<=seasonCount;n++)g.append(seasonCard(n));
 }
 function openSeason(n){
- showPage("episodes");document.getElementById("episodeHeading").textContent="Season "+n;
- document.getElementById("seasonDescription").textContent="Browse episodes from Season "+n+". Select an episode to add it to your viewing history.";
+ lastSeason=n;showPage("episodes");
+ document.getElementById("episodeHeading").textContent="Season "+n;
+ document.getElementById("seasonDescription").textContent="Select an episode from Season "+n+".";
  const g=document.getElementById("episodeGrid");g.innerHTML="";
- for(let e=1;e<=10;e++)g.append(episodeCard(n,e,()=>openDetails(n,e)));
+ for(let e=1;e<=10;e++){
+  const d=document.createElement("div");d.className="card";
+  d.innerHTML=`<div class="card-art">${String(e).padStart(2,"0")}</div><div class="card-info">Episode ${e}<small>Season ${n} · NINJAGO</small></div>`;
+  d.onclick=()=>openDetails(n,e);g.append(d);
+ }
 }
 function openDetails(s,e){
  selected={season:s,episode:e,key:"s"+s+"e"+e};
- recent=recent.filter(x=>x.key!==selected.key);
- recent.unshift({...selected,watchedAt:Date.now()});
- recent=recent.slice(0,50);save("nwRecent",recent);
+ const a=account();
+ a.recent=a.recent.filter(x=>x.key!==selected.key);
+ a.recent.unshift({...selected,watchedAt:Date.now()});a.recent=a.recent.slice(0,60);
+ persist();
  showPage("details");
  document.getElementById("detailTitle").textContent="Season "+s+" · Episode "+e;
- document.getElementById("detailDesc").textContent="This episode has been added to your recently watched list.";
+ document.getElementById("detailDesc").textContent="This episode has been added to your recently viewed list.";
  document.getElementById("detailMeta").textContent="NINJAGO · Season "+s+" · Episode "+e;
- updateFavoriteButton();renderProfileCollection();
-}
-function updateFavoriteButton(){
- if(!selected)return;
- const yes=favorites.some(x=>x.key===selected.key);
- document.getElementById("favoriteButton").textContent=yes?"♥ Added to Favorites":"♡ Add to Favorites";
+ updateFavoriteButton();
 }
 function toggleFavorite(){
  if(!selected)return;
- const i=favorites.findIndex(x=>x.key===selected.key);
- if(i>=0)favorites.splice(i,1);else favorites.unshift({...selected});
- save("nwFavorites",favorites);updateFavoriteButton();renderProfileCollection();
+ const a=account(),i=a.favorites.findIndex(x=>x.key===selected.key);
+ if(i>=0)a.favorites.splice(i,1);else a.favorites.unshift({...selected});
+ persist();updateFavoriteButton();renderProfileCollection();
+}
+function updateFavoriteButton(){
+ if(!selected)return;
+ const yes=account().favorites.some(x=>x.key===selected.key);
+ document.getElementById("favoriteButton").textContent=yes?"♥ Added to Favorites":"♡ Add to Favorites";
 }
 function profileTab(tab){
  profileSection=tab;
@@ -482,40 +556,84 @@ function profileTab(tab){
 }
 function renderProfileCollection(){
  const g=document.getElementById("profileGrid");g.innerHTML="";
- const data=profileSection==="favorites"?favorites:recent;
- document.getElementById("profileEmpty").textContent=profileSection==="favorites"?"No favorites yet. Open an episode and add it to your favorites.":"Episodes you open will appear here.";
+ const data=profileSection==="favorites"?account().favorites:account().recent;
+ document.getElementById("favCount").textContent=account().favorites.length;
+ document.getElementById("recentCount").textContent=account().recent.length;
  document.getElementById("profileEmpty").style.display=data.length?"none":"block";
+ document.getElementById("profileEmpty").textContent=profileSection==="favorites"?"No favorites yet. Add episodes to your collection.":"Your viewing history is empty.";
  data.forEach(x=>{
-  g.append(episodeCard(x.season,x.episode,()=>openDetails(x.season,x.episode)));
+  const d=document.createElement("div");d.className="profile-item";
+  d.innerHTML=`<strong>Season ${x.season} · Episode ${x.episode}</strong><small>NINJAGO</small>`;
+  d.onclick=()=>openDetails(x.season,x.episode);g.append(d);
  });
- document.getElementById("favCount").textContent=favorites.length;
- document.getElementById("recentCount").textContent=recent.length;
 }
-function renderFavorites(){renderProfileCollection()}
-function showPage(id,el){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- const page=document.getElementById(id);if(!page)return;
- page.classList.add("active");
- document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
- let tab=id;if(id==="episodes"||id==="details")tab="series";
- const nav=document.querySelector('.nav[data-tab="'+tab+'"]');
- if(el&&el.classList.contains("nav"))el.classList.add("active");else if(nav)nav.classList.add("active");
- if(id==="profile")renderProfileCollection();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function filterSeasons(){
- const q=document.getElementById("search").value.toLowerCase();
- document.querySelectorAll("#seriesGrid .season-card").forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?"":"none");
-}
-function resetFavorites(){
- if(!confirm("Clear all favorites?"))return;
- favorites=[];save("nwFavorites",favorites);renderProfileCollection();updateFavoriteButton();
+function renderProfile(){renderProfileCollection()}
+function doSearch(){
+ const q=document.getElementById("searchInput").value.trim().toLowerCase();
+ const g=document.getElementById("searchResults");g.innerHTML="";
+ let count=0;
+ for(let s=1;s<=seasonCount;s++){
+  if(("season "+s+" ninjago").includes(q)){
+   const d=document.createElement("div");d.className="result";
+   d.innerHTML=`<strong>Season ${s}</strong><span>NINJAGO · Season Collection</span>`;
+   d.onclick=()=>openSeason(s);g.append(d);count++;
+  }
+  for(let e=1;e<=10;e++){
+   if(("season "+s+" episode "+e+" ninjago").includes(q)){
+    const d=document.createElement("div");d.className="result";
+    d.innerHTML=`<strong>Season ${s} · Episode ${e}</strong><span>Episode</span>`;
+    d.onclick=()=>openDetails(s,e);g.append(d);count++;
+   }
+  }
+ }
+ document.getElementById("searchEmpty").style.display=count?"none":"block";
+ document.getElementById("searchEmpty").textContent=q?"No matching results.":"Start typing to search.";
 }
 function clearHistory(){
- if(!confirm("Clear recently watched episodes?"))return;
- recent=[];save("nwRecent",recent);renderProfileCollection();
+ if(!confirm("Clear this account's viewing history?"))return;
+ account().recent=[];persist();renderProfileCollection();
 }
-build();applyTheme();loadProfile();renderProfileCollection();
+function resetFavorites(){
+ if(!confirm("Clear this account's favorites?"))return;
+ account().favorites=[];persist();renderProfileCollection();
+}
+
+/* Countdown to April 1, 2027 */
+function countdown(){
+ const target=new Date("2027-04-01T00:00:00").getTime();
+ let diff=Math.max(0,target-Date.now());
+ const d=Math.floor(diff/86400000);diff%=86400000;
+ const h=Math.floor(diff/3600000);diff%=3600000;
+ const m=Math.floor(diff/60000);const s=Math.floor(diff%60000/1000);
+ document.getElementById("days").textContent=String(d).padStart(3,"0");
+ document.getElementById("hours").textContent=String(h).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(m).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+}
+
+/* Swipe across the tab bar without lifting finger */
+const nav=document.getElementById("bottomNav");
+let navDragging=false,lastTab="";
+function activateFromPoint(x,y){
+ const el=document.elementFromPoint(x,y);
+ const item=el&&el.closest(".nav");
+ if(item&&nav.contains(item)&&item.dataset.tab!==lastTab){
+  lastTab=item.dataset.tab;showPage(lastTab);
+ }
+}
+nav.addEventListener("pointerdown",e=>{
+ navDragging=true;lastTab="";
+ activateFromPoint(e.clientX,e.clientY);
+});
+nav.addEventListener("pointermove",e=>{
+ if(navDragging)activateFromPoint(e.clientX,e.clientY);
+});
+function endSwipe(){navDragging=false;lastTab=""}
+window.addEventListener("pointerup",endSwipe);
+window.addEventListener("pointercancel",endSwipe);
+
+buildSeasons();applyTheme();renderAccounts();renderProfile();countdown();
+setInterval(countdown,1000);
 </script>
 </body>
 </html>
