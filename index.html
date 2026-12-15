@@ -5,661 +5,1652 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a14">
 <title>NinjagoWatch G.3</title>
-<script src="https://cdn.tailwindcss.com"></script>
 
 <style>
-:root{
- --bg:#070a14;
- --text:#f7f9ff;
- --muted:#9fb0cf;
- --accent1:#65dcff;
- --accent2:#a58aff;
- --accent-mid:#82baff;
- --glow1:#17559e99;
- --glow2:#7a32a877;
- --hero1:#0f284d;
- --hero2:#13152b;
- --hero3:#301a4a;
- --glass:rgba(255,255,255,.035);
- --line:rgba(255,255,255,.22);
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg);scroll-behavior:smooth}
-body{
- margin:0;color:var(--text);
- font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- background:
-  radial-gradient(ellipse at 14% 0%,var(--glow1),transparent 42%),
-  radial-gradient(ellipse at 86% 18%,var(--glow2),transparent 38%),
-  radial-gradient(ellipse at 50% 96%,var(--glow1),transparent 46%),
-  var(--bg);
- min-height:100vh;min-height:100dvh;
- padding-bottom:calc(190px + env(safe-area-inset-bottom));
- overflow-x:hidden;
- transition:background .45s ease,color .3s ease;
+/* ==========================================================================
+   DESIGN TOKENS & SERIES THEME VARIABLES
+   ========================================================================== */
+:root {
+  --bg: #070a14;
+  --text: #f7f9ff;
+  --muted: #9fb0cf;
+  --accent1: #65dcff;
+  --accent2: #a58aff;
+  --accent-mid: #82baff;
+  --glow1: #174b8b88;
+  --glow2: #722f9a66;
+  --hero1: #10294e;
+  --hero2: #14152d;
+  --hero3: #321b4b;
+  --glass: rgba(255, 255, 255, .04);
+  --line: rgba(255, 255, 255, .24);
 }
 
-/* APPEARANCE MODES */
-body.light{
- --bg:#edf2ff;--text:#17233b;--muted:#5b6b88;
- --glass:rgba(255,255,255,.24);--line:rgba(255,255,255,.85);
- background:
-  radial-gradient(ellipse at 12% 0%,var(--glow1),transparent 44%),
-  radial-gradient(ellipse at 88% 15%,var(--glow2),transparent 40%),
-  radial-gradient(ellipse at 50% 96%,var(--glow1),transparent 48%),
-  #edf2ff;
-}
-body.blind{
- --bg:#000;--text:#fff;--muted:#c5c5c5;
- --glass:#111;--line:#444;
- background:#000!important;
- filter:grayscale(1);
-}
-body.light .glass,body.light .panel,body.light .top-island,
-body.light .bottom,body.light .era-bar,body.light .season-card,
-body.light .series-menu,body.light .modal-card,body.light .profile-card{color:#17233b}
-body.light input,body.light select{color:#17233b;background:rgba(255,255,255,.52);border-color:rgba(255,255,255,.92)}
-body.light .nav,body.light .era-nav{color:rgba(23,35,59,.82)}
-body.light .nav.active,body.light .era-nav.active{color:#0f172a}
-body.light .nav.active svg{filter:drop-shadow(0 0 6px rgba(15,23,42,.22))}
-body.light .secondary{
- color:#17233b;
- background:linear-gradient(135deg,rgba(255,255,255,.58),rgba(255,255,255,.22));
- border-color:rgba(255,255,255,.9);
- box-shadow:0 8px 24px rgba(15,23,42,.08),inset 0 1px 1px #fff;
-}
-body.light .season-info{background:linear-gradient(transparent,#ffffffef 45%)}
-body.light .season-info p{color:#596a85}
-body.light .card-info{background:linear-gradient(transparent,#ffffffef 45%);color:#17233b}
-body.light .card-info small{color:#596a85}
-body.light .series-menu,body.light .modal-card{
- background:
-  radial-gradient(120% 140% at 15% 0%,rgba(255,255,255,.82),rgba(255,255,255,.42) 55%),
-  linear-gradient(145deg,rgba(255,255,255,.72),rgba(240,246,255,.58));
- border-color:#fff;
- box-shadow:0 24px 60px rgba(15,23,42,.18),inset 0 1.5px 1px #fff;
-}
-body.light .top-island,body.light .bottom,body.light .era-bar{
- background:
-  linear-gradient(135deg,rgba(255,255,255,.32),rgba(255,255,255,.08) 50%,rgba(255,255,255,.18));
- border:1px solid rgba(255,255,255,.85);
- backdrop-filter:blur(10px) saturate(195%) brightness(1.06);
- -webkit-backdrop-filter:blur(10px) saturate(195%) brightness(1.06);
- box-shadow:0 14px 36px rgba(15,28,58,.12),inset 0 1.5px 1.5px #fff,inset 0 -1px 1px rgba(160,185,225,.35);
-}
-body.light .glass-lens{
- background:
-  radial-gradient(135% 110% at 50% 0%,rgba(255,255,255,.78),rgba(255,255,255,.22) 56%,rgba(255,255,255,.48) 100%);
- border-color:rgba(255,255,255,.96);
- box-shadow:
-  0 10px 28px rgba(15,28,58,.18),
-  -3px 0 9px rgba(255,59,92,.28),
-  3px 0 9px rgba(0,229,255,.32),
-  inset 0 2px 1.5px #ffffff,
-  inset 0 -2px 2px rgba(120,160,255,.45);
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* CRYSTAL-CLEAR TRANSPARENT LIQUID GLASS */
-.liquid-glass{
- background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.014) 50%,rgba(255,255,255,.048));
- border:1px solid rgba(255,255,255,.34);
- backdrop-filter:blur(10px) saturate(195%) brightness(1.08);
- -webkit-backdrop-filter:blur(10px) saturate(195%) brightness(1.08);
- box-shadow:
-  0 14px 38px rgba(0,0,0,.32),
-  inset 0 1.5px 1.5px rgba(255,255,255,.72),
-  inset 0 -1px 1px rgba(255,255,255,.18);
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
 }
 
-/* TOP ISLAND & SERIES SWITCHER */
-header{
- position:sticky;top:calc(env(safe-area-inset-top) + 10px);
- z-index:200;width:min(650px,calc(100% - 22px));margin:0 auto;
-}
-.top-island{
- position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
- min-height:64px;padding:12px 24px;border-radius:38px;overflow:hidden;cursor:pointer;
- transition:transform .22s ease,box-shadow .3s ease,border-color .3s ease;
- user-select:none;
-}
-.top-island:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.58)}
-.top-island:active{transform:scale(.97)}
-.top-island:before{
- content:"";position:absolute;top:0;left:10%;right:10%;height:1px;border-radius:inherit;pointer-events:none;
- background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);
-}
-.logo{position:relative;font-size:clamp(22px,5.8vw,28px);font-weight:950;letter-spacing:-1.3px;display:flex;align-items:center}
-.watch{
- background:linear-gradient(120deg,var(--accent1),var(--accent-mid),var(--accent2));
- -webkit-background-clip:text;background-clip:text;color:transparent;
- transition:background .4s;
-}
-.series-chevron{
- font-size:11px;color:#fff;opacity:.88;margin-left:8px;
- transition:transform .28s ease;display:inline-flex;align-items:center;
-}
-body.light .series-chevron{color:#17233b}
-header.open .series-chevron{transform:rotate(180deg)}
-
-.series-menu{
- position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(-8px) scale(.97);
- width:min(410px,100%);padding:12px;border-radius:30px;
- background:
-  radial-gradient(120% 140% at 15% 0%,rgba(255,255,255,.16),transparent 52%),
-  linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),
-  rgba(10,14,28,.72);
- border:1px solid rgba(255,255,255,.38);
- backdrop-filter:blur(22px) saturate(210%) brightness(1.08);
- -webkit-backdrop-filter:blur(22px) saturate(210%) brightness(1.08);
- box-shadow:0 26px 70px rgba(0,0,0,.55),inset 0 1.5px 1px rgba(255,255,255,.65);
- opacity:0;pointer-events:none;transition:.25s cubic-bezier(.2,.9,.3,1);
- z-index:250;
-}
-header.open .series-menu{
- opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0) scale(1);
-}
-.series-menu-label{
- font-size:10px;font-weight:900;letter-spacing:2px;color:var(--muted);
- padding:4px 10px 8px;display:flex;justify-content:space-between;
-}
-.series-option{
- display:flex;align-items:center;justify-content:space-between;gap:12px;
- padding:11px 14px;border-radius:20px;cursor:pointer;
- border:1px solid transparent;transition:.18s ease;margin-bottom:4px;
-}
-.series-option:last-child{margin-bottom:0}
-.series-option:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
-.series-option.active{
- background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.45);
- box-shadow:inset 0 1px rgba(255,255,255,.45);
-}
-.series-left{display:flex;align-items:center;gap:12px}
-.series-swatch{
- width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
- font-size:17px;border:1px solid rgba(255,255,255,.35);
- box-shadow:0 4px 14px rgba(0,0,0,.25);
-}
-.series-meta strong{display:block;font-size:14px;font-weight:850}
-.series-meta small{display:block;font-size:11px;color:var(--muted)}
-.series-check{font-size:13px;font-weight:900;color:var(--accent1);opacity:0}
-.series-option.active .series-check{opacity:1}
-
-main{max-width:1250px;margin:auto;padding:28px 5%}
-.page{display:none}
-.page.active{display:block;animation:enter .3s ease}
-@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-button{border:0;border-radius:16px;padding:13px 17px;font-weight:800;cursor:pointer;transition:.2s;font-size:14px}
-button:active{transform:scale(.96)}
-.primary{
- background:linear-gradient(120deg,var(--accent1),var(--accent-mid) 55%,var(--accent2));
- color:#071120;box-shadow:0 7px 25px rgba(101,220,255,.25),inset 0 1px rgba(255,255,255,.85);
-}
-.secondary{
- color:var(--text);
- background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
- border:1px solid rgba(255,255,255,.35);
- backdrop-filter:blur(14px);
-}
-.heading{display:flex;align-items:center;justify-content:space-between;margin:26px 0 16px;gap:12px}
-.heading h2{margin:0;font-size:24px;letter-spacing:-.7px;font-weight:900}
-.muted{color:var(--muted)}
-.glass,.panel{
- border:1px solid var(--line);
- background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.015)),var(--glass);
- backdrop-filter:blur(20px) saturate(200%) brightness(1.06);
- -webkit-backdrop-filter:blur(20px) saturate(200%) brightness(1.06);
- box-shadow:inset 0 1.5px 1px rgba(255,255,255,.45),inset 0 -1px 1px rgba(255,255,255,.08),0 16px 45px rgba(0,0,0,.22);
- border-radius:28px;padding:22px;
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(ellipse at 14% 0%, var(--glow1), transparent 42%),
+    radial-gradient(ellipse at 86% 18%, var(--glow2), transparent 38%),
+    radial-gradient(ellipse at 50% 96%, var(--glow1), transparent 46%),
+    var(--bg);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: calc(192px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  transition: background .45s ease, color .3s ease;
 }
 
-/* HERO */
-.hero{
- position:relative;overflow:hidden;border-radius:32px;padding:clamp(24px,5vw,46px);
- min-height:345px;
- border:1px solid rgba(255,255,255,.28);
- background:
-  radial-gradient(circle at 86% 18%,var(--accent1),transparent 34%),
-  radial-gradient(circle at 80% 90%,var(--accent2),transparent 42%),
-  linear-gradient(125deg,var(--hero1),var(--hero2) 52%,var(--hero3));
- box-shadow:0 26px 80px rgba(0,0,0,.44),inset 0 1.5px 1px rgba(255,255,255,.55);
- transition:background .5s ease;
-}
-.hero:after{
- content:attr(data-symbol);position:absolute;right:3%;top:-55px;font-size:clamp(180px,38vw,340px);
- font-weight:950;color:#ffffff0e;pointer-events:none;
-}
-.hero-content{position:relative;z-index:2;max-width:650px}
-.eyebrow{
- display:inline-flex;font-size:10px;letter-spacing:2.6px;font-weight:900;
- color:var(--accent1);border:1px solid rgba(255,255,255,.32);
- border-radius:30px;padding:8px 14px;background:rgba(255,255,255,.06);
- backdrop-filter:blur(12px);
-}
-.hero h1{font-size:clamp(38px,7.8vw,72px);line-height:.98;margin:20px 0 13px;letter-spacing:-2.8px;color:#fff}
-.hero p{color:#dce6f8;line-height:1.7;max-width:510px}
-.hero-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.hero .secondary{color:#fff;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.38)}
-
-/* COUNTDOWN */
-.countdown{
- margin-top:18px;border-radius:28px;padding:22px;
- background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
- border:1px solid var(--line);
- backdrop-filter:blur(18px) saturate(190%) brightness(1.06);
- -webkit-backdrop-filter:blur(18px) saturate(190%) brightness(1.06);
- box-shadow:inset 0 1.5px 1px rgba(255,255,255,.45),inset 0 -1px 1px rgba(255,255,255,.08),0 14px 40px rgba(0,0,0,.20);
-}
-.countdown-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.countdown-head strong{font-size:14px}
-.countdown-head span{font-size:11px;color:var(--accent1);letter-spacing:1.2px;font-weight:800}
-.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
-.time-box{
- text-align:center;border-radius:18px;padding:16px 5px;
- background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.22);
- box-shadow:inset 0 1px rgba(255,255,255,.35);
-}
-.time-box strong{font-size:clamp(23px,6vw,35px);display:block;font-variant-numeric:tabular-nums}
-.time-box span{font-size:10px;letter-spacing:1px;color:var(--muted)}
-
-.home-feature{
- display:grid;grid-template-columns:1.1fr .9fr;gap:15px;margin-top:18px;
-}
-.feature-card{
- min-height:160px;position:relative;overflow:hidden;border-radius:25px;padding:22px;
- border:1px solid var(--line);
- background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.015));
- backdrop-filter:blur(16px);
- box-shadow:inset 0 1px rgba(255,255,255,.4);
-}
-.feature-card h3{margin:0 0 9px;font-size:20px}
-.feature-card p{color:var(--muted);font-size:13px;line-height:1.5;max-width:82%}
-.feature-art{font-size:70px;position:absolute;right:12px;bottom:0;opacity:.28;pointer-events:none}
-.feature-card button{position:relative;z-index:2;margin-top:6px}
-
-input,select{
- width:100%;padding:15px 17px;border-radius:17px;
- background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.28);color:var(--text);
- margin:12px 0;outline:none;backdrop-filter:blur(16px);
-}
-select option{background:#17223c;color:white}
-
-.search-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.result{
- border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:18px;
- background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
- cursor:pointer;transition:.2s;backdrop-filter:blur(14px);
-}
-.result:hover{transform:translateY(-3px);border-color:var(--accent1)}
-.result strong{display:block;font-size:17px}
-.result span{display:block;color:var(--muted);font-size:12px;margin-top:6px}
-
-/* SEASON CARDS */
-.season-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.season-card{
- position:relative;min-height:215px;border-radius:23px;overflow:hidden;cursor:pointer;
- isolation:isolate;border:1px solid rgba(255,255,255,.26);
- background:linear-gradient(145deg,var(--c1),var(--c2));
- transition:transform .22s,border .22s;
- box-shadow:inset 0 1px rgba(255,255,255,.45),0 12px 30px rgba(0,0,0,.25);
-}
-.season-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.68)}
-.season-number{position:absolute;top:14px;left:15px;font-size:10px;letter-spacing:2px;color:#ffffffcc;font-weight:800}
-.season-art{position:absolute;right:12px;top:8px;font-size:88px;font-weight:950;color:#ffffff16;pointer-events:none}
-.season-info{position:absolute;bottom:0;left:0;right:0;padding:18px 15px 15px;background:linear-gradient(transparent,#050812f0 48%)}
-.season-info h3{margin:0;font-size:19px;color:white;font-weight:900}
-.season-info p{margin:5px 0 0;font-size:11px;color:#c5d2e8}
-.season-open{font-size:10px;letter-spacing:1.4px;color:var(--accent1);margin-top:11px;font-weight:900}
-.season-card:nth-child(6n+1){--c1:#783a38;--c2:#171421}
-.season-card:nth-child(6n+2){--c1:#235a91;--c2:#111829}
-.season-card:nth-child(6n+3){--c1:#26705f;--c2:#111b23}
-.season-card:nth-child(6n+4){--c1:#67439a;--c2:#1a1428}
-.season-card:nth-child(6n+5){--c1:#8a4269;--c2:#211522}
-.season-card:nth-child(6n){--c1:#936321;--c2:#20151c}
-
-/* DR SEASON 5 COMING SOON STYLING */
-.season-card.coming-soon{
- background:
-  radial-gradient(circle at 80% 20%,var(--accent1),transparent 42%),
-  linear-gradient(145deg,#2a184d,#12162b 60%,#3b1947);
- border:1px solid rgba(255,255,255,.45);
- cursor:default;
-}
-.coming-badge{
- display:inline-block;margin-top:6px;padding:4px 9px;border-radius:10px;
- font-size:9px;font-weight:950;letter-spacing:1.6px;
- color:#081020;background:linear-gradient(120deg,var(--accent1),var(--accent2));
-}
-.mini-countdown{
- display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;
-}
-.mini-cd-box{
- background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);
- border-radius:9px;padding:5px 2px;text-align:center;backdrop-filter:blur(8px);
-}
-.mini-cd-box strong{display:block;font-size:11px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
-.mini-cd-box span{display:block;font-size:7px;letter-spacing:.6px;color:#cbd6eb;margin-top:1px}
-
-.episode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.card{
- min-height:145px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.28);
- cursor:pointer;position:relative;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
- transition:.2s;backdrop-filter:blur(14px);
-}
-.card:hover{transform:translateY(-3px);border-color:var(--accent1)}
-.card-art{font-size:70px;font-weight:900;opacity:.32;padding:12px}
-.card-info{position:absolute;bottom:0;left:0;right:0;padding:17px;background:linear-gradient(transparent,#050812f0 48%);font-weight:800;color:#fff}
-.card-info small{display:block;color:#c5d2e8;font-size:12px;margin-top:5px;font-weight:500}
-.detail{
- border-radius:30px;padding:clamp(23px,5vw,40px);
- background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.02));
- border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(22px);
- box-shadow:inset 0 1px rgba(255,255,255,.5);
-}
-.detail h1{font-size:clamp(30px,5vw,45px);margin:14px 0}
-.detail p{color:var(--muted);line-height:1.6}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
-
-/* PROFILE WITH BANNER, AVATAR & EDITOR */
-.profile-card{
- position:relative;overflow:hidden;text-align:center;border-radius:32px;padding:0 24px 28px;
- border:1px solid var(--line);
- background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.015)),var(--glass);
- backdrop-filter:blur(22px) saturate(200%) brightness(1.06);
- -webkit-backdrop-filter:blur(22px) saturate(200%) brightness(1.06);
- box-shadow:inset 0 1.5px 1px rgba(255,255,255,.45),0 18px 45px rgba(0,0,0,.25);
-}
-.profile-banner{
- margin:0 -24px;height:148px;position:relative;
- background:linear-gradient(125deg,var(--hero1),var(--accent1),var(--hero3));
- background-size:cover;background-position:center;
- border-bottom:1px solid rgba(255,255,255,.28);
- transition:background .35s ease;
-}
-.profile-banner:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.42));
-}
-.profile-avatar{
- width:104px;height:104px;margin:-52px auto 12px;position:relative;z-index:2;
- border-radius:50%;display:grid;place-items:center;font-size:48px;overflow:hidden;
- background:linear-gradient(135deg,var(--hero1),var(--hero3));
- border:3.5px solid #ffffff;
- box-shadow:0 10px 30px rgba(0,0,0,.42),0 0 24px rgba(255,255,255,.22);
-}
-.profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.profile-card h2{margin:6px 0 4px;font-size:24px;font-weight:900}
-.profile-card p.muted{margin:0 auto;max-width:440px;font-size:13px}
-.profile-stats{display:flex;justify-content:center;gap:38px;margin:20px 0 18px}
-.profile-stats strong{display:block;font-size:24px}
-.profile-stats span{font-size:12px;color:var(--muted)}
-.profile-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-
-.profile-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 15px}
-.profile-tab{
- border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.05);
- color:var(--muted);backdrop-filter:blur(14px);
-}
-.profile-tab.active{
- color:var(--text);border-color:rgba(255,255,255,.65);
- background:rgba(255,255,255,.15);box-shadow:inset 0 1px rgba(255,255,255,.5);
-}
-.profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.profile-item{
- padding:18px;border-radius:20px;background:rgba(255,255,255,.06);
- border:1px solid rgba(255,255,255,.25);cursor:pointer;transition:.18s;backdrop-filter:blur(12px);
-}
-.profile-item:hover{transform:translateY(-2px);border-color:var(--accent1)}
-.profile-item strong{display:block}
-.profile-item small{color:var(--muted);font-size:11px}
-.empty{color:var(--muted);padding:15px}
-
-/* PROFILE EDITOR MODAL */
-.modal-backdrop{
- position:fixed;inset:0;z-index:1200;display:none;align-items:center;justify-content:center;
- padding:18px;background:rgba(4,7,16,.62);backdrop-filter:blur(10px);
-}
-.modal-backdrop.open{display:flex;animation:fadeIn .2s ease}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.modal-card{
- width:min(520px,100%);max-height:86dvh;overflow-y:auto;border-radius:30px;padding:24px;
- background:
-  radial-gradient(120% 140% at 15% 0%,rgba(255,255,255,.14),transparent 52%),
-  linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),
-  rgba(12,17,34,.86);
- border:1px solid rgba(255,255,255,.38);
- backdrop-filter:blur(24px) saturate(210%);
- -webkit-backdrop-filter:blur(24px) saturate(210%);
- box-shadow:0 28px 80px rgba(0,0,0,.65),inset 0 1.5px 1px rgba(255,255,255,.65);
-}
-.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.modal-head h3{margin:0;font-size:20px;font-weight:900}
-.icon-close{
- width:36px;height:36px;padding:0;border-radius:50%;display:grid;place-items:center;
- background:rgba(255,255,255,.12);color:var(--text);border:1px solid rgba(255,255,255,.28);
-}
-.edit-section{margin:16px 0}
-.edit-label{display:block;font-size:11px;font-weight:850;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.avatar-choices{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
-.emoji-btn{
- padding:9px 4px;border-radius:13px;font-size:20px;background:rgba(255,255,255,.07);
- border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;
-}
-.emoji-btn.active{border-color:#fff;background:rgba(255,255,255,.22);box-shadow:0 0 14px rgba(255,255,255,.28)}
-.banner-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.banner-preset{
- height:46px;border-radius:14px;border:2px solid rgba(255,255,255,.22);
- cursor:pointer;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:5px 8px;
- font-size:10px;font-weight:800;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8);
-}
-.banner-preset.active{border-color:#fff;box-shadow:0 0 0 2px var(--accent1)}
-.upload-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
-.upload-btn{
- display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:14px;
- font-size:12px;font-weight:800;cursor:pointer;color:var(--text);
- background:rgba(255,255,255,.11);border:1px dashed rgba(255,255,255,.45);
-}
-.modal-footer{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
-
-/* SETTINGS */
-.settings-panel{
- border-radius:26px;padding:22px;border:1px solid var(--line);
- background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.015));
- backdrop-filter:blur(20px) saturate(200%) brightness(1.06);
- -webkit-backdrop-filter:blur(20px) saturate(200%) brightness(1.06);
- box-shadow:inset 0 1.5px 1px rgba(255,255,255,.45),inset 0 -1px 1px rgba(255,255,255,.08),0 14px 38px rgba(0,0,0,.20);
- margin-bottom:17px;
-}
-.settings-panel h3{margin:0 0 6px;font-size:18px;font-weight:850}
-.account-actions{display:flex;gap:10px;flex-wrap:wrap}
-.account-actions button{flex:1;min-width:110px}
-.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
-.mode-button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.28);color:var(--text);padding:15px 5px}
-.mode-button.active{border-color:var(--accent1);color:var(--accent1);background:rgba(255,255,255,.14)}
-.release{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.14)}
-.release:last-child{border:0}
-.release h3{margin:0 0 7px;color:var(--accent1);font-size:16px}
-.release p{color:var(--muted);line-height:1.6;margin:0;font-size:14px}
-
-/* REFERENCE-INSPIRED LIQUID GLASS LENS BUBBLE WITH CHROMATIC PRISM RIM */
-.glass-lens{
- position:absolute;
- top:3px;bottom:3px;left:0;
- border-radius:999px;
- pointer-events:none;
- z-index:1;
- opacity:0;
- overflow:visible;
- /* Clear transparent core + raised convex glass edge shading */
- background:
-  radial-gradient(125% 105% at 50% 4%, rgba(255,255,255,.24), rgba(255,255,255,.03) 54%, rgba(255,255,255,.14) 100%);
- border:1.5px solid rgba(255,255,255,.78);
- backdrop-filter:blur(6px) saturate(235%) contrast(1.06) brightness(1.12);
- -webkit-backdrop-filter:blur(6px) saturate(235%) contrast(1.06) brightness(1.12);
- /* Chromatic aberration / rainbow-prism edge dispersion + raised specular boundary */
- box-shadow:
-  0 8px 24px rgba(0,0,0,.42),
-  -3.5px 0 8px rgba(255,64,102,.34),
-  -1.5px 0 5px rgba(255,176,46,.24),
-  1.5px 0 5px rgba(125,108,255,.26),
-  3.5px 0 8px rgba(48,224,255,.36),
-  0 -2.5px 7px rgba(120,220,255,.28),
-  0 2.5px 7px rgba(255,110,190,.24),
-  inset 0 2px 1.5px rgba(255,255,255,.92),
-  inset 0 -2px 2px rgba(255,255,255,.45),
-  inset 3px 0 5px rgba(255,75,115,.22),
-  inset -3px 0 5px rgba(55,225,255,.24);
- transition:
-  transform .42s cubic-bezier(.2,1.38,.32,1),
-  width .36s cubic-bezier(.2,1.38,.32,1),
-  height .36s cubic-bezier(.2,1.38,.32,1),
-  top .36s cubic-bezier(.2,1.38,.32,1),
-  opacity .22s ease,
-  box-shadow .25s ease;
- will-change:transform,width,height,top;
+/* ==========================================================================
+   APPEARANCE MODES (DARK, LIGHT, BLINDNESS)
+   ========================================================================== */
+body.light {
+  --bg: #edf2ff;
+  --text: #17233b;
+  --muted: #5b6b88;
+  --glass: rgba(255, 255, 255, .28);
+  --line: rgba(255, 255, 255, .88);
+  background:
+    radial-gradient(ellipse at 12% 0%, var(--glow1), transparent 44%),
+    radial-gradient(ellipse at 88% 15%, var(--glow2), transparent 40%),
+    radial-gradient(ellipse at 50% 96%, var(--glow1), transparent 48%),
+    #edf2ff;
 }
 
-/* Top glossy crescent specular highlight inside the lens */
-.glass-lens::before{
- content:"";
- position:absolute;
- top:2px;left:12%;right:12%;height:42%;
- border-radius:999px;
- pointer-events:none;
- background:linear-gradient(
-  180deg,
-  rgba(255,255,255,.46) 0%,
-  rgba(255,255,255,.10) 65%,
-  transparent 100%
- );
+body.blind {
+  --bg: #000000;
+  --text: #ffffff;
+  --muted: #c5c5c5;
+  --glass: #111111;
+  --line: #444444;
+  background: #000000 !important;
+  filter: grayscale(1);
 }
 
-/* Prismatic rainbow dispersion ring around the curved lens boundary */
-.glass-lens::after{
- content:"";
- position:absolute;
- inset:-2px;
- border-radius:inherit;
- pointer-events:none;
- padding:2px;
- background:linear-gradient(
-  105deg,
-  rgba(255,68,108,.62) 0%,
-  rgba(255,188,52,.45) 18%,
-  rgba(80,255,180,.22) 36%,
-  rgba(64,224,255,.68) 54%,
-  rgba(148,112,255,.65) 76%,
-  rgba(255,78,168,.62) 100%
- );
- -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
- -webkit-mask-composite:xor;
- mask-composite:exclude;
- opacity:.72;
- transition:opacity .25s ease;
+body.light .glass,
+body.light .panel,
+body.light .top-island,
+body.light .bottom,
+body.light .era-bar,
+body.light .season-card,
+body.light .modal-card,
+body.light .profile-card {
+  color: #17233b;
 }
 
-.glass-lens.visible{opacity:1}
-
-/* Raised, puffed glass bubble while sliding/dragging finger */
-.glass-lens.dragging{
- top:-2px;
- bottom:-2px;
- backdrop-filter:blur(8px) saturate(265%) contrast(1.1) brightness(1.16);
- -webkit-backdrop-filter:blur(8px) saturate(265%) contrast(1.1) brightness(1.16);
- box-shadow:
-  0 14px 34px rgba(0,0,0,.55),
-  -5px 0 12px rgba(255,62,104,.52),
-  -2.5px 0 7px rgba(255,186,48,.36),
-  2.5px 0 7px rgba(138,105,255,.38),
-  5px 0 12px rgba(42,226,255,.55),
-  0 -3.5px 10px rgba(110,226,255,.42),
-  0 3.5px 10px rgba(255,105,195,.36),
-  inset 0 2.5px 2px rgba(255,255,255,.98),
-  inset 0 -2.5px 2.5px rgba(255,255,255,.55),
-  inset 4.5px 0 7px rgba(255,72,115,.34),
-  inset -4.5px 0 7px rgba(52,226,255,.36);
- transition:opacity .16s ease, box-shadow .16s ease;
-}
-.glass-lens.dragging::after{
- opacity:1;
+body.light input,
+body.light select {
+  color: #17233b;
+  background: rgba(255, 255, 255, .56);
+  border-color: rgba(255, 255, 255, .94);
 }
 
-/* DETACHED ERA BAR ABOVE BOTTOM BAR (WILFILM | WILDBRAIN | DR) */
-.era-bar{
- position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
- width:min(360px,calc(100% - 76px));padding:5px;border-radius:999px;
- display:flex;justify-content:space-between;align-items:center;gap:4px;z-index:998;overflow:visible;
- touch-action:none;
-}
-.era-bar:before{
- content:"";position:absolute;top:0;left:12%;right:12%;height:1px;pointer-events:none;border-radius:inherit;
- background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);
-}
-.era-nav{
- position:relative;z-index:2;flex:1;text-align:center;padding:8px 6px;
- border-radius:999px;color:#ffffff;opacity:.84;font-size:11px;font-weight:850;letter-spacing:.3px;
- cursor:pointer;transition:opacity .22s ease,transform .22s ease,text-shadow .22s ease;user-select:none;-webkit-user-select:none;
-}
-.era-nav.active{
- color:#ffffff;opacity:1;transform:scale(1.04);
- text-shadow:0 0 10px rgba(255,255,255,.65);
+body.light .secondary {
+  color: #17233b;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .64), rgba(255, 255, 255, .24));
+  border-color: rgba(255, 255, 255, .92);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .08), inset 0 1px 1px #ffffff;
 }
 
-/* FOUR ITEM CRYSTAL LIQUID GLASS BOTTOM TAB BAR */
-.bottom{
- position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
- width:min(640px,calc(100% - 20px));padding:6px;border-radius:999px;
- display:flex;justify-content:space-around;align-items:stretch;z-index:999;overflow:visible;
- touch-action:none;
+body.light .season-info {
+  background: linear-gradient(transparent, #ffffffef 45%);
 }
-.bottom:before{
- content:"";position:absolute;top:0;left:10%;right:10%;height:1px;pointer-events:none;border-radius:inherit;
- background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);
-}
-.bottom .glass-lens{
- top:4px;bottom:4px;border-radius:999px;
-}
-.bottom .glass-lens.dragging{
- top:-2px;bottom:-2px;
-}
-.nav{
- position:relative;z-index:2;flex:1;min-width:0;text-align:center;padding:9px 2px;
- border-radius:999px;color:#ffffff;opacity:.84;font-size:10px;font-weight:800;cursor:pointer;
- display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
- transition:opacity .22s ease,transform .22s ease,text-shadow .22s ease;user-select:none;-webkit-user-select:none;
-}
-.nav svg{width:22px;height:22px;display:block;color:#ffffff;transition:transform .25s cubic-bezier(.2,1.38,.32,1),filter .25s ease}
-.nav.active{
- color:#ffffff;opacity:1;
- text-shadow:0 0 10px rgba(255,255,255,.55);
-}
-.nav.active svg{filter:drop-shadow(0 0 8px rgba(255,255,255,.65));transform:translateY(-1.5px) scale(1.08)}
 
-/* TOAST NOTIFICATION */
-.toast{
- position:fixed;top:calc(env(safe-area-inset-top) + 82px);left:50%;
- transform:translateX(-50%) translateY(-16px);
- padding:11px 18px;border-radius:22px;font-size:12px;font-weight:800;color:#fff;
- background:rgba(15,23,42,.82);border:1px solid rgba(255,255,255,.35);
- backdrop-filter:blur(16px);box-shadow:0 12px 32px rgba(0,0,0,.4);
- opacity:0;pointer-events:none;transition:.25s ease;z-index:1300;white-space:nowrap;
+body.light .season-info p {
+  color: #596a85;
 }
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-@media(max-width:750px){
- .season-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .season-card{min-height:198px}
- .episode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .search-results{grid-template-columns:repeat(2,minmax(0,1fr))}
- .home-feature{grid-template-columns:1fr}
- main{padding:22px 4%}
- .hero{border-radius:27px}
- .profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .avatar-choices{grid-template-columns:repeat(4,1fr)}
+body.light .card-info {
+  background: linear-gradient(transparent, #ffffffef 45%);
+  color: #17233b;
 }
-@media(max-width:370px){
- .nav{font-size:9px}.nav svg{width:20px;height:20px}
- .bottom{padding:5px}.nav{padding:9px 1px}
+
+body.light .card-info small {
+  color: #596a85;
+}
+
+body.light .modal-card {
+  background:
+    radial-gradient(120% 140% at 15% 0%, rgba(255, 255, 255, .86), rgba(255, 255, 255, .48) 55%),
+    linear-gradient(145deg, rgba(255, 255, 255, .76), rgba(240, 246, 255, .62));
+  border-color: #ffffff;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, .18), inset 0 1.5px 1px #ffffff;
+}
+
+/* ==========================================================================
+   BUBBLE-TRANSPARENT GLASS BARS WITH THIN GLOSSY RIM HIGHLIGHTS
+   ========================================================================== */
+.bubble-shell {
+  background:
+    radial-gradient(140% 120% at 50% 0%, rgba(255, 255, 255, .075), rgba(255, 255, 255, .003) 58%, rgba(255, 255, 255, .025) 100%);
+  border: 1px solid rgba(255, 255, 255, .26);
+  backdrop-filter: blur(2.5px) saturate(185%) brightness(1.04);
+  -webkit-backdrop-filter: blur(2.5px) saturate(185%) brightness(1.04);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, .24),
+    inset 0 1.2px .9px rgba(255, 255, 255, .78),
+    inset 0 -1px .8px rgba(255, 255, 255, .14),
+    inset 1px 0 2px rgba(255, 255, 255, .12),
+    inset -1px 0 2px rgba(255, 255, 255, .12);
+}
+
+.bubble-shell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .92), transparent);
+}
+
+/* Subtle prismatic bubble catchlight around outer glass shells */
+.bubble-shell::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  padding: 1px;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 68, 108, .26) 0%,
+    rgba(255, 188, 52, .18) 20%,
+    rgba(64, 224, 255, .30) 52%,
+    rgba(148, 112, 255, .28) 78%,
+    rgba(255, 78, 168, .26) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: .72;
+}
+
+body.light .bubble-shell {
+  background:
+    radial-gradient(140% 120% at 50% 0%, rgba(255, 255, 255, .18), rgba(255, 255, 255, .008) 60%, rgba(255, 255, 255, .07) 100%);
+  border: 1px solid rgba(255, 255, 255, .78);
+  backdrop-filter: blur(2.5px) saturate(190%) brightness(1.04);
+  -webkit-backdrop-filter: blur(2.5px) saturate(190%) brightness(1.04);
+  box-shadow:
+    0 10px 26px rgba(15, 28, 58, .08),
+    inset 0 1.2px 1px rgba(255, 255, 255, .96),
+    inset 0 -1px 1px rgba(140, 175, 235, .28);
+}
+
+/* ==========================================================================
+   TOP DYNAMIC ISLAND SERIES BAR
+   ========================================================================== */
+header {
+  position: sticky;
+  top: calc(env(safe-area-inset-top) + 10px);
+  z-index: 200;
+  width: min(650px, calc(100% - 22px));
+  margin: 0 auto;
+}
+
+.top-island {
+  position: relative;
+  width: 100%;
+  border-radius: 36px;
+  overflow: visible;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    border-radius .46s cubic-bezier(.2, 1.26, .28, 1),
+    box-shadow .35s ease,
+    border-color .35s ease,
+    background .35s ease;
+}
+
+.top-island-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 62px;
+  padding: 12px 24px;
+  transition: transform .22s cubic-bezier(.22, 1.38, .36, 1);
+}
+
+.top-island-bar:active {
+  transform: scale(.98);
+}
+
+.top-island.expanded {
+  border-radius: 30px;
+  border-color: rgba(255, 255, 255, .44);
+  background:
+    radial-gradient(135% 115% at 50% 0%, rgba(255, 255, 255, .09), rgba(255, 255, 255, .006) 62%, rgba(255, 255, 255, .03) 100%);
+  backdrop-filter: blur(3.5px) saturate(195%) brightness(1.05);
+  -webkit-backdrop-filter: blur(3.5px) saturate(195%) brightness(1.05);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, .28),
+    -3px 0 8px rgba(255, 68, 108, .18),
+    3px 0 8px rgba(64, 224, 255, .20),
+    inset 0 1.3px 1.1px rgba(255, 255, 255, .88),
+    inset 0 -1px 1px rgba(255, 255, 255, .18);
+}
+
+body.light .top-island.expanded {
+  background:
+    radial-gradient(135% 115% at 50% 0%, rgba(255, 255, 255, .24), rgba(255, 255, 255, .02) 62%, rgba(255, 255, 255, .10) 100%);
+  backdrop-filter: blur(3.5px) saturate(195%) brightness(1.05);
+  -webkit-backdrop-filter: blur(3.5px) saturate(195%) brightness(1.05);
+  border-color: rgba(255, 255, 255, .92);
+}
+
+.logo {
+  position: relative;
+  font-size: clamp(22px, 5.8vw, 28px);
+  font-weight: 950;
+  letter-spacing: -1.3px;
+  display: flex;
+  align-items: center;
+}
+
+.watch {
+  background: linear-gradient(120deg, var(--accent1), var(--accent-mid), var(--accent2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color: transparent;
+  transition: background .4s;
+}
+
+.series-chevron {
+  font-size: 11px;
+  color: #ffffff;
+  opacity: .88;
+  margin-left: 8px;
+  transition: transform .38s cubic-bezier(.2, 1.3, .3, 1);
+  display: inline-flex;
+  align-items: center;
+}
+
+body.light .series-chevron {
+  color: #17233b;
+}
+
+.top-island.expanded .series-chevron {
+  transform: rotate(180deg);
+}
+
+.island-drawer {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows .46s cubic-bezier(.2, 1.26, .28, 1),
+    opacity .28s ease;
+}
+
+.top-island.expanded .island-drawer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.island-drawer-inner {
+  overflow: hidden;
+  padding: 0 12px;
+  transition: padding .42s cubic-bezier(.2, 1.26, .28, 1);
+}
+
+.top-island.expanded .island-drawer-inner {
+  padding: 0 12px 14px;
+}
+
+.island-divider {
+  height: 1px;
+  margin: 0 8px 10px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .28), transparent);
+}
+
+.series-menu-label {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--muted);
+  padding: 2px 10px 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.series-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: .18s ease;
+  margin-bottom: 4px;
+}
+
+.series-option:last-child {
+  margin-bottom: 0;
+}
+
+.series-option:hover {
+  background: rgba(255, 255, 255, .07);
+  border-color: rgba(255, 255, 255, .24);
+}
+
+.series-option.active {
+  background: rgba(255, 255, 255, .12);
+  border-color: rgba(255, 255, 255, .45);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .45);
+}
+
+body.light .series-option:hover {
+  background: rgba(23, 35, 59, .05);
+  border-color: rgba(23, 35, 59, .14);
+}
+
+body.light .series-option.active {
+  background: rgba(23, 35, 59, .09);
+  border-color: rgba(23, 35, 59, .28);
+}
+
+.series-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.series-swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+}
+
+.series-meta strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 850;
+}
+
+.series-meta small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.series-check {
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--accent1);
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.series-option.active .series-check {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   MAIN LAYOUT & PAGES
+   ========================================================================== */
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 28px 5%;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+  animation: enter .3s ease;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+button {
+  border: 0;
+  border-radius: 16px;
+  padding: 13px 17px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+  font-size: 14px;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.primary {
+  background: linear-gradient(120deg, var(--accent1), var(--accent-mid) 55%, var(--accent2));
+  color: #071120;
+  box-shadow: 0 7px 25px rgba(101, 220, 255, .25), inset 0 1px rgba(255, 255, 255, .85);
+}
+
+.secondary {
+  color: var(--text);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .03));
+  border: 1px solid rgba(255, 255, 255, .35);
+  backdrop-filter: blur(14px);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 26px 0 16px;
+  gap: 12px;
+}
+
+.heading h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -.7px;
+  font-weight: 900;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   HERO, COUNTDOWN & FEATURE CARDS
+   ========================================================================== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  padding: clamp(24px, 5vw, 46px);
+  min-height: 345px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background:
+    radial-gradient(circle at 86% 18%, var(--accent1), transparent 34%),
+    radial-gradient(circle at 80% 90%, var(--accent2), transparent 42%),
+    linear-gradient(125deg, var(--hero1), var(--hero2) 52%, var(--hero3));
+  box-shadow: 0 26px 80px rgba(0, 0, 0, .44), inset 0 1.5px 1px rgba(255, 255, 255, .55);
+  transition: background .5s ease;
+}
+
+.hero:after {
+  content: attr(data-symbol);
+  position: absolute;
+  right: 3%;
+  top: -55px;
+  font-size: clamp(180px, 38vw, 340px);
+  font-weight: 950;
+  color: #ffffff0e;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  font-size: 10px;
+  letter-spacing: 2.6px;
+  font-weight: 900;
+  color: var(--accent1);
+  border: 1px solid rgba(255, 255, 255, .32);
+  border-radius: 30px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, .06);
+  backdrop-filter: blur(12px);
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7.8vw, 72px);
+  line-height: .98;
+  margin: 20px 0 13px;
+  letter-spacing: -2.8px;
+  color: #ffffff;
+}
+
+.hero p {
+  color: #dce6f8;
+  line-height: 1.7;
+  max-width: 510px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.hero .secondary {
+  color: #ffffff;
+  background: rgba(255, 255, 255, .09);
+  border-color: rgba(255, 255, 255, .38);
+}
+
+.countdown {
+  margin-top: 18px;
+  border-radius: 28px;
+  padding: 22px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .015));
+  border: 1px solid var(--line);
+  backdrop-filter: blur(18px) saturate(190%) brightness(1.06);
+  -webkit-backdrop-filter: blur(18px) saturate(190%) brightness(1.06);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, .45), inset 0 -1px 1px rgba(255, 255, 255, .08), 0 14px 40px rgba(0, 0, 0, .20);
+}
+
+.countdown-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.countdown-head strong {
+  font-size: 14px;
+}
+
+.countdown-head span {
+  font-size: 11px;
+  color: var(--accent1);
+  letter-spacing: 1.2px;
+  font-weight: 800;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.time-box {
+  text-align: center;
+  border-radius: 18px;
+  padding: 16px 5px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .22);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .35);
+}
+
+.time-box strong {
+  font-size: clamp(23px, 6vw, 35px);
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-box span {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.home-feature {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.feature-card {
+  min-height: 160px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 25px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .015));
+  backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .4);
+}
+
+.feature-card h3 {
+  margin: 0 0 9px;
+  font-size: 20px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 82%;
+}
+
+.feature-art {
+  font-size: 70px;
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  opacity: .28;
+  pointer-events: none;
+}
+
+.feature-card button {
+  position: relative;
+  z-index: 2;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   SEARCH, SEASONS, EPISODES & DETAILS
+   ========================================================================== */
+input,
+select {
+  width: 100%;
+  padding: 15px 17px;
+  border-radius: 17px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .28);
+  color: var(--text);
+  margin: 12px 0;
+  outline: none;
+  backdrop-filter: blur(16px);
+}
+
+select option {
+  background: #17223c;
+  color: #ffffff;
+}
+
+.search-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.result {
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 20px;
+  padding: 18px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02));
+  cursor: pointer;
+  transition: .2s;
+  backdrop-filter: blur(14px);
+}
+
+.result:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent1);
+}
+
+.result strong {
+  display: block;
+  font-size: 17px;
+}
+
+.result span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.season-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.season-card {
+  position: relative;
+  min-height: 215px;
+  border-radius: 23px;
+  overflow: hidden;
+  cursor: pointer;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, .26);
+  background: linear-gradient(145deg, var(--c1), var(--c2));
+  transition: transform .22s, border .22s;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .45), 0 12px 30px rgba(0, 0, 0, .25);
+}
+
+.season-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, .68);
+}
+
+.season-number {
+  position: absolute;
+  top: 14px;
+  left: 15px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #ffffffcc;
+  font-weight: 800;
+}
+
+.season-art {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  font-size: 88px;
+  font-weight: 950;
+  color: #ffffff16;
+  pointer-events: none;
+}
+
+.season-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 18px 15px 15px;
+  background: linear-gradient(transparent, #050812f0 48%);
+}
+
+.season-info h3 {
+  margin: 0;
+  font-size: 19px;
+  color: #ffffff;
+  font-weight: 900;
+}
+
+.season-info p {
+  margin: 5px 0 0;
+  font-size: 11px;
+  color: #c5d2e8;
+}
+
+.season-open {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  color: var(--accent1);
+  margin-top: 11px;
+  font-weight: 900;
+}
+
+.season-card:nth-child(6n+1) { --c1: #783a38; --c2: #171421; }
+.season-card:nth-child(6n+2) { --c1: #235a91; --c2: #111829; }
+.season-card:nth-child(6n+3) { --c1: #26705f; --c2: #111b23; }
+.season-card:nth-child(6n+4) { --c1: #67439a; --c2: #1a1428; }
+.season-card:nth-child(6n+5) { --c1: #8a4269; --c2: #211522; }
+.season-card:nth-child(6n)   { --c1: #936321; --c2: #20151c; }
+
+.season-card.coming-soon {
+  background:
+    radial-gradient(circle at 80% 20%, var(--accent1), transparent 42%),
+    linear-gradient(145deg, #2a184d, #12162b 60%, #3b1947);
+  border: 1px solid rgba(255, 255, 255, .45);
+  cursor: pointer;
+}
+
+.coming-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 9px;
+  border-radius: 10px;
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: 1.6px;
+  color: #081020;
+  background: linear-gradient(120deg, var(--accent1), var(--accent2));
+}
+
+.mini-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.mini-cd-box {
+  background: rgba(255, 255, 255, .10);
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 9px;
+  padding: 5px 2px;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.mini-cd-box strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 900;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-cd-box span {
+  display: block;
+  font-size: 7px;
+  letter-spacing: .6px;
+  color: #cbd6eb;
+  margin-top: 1px;
+}
+
+.episode-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.card {
+  min-height: 145px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .28);
+  cursor: pointer;
+  position: relative;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02));
+  transition: .2s;
+  backdrop-filter: blur(14px);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent1);
+}
+
+.card-art {
+  font-size: 70px;
+  font-weight: 900;
+  opacity: .32;
+  padding: 12px;
+}
+
+.card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 17px;
+  background: linear-gradient(transparent, #050812f0 48%);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.card-info small {
+  display: block;
+  color: #c5d2e8;
+  font-size: 12px;
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.detail {
+  border-radius: 30px;
+  padding: clamp(23px, 5vw, 40px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02));
+  border: 1px solid rgba(255, 255, 255, .35);
+  backdrop-filter: blur(22px);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .5);
+}
+
+.detail h1 {
+  font-size: clamp(30px, 5vw, 45px);
+  margin: 14px 0;
+}
+
+.detail p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+/* ==========================================================================
+   PROFILE & PROFILE STUDIO MODAL
+   ========================================================================== */
+.profile-card {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  border-radius: 32px;
+  padding: 0 24px 28px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .015)), var(--glass);
+  backdrop-filter: blur(22px) saturate(200%) brightness(1.06);
+  -webkit-backdrop-filter: blur(22px) saturate(200%) brightness(1.06);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, .45), 0 18px 45px rgba(0, 0, 0, .25);
+}
+
+.profile-banner {
+  margin: 0 -24px;
+  height: 148px;
+  position: relative;
+  background: linear-gradient(125deg, var(--hero1), var(--accent1), var(--hero3));
+  background-size: cover;
+  background-position: center;
+  border-bottom: 1px solid rgba(255, 255, 255, .28);
+  transition: background .35s ease;
+}
+
+.profile-banner:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .08), rgba(0, 0, 0, .42));
+}
+
+.profile-avatar {
+  width: 104px;
+  height: 104px;
+  margin: -52px auto 12px;
+  position: relative;
+  z-index: 2;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--hero1), var(--hero3));
+  border: 3.5px solid #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .42), 0 0 24px rgba(255, 255, 255, .22);
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-card h2 {
+  margin: 6px 0 4px;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.profile-card p.muted {
+  margin: 0 auto;
+  max-width: 440px;
+  font-size: 13px;
+}
+
+.profile-stats {
+  display: flex;
+  justify-content: center;
+  gap: 38px;
+  margin: 20px 0 18px;
+}
+
+.profile-stats strong {
+  display: block;
+  font-size: 24px;
+}
+
+.profile-stats span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.profile-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.profile-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 24px 0 15px;
+}
+
+.profile-tab {
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: rgba(255, 255, 255, .05);
+  color: var(--muted);
+  backdrop-filter: blur(14px);
+}
+
+.profile-tab.active {
+  color: var(--text);
+  border-color: rgba(255, 255, 255, .65);
+  background: rgba(255, 255, 255, .15);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .5);
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.profile-item {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .25);
+  cursor: pointer;
+  transition: .18s;
+  backdrop-filter: blur(12px);
+}
+
+.profile-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent1);
+}
+
+.profile-item strong {
+  display: block;
+}
+
+.profile-item small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 15px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(4, 7, 16, .62);
+  backdrop-filter: blur(10px);
+}
+
+.modal-backdrop.open {
+  display: flex;
+  animation: fadeIn .2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-card {
+  width: min(520px, 100%);
+  max-height: 86dvh;
+  overflow-y: auto;
+  border-radius: 30px;
+  padding: 24px;
+  background:
+    radial-gradient(120% 140% at 15% 0%, rgba(255, 255, 255, .14), transparent 52%),
+    linear-gradient(145deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02)),
+    rgba(12, 17, 34, .88);
+  border: 1px solid rgba(255, 255, 255, .38);
+  backdrop-filter: blur(24px) saturate(210%);
+  -webkit-backdrop-filter: blur(24px) saturate(210%);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, .65), inset 0 1.5px 1px rgba(255, 255, 255, .65);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.modal-head h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.icon-close {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, .12);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, .28);
+}
+
+.edit-section {
+  margin: 16px 0;
+}
+
+.edit-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.avatar-choices {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 7px;
+}
+
+.emoji-btn {
+  padding: 9px 4px;
+  border-radius: 13px;
+  font-size: 20px;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .18);
+  display: grid;
+  place-items: center;
+}
+
+.emoji-btn.active {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, .22);
+  box-shadow: 0 0 14px rgba(255, 255, 255, .28);
+}
+
+.banner-choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.banner-preset {
+  height: 46px;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, .22);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  padding: 5px 8px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .8);
+}
+
+.banner-preset.active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--accent1);
+}
+
+.upload-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  align-items: center;
+}
+
+.upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  color: var(--text);
+  background: rgba(255, 255, 255, .11);
+  border: 1px dashed rgba(255, 255, 255, .45);
+}
+
+.modal-footer {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+/* ==========================================================================
+   SETTINGS & UPDATE HISTORY
+   ========================================================================== */
+.settings-panel {
+  border-radius: 26px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .015));
+  backdrop-filter: blur(20px) saturate(200%) brightness(1.06);
+  -webkit-backdrop-filter: blur(20px) saturate(200%) brightness(1.06);
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, .45), inset 0 -1px 1px rgba(255, 255, 255, .08), 0 14px 38px rgba(0, 0, 0, .20);
+  margin-bottom: 17px;
+}
+
+.settings-panel h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 850;
+}
+
+.account-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.account-actions button {
+  flex: 1;
+  min-width: 110px;
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.mode-button {
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .28);
+  color: var(--text);
+  padding: 15px 5px;
+}
+
+.mode-button.active {
+  border-color: var(--accent1);
+  color: var(--accent1);
+  background: rgba(255, 255, 255, .14);
+}
+
+.release {
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+}
+
+.release:last-child {
+  border: 0;
+}
+
+.release h3 {
+  margin: 0 0 7px;
+  color: var(--accent1);
+  font-size: 16px;
+}
+
+.release p {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   SLIDING BUBBLE LENS & FLOATING BARS (DETACHED ERA BAR + BOTTOM BAR)
+   ========================================================================== */
+.glass-lens {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  overflow: visible;
+  background:
+    radial-gradient(125% 105% at 50% 4%, rgba(255, 255, 255, .18), rgba(255, 255, 255, .006) 56%, rgba(255, 255, 255, .10) 100%);
+  border: 1.5px solid rgba(255, 255, 255, .88);
+  backdrop-filter: blur(3px) saturate(245%) contrast(1.07) brightness(1.13);
+  -webkit-backdrop-filter: blur(3px) saturate(245%) contrast(1.07) brightness(1.13);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, .34),
+    -3.5px 0 8px rgba(255, 64, 102, .34),
+    -1.5px 0 5px rgba(255, 176, 46, .24),
+    1.5px 0 5px rgba(125, 108, 255, .26),
+    3.5px 0 8px rgba(48, 224, 255, .36),
+    0 -2.5px 7px rgba(120, 220, 255, .28),
+    0 2.5px 7px rgba(255, 110, 190, .24),
+    inset 0 2px 1.5px rgba(255, 255, 255, .96),
+    inset 0 -2px 2px rgba(255, 255, 255, .52),
+    inset 3px 0 5px rgba(255, 75, 115, .24),
+    inset -3px 0 5px rgba(55, 225, 255, .26);
+  transition:
+    transform .46s cubic-bezier(.22, 1.42, .32, 1),
+    width .40s cubic-bezier(.22, 1.42, .32, 1),
+    height .40s cubic-bezier(.22, 1.42, .32, 1),
+    top .40s cubic-bezier(.22, 1.42, .32, 1),
+    opacity .24s ease,
+    box-shadow .25s ease;
+  will-change: transform, width, height, top;
+}
+
+.glass-lens.hop {
+  top: -1px;
+  bottom: -1px;
+  transition:
+    transform .48s cubic-bezier(.22, 1.45, .30, 1),
+    width .42s cubic-bezier(.22, 1.45, .30, 1),
+    height .42s cubic-bezier(.22, 1.45, .30, 1),
+    top .22s cubic-bezier(.22, 1.45, .30, 1),
+    bottom .22s cubic-bezier(.22, 1.45, .30, 1),
+    opacity .22s ease,
+    box-shadow .25s ease;
+}
+
+.glass-lens::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 12%;
+  right: 12%;
+  height: 42%;
+  border-radius: 999px;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, .46) 0%,
+    rgba(255, 255, 255, .10) 65%,
+    transparent 100%
+  );
+}
+
+.glass-lens::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 2px;
+  background: linear-gradient(
+    105deg,
+    rgba(255, 68, 108, .62) 0%,
+    rgba(255, 188, 52, .45) 18%,
+    rgba(80, 255, 180, .22) 36%,
+    rgba(64, 224, 255, .68) 54%,
+    rgba(148, 112, 255, .65) 76%,
+    rgba(255, 78, 168, .62) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: .72;
+  transition: opacity .25s ease;
+}
+
+.glass-lens.visible {
+  opacity: 1;
+}
+
+.glass-lens.dragging {
+  top: -2px;
+  bottom: -2px;
+  backdrop-filter: blur(6px) saturate(260%) contrast(1.1) brightness(1.16);
+  -webkit-backdrop-filter: blur(6px) saturate(260%) contrast(1.1) brightness(1.16);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, .52),
+    -5px 0 12px rgba(255, 62, 104, .52),
+    -2.5px 0 7px rgba(255, 186, 48, .36),
+    2.5px 0 7px rgba(138, 105, 255, .38),
+    5px 0 12px rgba(42, 226, 255, .55),
+    0 -3.5px 10px rgba(110, 226, 255, .42),
+    0 3.5px 10px rgba(255, 105, 195, .36),
+    inset 0 2.5px 2px rgba(255, 255, 255, .98),
+    inset 0 -2.5px 2.5px rgba(255, 255, 255, .55),
+    inset 4.5px 0 7px rgba(255, 72, 115, .34),
+    inset -4.5px 0 7px rgba(52, 226, 255, .36);
+  transition: opacity .16s ease, box-shadow .16s ease;
+}
+
+.glass-lens.dragging::after {
+  opacity: 1;
+}
+
+body.light .glass-lens {
+  background:
+    radial-gradient(135% 110% at 50% 0%, rgba(255, 255, 255, .68), rgba(255, 255, 255, .14) 56%, rgba(255, 255, 255, .38) 100%);
+  border-color: rgba(255, 255, 255, .96);
+  box-shadow:
+    0 10px 28px rgba(15, 28, 58, .16),
+    -3px 0 9px rgba(255, 59, 92, .28),
+    3px 0 9px rgba(0, 229, 255, .32),
+    inset 0 2px 1.5px #ffffff,
+    inset 0 -2px 2px rgba(120, 160, 255, .45);
+}
+
+/* Detached Era Bar (Wilfilm | Wildbrain | DR) */
+.era-bar {
+  position: fixed;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(360px, calc(100% - 76px));
+  padding: 5px;
+  border-radius: 999px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  z-index: 998;
+  overflow: visible;
+  touch-action: none;
+}
+
+.era-nav {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  text-align: center;
+  padding: 8px 6px;
+  border-radius: 999px;
+  color: #ffffff;
+  opacity: .88;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .3px;
+  cursor: pointer;
+  transition: opacity .22s ease, transform .22s ease, text-shadow .22s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.era-nav.active {
+  color: #ffffff;
+  opacity: 1;
+  transform: scale(1.04);
+  text-shadow: 0 0 10px rgba(255, 255, 255, .65);
+}
+
+body.light .era-nav {
+  color: rgba(23, 35, 59, .86);
+}
+
+body.light .era-nav.active {
+  color: #0f172a;
+}
+
+/* Main Bottom Bar (Home, Search, Settings, Account) */
+.bottom {
+  position: fixed;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(640px, calc(100% - 20px));
+  padding: 6px;
+  border-radius: 999px;
+  display: flex;
+  justify-content: space-around;
+  align-items: stretch;
+  z-index: 999;
+  overflow: visible;
+  touch-action: none;
+}
+
+.bottom .glass-lens {
+  top: 4px;
+  bottom: 4px;
+  border-radius: 999px;
+}
+
+.bottom .glass-lens.dragging {
+  top: -2px;
+  bottom: -2px;
+}
+
+.nav {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  padding: 9px 2px;
+  border-radius: 999px;
+  color: #ffffff;
+  opacity: .88;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: opacity .22s ease, transform .22s ease, text-shadow .22s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nav svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+  color: #ffffff;
+  transition: transform .25s cubic-bezier(.2, 1.38, .32, 1), filter .25s ease;
+}
+
+.nav.active {
+  color: #ffffff;
+  opacity: 1;
+  text-shadow: 0 0 10px rgba(255, 255, 255, .55);
+}
+
+.nav.active svg {
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, .65));
+  transform: translateY(-1.5px) scale(1.08);
+}
+
+body.light .nav {
+  color: rgba(23, 35, 59, .86);
+}
+
+body.light .nav svg {
+  color: rgba(23, 35, 59, .86);
+}
+
+body.light .nav.active {
+  color: #0f172a;
+}
+
+body.light .nav.active svg {
+  color: #0f172a;
+  filter: drop-shadow(0 0 6px rgba(15, 23, 42, .22));
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION & RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+.toast {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 82px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  padding: 11px 18px;
+  border-radius: 22px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+  background: rgba(15, 23, 42, .85);
+  border: 1px solid rgba(255, 255, 255, .35);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .4);
+  opacity: 0;
+  pointer-events: none;
+  transition: .25s ease;
+  z-index: 1300;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 750px) {
+  .season-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .season-card {
+    min-height: 198px;
+  }
+  .episode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .search-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-feature {
+    grid-template-columns: 1fr;
+  }
+  main {
+    padding: 22px 4%;
+  }
+  .hero {
+    border-radius: 27px;
+  }
+  .profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .avatar-choices {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 370px) {
+  .nav {
+    font-size: 9px;
+  }
+  .nav svg {
+    width: 20px;
+    height: 20px;
+  }
+  .bottom {
+    padding: 5px;
+  }
+  .nav {
+    padding: 9px 1px;
+  }
 }
 </style>
 </head>
@@ -667,381 +1658,411 @@ select option{background:#17223c;color:white}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- TOP DYNAMIC ISLAND BAR -->
 <header id="headerWrap">
- <div class="top-island liquid-glass" onclick="toggleSeriesMenu(event)" role="button" tabindex="0" aria-expanded="false" aria-label="Switch LEGO Series">
-  <div class="logo"><span id="brandName">Ninjago</span><span class="watch">Watch</span><span class="series-chevron" id="seriesChevron">▼</span></div>
- </div>
+  <div class="top-island bubble-shell" id="topIsland" onclick="toggleSeriesMenu(event)" role="button" tabindex="0" aria-expanded="false" aria-label="Switch LEGO Series">
+    <div class="top-island-bar">
+      <div class="logo">
+        <span id="brandName">Ninjago</span><span class="watch">Watch</span><span class="series-chevron" id="seriesChevron">▼</span>
+      </div>
+    </div>
 
- <div class="series-menu" id="seriesMenu" onclick="event.stopPropagation()">
-  <div class="series-menu-label"><span>SELECT LEGO SERIES</span><span>G.3</span></div>
-  <div id="seriesOptionsList"></div>
- </div>
+    <div class="island-drawer" id="seriesMenu" onclick="event.stopPropagation()">
+      <div class="island-drawer-inner">
+        <div class="island-divider"></div>
+        <div class="series-menu-label"><span>SELECT LEGO SERIES</span><span>G.3</span></div>
+        <div id="seriesOptionsList"></div>
+      </div>
+    </div>
+  </div>
 </header>
 
 <main>
 
-<!-- HOME -->
-<section id="home" class="page active">
- <div class="hero" id="heroCard" data-symbol="忍">
-  <div class="hero-content">
-   <div class="eyebrow" id="heroEyebrow">✦ YOUR NINJA UNIVERSE</div>
-   <h1>A new chapter<br>is coming.</h1>
-   <p id="heroDesc">Discover the world of NINJAGO. Explore seasons, track your collection and get ready for the next adventure.</p>
-   <div class="hero-buttons">
-    <button class="primary" onclick="selectEra('wilfilm')">Explore Seasons ↗</button>
-    <button class="secondary" onclick="showPage('search')">⌕ Search</button>
-   </div>
-  </div>
- </div>
+  <!-- HOME PAGE -->
+  <section id="home" class="page active">
+    <div class="hero" id="heroCard" data-symbol="忍">
+      <div class="hero-content">
+        <div class="eyebrow" id="heroEyebrow">✦ YOUR NINJA UNIVERSE</div>
+        <h1>A new chapter<br>is coming.</h1>
+        <p id="heroDesc">Discover the world of NINJAGO. Explore seasons, track your collection and get ready for the next adventure.</p>
+        <div class="hero-buttons">
+          <button class="primary" onclick="selectEra('wilfilm')">Explore Seasons ↗</button>
+          <button class="secondary" onclick="showPage('search')">⌕ Search</button>
+        </div>
+      </div>
+    </div>
 
- <div class="countdown">
-  <div class="countdown-head">
-   <strong>✦ NEXT SEASON COUNTDOWN</strong>
-   <span>APRIL 01 · 2027</span>
-  </div>
-  <div class="time-grid">
-   <div class="time-box"><strong id="days">000</strong><span>DAYS</span></div>
-   <div class="time-box"><strong id="hours">00</strong><span>HOURS</span></div>
-   <div class="time-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
-   <div class="time-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
-  </div>
- </div>
+    <div class="countdown">
+      <div class="countdown-head">
+        <strong>✦ NEXT SEASON COUNTDOWN</strong>
+        <span>APRIL 01 · 2027</span>
+      </div>
+      <div class="time-grid">
+        <div class="time-box"><strong id="days">000</strong><span>DAYS</span></div>
+        <div class="time-box"><strong id="hours">00</strong><span>HOURS</span></div>
+        <div class="time-box"><strong id="minutes">00</strong><span>MINUTES</span></div>
+        <div class="time-box"><strong id="seconds">00</strong><span>SECONDS</span></div>
+      </div>
+    </div>
 
- <div class="home-feature">
-  <div class="feature-card">
-   <h3>Your collection</h3>
-   <p id="featureColText">Keep your favorite episodes together and revisit your ninja adventures.</p>
-   <button class="secondary" onclick="showPage('profile')">Open Account ↗</button>
-   <div class="feature-art" id="featureArt1">🥷</div>
-  </div>
-  <div class="feature-card">
-   <h3>Eras &amp; chapters</h3>
-   <p>Switch between Wilfilm, Wildbrain and DR eras using the glass bar above dock.</p>
-   <button class="primary" onclick="selectEra('wilfilm')">Browse eras</button>
-   <div class="feature-art" id="featureArt2">🐉</div>
-  </div>
- </div>
-</section>
+    <div class="home-feature">
+      <div class="feature-card">
+        <h3>Your collection</h3>
+        <p id="featureColText">Keep your favorite episodes together and revisit your ninja adventures.</p>
+        <button class="secondary" onclick="showPage('profile')">Open Account ↗</button>
+        <div class="feature-art" id="featureArt1">🥷</div>
+      </div>
+      <div class="feature-card">
+        <h3>Eras &amp; chapters</h3>
+        <p>Switch between Wilfilm, Wildbrain and DR eras using the glass bar above dock.</p>
+        <button class="primary" onclick="selectEra('wilfilm')">Browse eras</button>
+        <div class="feature-art" id="featureArt2">🐉</div>
+      </div>
+    </div>
+  </section>
 
-<!-- SEARCH -->
-<section id="search" class="page">
- <div class="heading"><h2>Search</h2><span class="muted">⌕ Discover</span></div>
- <p class="muted" id="searchSubtitle">Find NINJAGO seasons and episodes in your collection.</p>
- <input id="searchInput" placeholder="Search seasons or episodes..." oninput="doSearch()">
- <div id="searchResults" class="search-results"></div>
- <p class="empty" id="searchEmpty">Start typing to search.</p>
-</section>
+  <!-- SEARCH PAGE -->
+  <section id="search" class="page">
+    <div class="heading"><h2>Search</h2><span class="muted">⌕ Discover</span></div>
+    <p class="muted" id="searchSubtitle">Find NINJAGO seasons and episodes in your collection.</p>
+    <input id="searchInput" placeholder="Search seasons or episodes..." oninput="doSearch()">
+    <div id="searchResults" class="search-results"></div>
+    <p class="empty" id="searchEmpty">Start typing to search.</p>
+  </section>
 
-<!-- SEASONS (DRIVEN BY ERA BAR: WILFILM | WILDBRAIN | DR) -->
-<section id="seasons" class="page">
- <div class="heading"><h2 id="eraHeading">Wilfilm Era</h2><span class="muted" id="eraRange">01 — 10</span></div>
- <p class="muted" id="eraSubtitle">Original classic chapters from Season 1 to Season 10.</p>
- <div class="season-grid" id="seasonGrid"></div>
-</section>
+  <!-- SEASONS PAGE (WILFILM | WILDBRAIN | DR) -->
+  <section id="seasons" class="page">
+    <div class="heading"><h2 id="eraHeading">Wilfilm Era</h2><span class="muted" id="eraRange">01 — 10</span></div>
+    <p class="muted" id="eraSubtitle">Original classic chapters from Season 1 to Season 10.</p>
+    <div class="season-grid" id="seasonGrid"></div>
+  </section>
 
-<!-- EPISODES -->
-<section id="episodes" class="page">
- <div class="heading"><h2 id="episodeHeading">Season</h2><button class="secondary" onclick="backToEra()">← Back to Era</button></div>
- <p class="muted" id="seasonDescription">Choose an episode.</p>
- <div class="episode-grid" id="episodeGrid"></div>
-</section>
+  <!-- EPISODES PAGE -->
+  <section id="episodes" class="page">
+    <div class="heading"><h2 id="episodeHeading">Season</h2><button class="secondary" onclick="backToEra()">← Back to Era</button></div>
+    <p class="muted" id="seasonDescription">Choose an episode.</p>
+    <div class="episode-grid" id="episodeGrid"></div>
+  </section>
 
-<!-- DETAILS -->
-<section id="details" class="page">
- <div class="detail">
-  <div class="eyebrow" id="detailSeriesTag">NINJAGO COLLECTION</div>
-  <h1 id="detailTitle">Episode</h1>
-  <p id="detailDesc">Your selected episode.</p>
-  <div class="actions">
-   <button class="secondary" id="favoriteButton" onclick="toggleFavorite()">♡ Add to Favorites</button>
-   <button class="secondary" onclick="showPage('episodes')">← Back</button>
-  </div>
-  <p class="muted" id="detailMeta"></p>
- </div>
-</section>
+  <!-- EPISODE DETAILS PAGE -->
+  <section id="details" class="page">
+    <div class="detail">
+      <div class="eyebrow" id="detailSeriesTag">NINJAGO COLLECTION</div>
+      <h1 id="detailTitle">Episode</h1>
+      <p id="detailDesc">Your selected episode.</p>
+      <div class="actions">
+        <button class="secondary" id="favoriteButton" onclick="toggleFavorite()">♡ Add to Favorites</button>
+        <button class="secondary" onclick="showPage('episodes')">← Back</button>
+      </div>
+      <p class="muted" id="detailMeta"></p>
+    </div>
+  </section>
 
-<!-- SETTINGS -->
-<section id="settings" class="page">
- <div class="heading"><h2>Settings</h2><span class="muted">G.3</span></div>
+  <!-- SETTINGS PAGE -->
+  <section id="settings" class="page">
+    <div class="heading"><h2>Settings</h2><span class="muted">G.3</span></div>
 
- <div class="settings-panel">
-  <h3>Accounts</h3>
-  <p class="muted">Switch between your local profiles or create a new one.</p>
-  <select id="accountSelect" onchange="switchAccount(this.value)"></select>
-  <div class="account-actions">
-   <button class="primary" onclick="createAccount()">＋ Create Account</button>
-   <button class="secondary" onclick="renameAccount()">✎ Rename</button>
-   <button class="secondary" onclick="deleteAccount()">Delete</button>
-  </div>
-  <p class="muted" style="font-size:11px;margin-top:15px">Accounts are stored locally in this browser. They are not online accounts and have no password or cloud sync.</p>
- </div>
+    <div class="settings-panel">
+      <h3>Accounts</h3>
+      <p class="muted">Switch between your local profiles or create a new one.</p>
+      <select id="accountSelect" onchange="switchAccount(this.value)"></select>
+      <div class="account-actions">
+        <button class="primary" onclick="createAccount()">＋ Create Account</button>
+        <button class="secondary" onclick="renameAccount()">✎ Rename</button>
+        <button class="secondary" onclick="deleteAccount()">Delete</button>
+      </div>
+      <p class="muted" style="font-size:11px;margin-top:15px">Accounts are stored locally in this browser. They are not online accounts and have no password or cloud sync.</p>
+    </div>
 
- <div class="settings-panel">
-  <h3>Appearance</h3>
-  <p class="muted">Choose your preferred interface.</p>
-  <div class="mode-grid">
-   <button class="mode-button" id="darkMode" onclick="setTheme('dark')">🌙<br>Dark</button>
-   <button class="mode-button" id="lightMode" onclick="setTheme('light')">☀️<br>Light</button>
-   <button class="mode-button" id="blindMode" onclick="setTheme('blind')">◐<br>Blindness</button>
-  </div>
- </div>
+    <div class="settings-panel">
+      <h3>Appearance</h3>
+      <p class="muted">Choose your preferred interface.</p>
+      <div class="mode-grid">
+        <button class="mode-button" id="darkMode" onclick="setTheme('dark')">🌙<br>Dark</button>
+        <button class="mode-button" id="lightMode" onclick="setTheme('light')">☀️<br>Light</button>
+        <button class="mode-button" id="blindMode" onclick="setTheme('blind')">◐<br>Blindness</button>
+      </div>
+    </div>
 
- <div class="settings-panel">
-  <h3>Update history</h3>
-  <div class="release"><h3>G.3 · Current</h3><p>Prismatic Liquid Glass lens bubble with chromatic edge dispersion, raised magnifying glass rim, clear transparent center, pure white navigation icons/labels, and subtle visual polish.</p></div>
-  <div class="release"><h3>G.2</h3><p>Fluid finger-tracking Liquid Glass capsule animations with velocity stretch on both bottom bars, ultra-transparent crystal glass surfaces, detached Wilfilm / Wildbrain / DR era switcher, and Profile Studio (custom photo/emoji avatar, banner presets/upload, name &amp; bio).</p></div>
-  <div class="release"><h3>G.1</h3><p>Interactive LEGO series switcher in the top island, compact Era bar (Wilfilm, Wildbrain, DR with Season 5 countdown) and streamlined 4-item bottom dock.</p></div>
-  <div class="release"><h3>V0.5</h3><p>Countdown home, separate search, redesigned season cards, swipeable glass navigation, local account switching and three appearance modes.</p></div>
-  <div class="release"><h3>V0.4</h3><p>Improved home layout, Liquid Glass interface and profile redesign.</p></div>
-  <div class="release"><h3>V0.3</h3><p>Profile customization, favorites, viewing history and theme settings.</p></div>
- </div>
+    <div class="settings-panel">
+      <h3>Update history</h3>
+      <div class="release">
+        <h3>G.3 · Current</h3>
+        <p>Bubble-transparent floating bars with thin glossy rim highlights, in-place Dynamic Island series expansion, pure white dock icons/labels, chromatic-edge sliding bubble lens with tap &amp; drag animation, and subtle visual polish.</p>
+      </div>
+      <div class="release">
+        <h3>G.2</h3>
+        <p>Fluid finger-tracking Liquid Glass capsule animations with velocity stretch on both bottom bars, ultra-transparent crystal glass surfaces, detached Wilfilm / Wildbrain / DR era switcher, and Profile Studio (custom avatar image/emoji, custom banner image/preset, name &amp; bio).</p>
+      </div>
+      <div class="release">
+        <h3>G.1 (formerly V0.6)</h3>
+        <p>Interactive LEGO series switcher in the top island, compact Era bar (Wilfilm, Wildbrain, DR with Season 5 countdown) and streamlined 4-item bottom dock.</p>
+      </div>
+      <div class="release">
+        <h3>V0.5</h3>
+        <p>Countdown home, separate search, redesigned season cards, swipeable glass navigation, local account switching and three appearance modes.</p>
+      </div>
+      <div class="release">
+        <h3>V0.4</h3>
+        <p>Improved home layout, Liquid Glass interface and profile redesign.</p>
+      </div>
+      <div class="release">
+        <h3>V0.3</h3>
+        <p>Profile customization, favorites, viewing history and theme settings.</p>
+      </div>
+    </div>
 
- <div class="settings-panel">
-  <h3>Data</h3>
-  <p class="muted">Clear the current account's viewing history or favorites.</p>
-  <button class="secondary" onclick="clearHistory()">Clear history</button>
-  <button class="secondary" onclick="resetFavorites()">Clear favorites</button>
- </div>
-</section>
+    <div class="settings-panel">
+      <h3>Data</h3>
+      <p class="muted">Clear the current account's viewing history or favorites.</p>
+      <button class="secondary" onclick="clearHistory()">Clear history</button>
+      <button class="secondary" onclick="resetFavorites()">Clear favorites</button>
+    </div>
+  </section>
 
-<!-- ACCOUNT / PROFILE -->
-<section id="profile" class="page">
- <div class="profile-card">
-  <div class="profile-banner" id="profileBanner"></div>
-  <div class="profile-avatar" id="profileAvatar">🥷</div>
-  <h2 id="profileName">Ninja Viewer</h2>
-  <p class="muted" id="profileSubtitle">Your personal ninja space</p>
-  <div class="profile-stats">
-   <div><strong id="favCount">0</strong><span>Favorites</span></div>
-   <div><strong id="recentCount">0</strong><span>Recently viewed</span></div>
-  </div>
-  <div class="profile-actions">
-   <button class="primary" onclick="openProfileEditor()">✎ Edit Profile</button>
-  </div>
- </div>
- <div class="profile-tabs">
-  <button class="profile-tab active" id="favTab" onclick="profileTab('favorites')">⭐ Favorites</button>
-  <button class="profile-tab" id="recentTab" onclick="profileTab('recent')">🕘 Recently Viewed</button>
- </div>
- <div class="profile-grid" id="profileGrid"></div>
- <p class="empty" id="profileEmpty">Your collection is empty.</p>
-</section>
+  <!-- ACCOUNT / PROFILE PAGE -->
+  <section id="profile" class="page">
+    <div class="profile-card">
+      <div class="profile-banner" id="profileBanner"></div>
+      <div class="profile-avatar" id="profileAvatar">🥷</div>
+      <h2 id="profileName">Ninja Viewer</h2>
+      <p class="muted" id="profileSubtitle">Your personal ninja space</p>
+      <div class="profile-stats">
+        <div><strong id="favCount">0</strong><span>Favorites</span></div>
+        <div><strong id="recentCount">0</strong><span>Recently viewed</span></div>
+      </div>
+      <div class="profile-actions">
+        <button class="primary" onclick="openProfileEditor()">✎ Edit Profile</button>
+      </div>
+    </div>
+    <div class="profile-tabs">
+      <button class="profile-tab active" id="favTab" onclick="profileTab('favorites')">⭐ Favorites</button>
+      <button class="profile-tab" id="recentTab" onclick="profileTab('recent')">🕘 Recently Viewed</button>
+    </div>
+    <div class="profile-grid" id="profileGrid"></div>
+    <p class="empty" id="profileEmpty">Your collection is empty.</p>
+  </section>
 
 </main>
 
 <!-- PROFILE EDITOR MODAL -->
 <div class="modal-backdrop" id="profileModal" onclick="closeProfileEditor()">
- <div class="modal-card" onclick="event.stopPropagation()">
-  <div class="modal-head">
-   <h3>✎ Edit Profile</h3>
-   <button type="button" class="icon-close" onclick="closeProfileEditor()" aria-label="Close">✕</button>
-  </div>
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <h3>✎ Edit Profile</h3>
+      <button type="button" class="icon-close" onclick="closeProfileEditor()" aria-label="Close">✕</button>
+    </div>
 
-  <div class="edit-section">
-   <label class="edit-label" for="editNameInput">Profile Name</label>
-   <input type="text" id="editNameInput" maxlength="24" placeholder="Enter your ninja name...">
-  </div>
+    <div class="edit-section">
+      <label class="edit-label" for="editNameInput">Profile Name</label>
+      <input type="text" id="editNameInput" maxlength="24" placeholder="Enter your ninja name...">
+    </div>
 
-  <div class="edit-section">
-   <label class="edit-label" for="editBioInput">Bio / Tagline</label>
-   <input type="text" id="editBioInput" maxlength="48" placeholder="Master of Spinjitzu...">
-  </div>
+    <div class="edit-section">
+      <label class="edit-label" for="editBioInput">Bio / Tagline</label>
+      <input type="text" id="editBioInput" maxlength="48" placeholder="Master of Spinjitzu...">
+    </div>
 
-  <div class="edit-section">
-   <span class="edit-label">Profile Avatar (Icon or Photo)</span>
-   <div class="avatar-choices" id="avatarChoices"></div>
-   <div class="upload-row">
-    <label class="upload-btn">
-     📷 Upload Photo
-     <input type="file" id="avatarFileInput" accept="image/*" hidden onchange="handleAvatarUpload(event)">
-    </label>
-    <button type="button" class="secondary" style="padding:10px 14px;font-size:12px" onclick="clearAvatarImage()">Use Icon</button>
-   </div>
-  </div>
+    <div class="edit-section">
+      <span class="edit-label">Profile Avatar (Icon or Photo)</span>
+      <div class="avatar-choices" id="avatarChoices"></div>
+      <div class="upload-row">
+        <label class="upload-btn">
+          📷 Upload Photo
+          <input type="file" id="avatarFileInput" accept="image/*" hidden onchange="handleAvatarUpload(event)">
+        </label>
+        <button type="button" class="secondary" style="padding:10px 14px;font-size:12px" onclick="clearAvatarImage()">Use Icon</button>
+      </div>
+    </div>
 
-  <div class="edit-section">
-   <span class="edit-label">Profile Banner (Preset or Image)</span>
-   <div class="banner-choices" id="bannerChoices"></div>
-   <div class="upload-row">
-    <label class="upload-btn">
-     🖼️ Upload Banner
-     <input type="file" id="bannerFileInput" accept="image/*" hidden onchange="handleBannerUpload(event)">
-    </label>
-    <button type="button" class="secondary" style="padding:10px 14px;font-size:12px" onclick="resetBannerPreset()">Reset Banner</button>
-   </div>
-  </div>
+    <div class="edit-section">
+      <span class="edit-label">Profile Banner (Preset or Image)</span>
+      <div class="banner-choices" id="bannerChoices"></div>
+      <div class="upload-row">
+        <label class="upload-btn">
+          🖼️ Upload Banner
+          <input type="file" id="bannerFileInput" accept="image/*" hidden onchange="handleBannerUpload(event)">
+        </label>
+        <button type="button" class="secondary" style="padding:10px 14px;font-size:12px" onclick="resetBannerPreset()">Reset Banner</button>
+      </div>
+    </div>
 
-  <div class="modal-footer">
-   <button type="button" class="secondary" onclick="closeProfileEditor()">Cancel</button>
-   <button type="button" class="primary" onclick="saveProfileEdits()">Save Changes</button>
+    <div class="modal-footer">
+      <button type="button" class="secondary" onclick="closeProfileEditor()">Cancel</button>
+      <button type="button" class="primary" onclick="saveProfileEdits()">Save Changes</button>
+    </div>
   </div>
- </div>
 </div>
 
-<!-- DETACHED ERA BAR ABOVE BOTTOM BAR (WILFILM | WILDBRAIN | DR) -->
-<nav class="era-bar liquid-glass" id="eraBar" aria-label="Era Selector">
- <div class="glass-lens" id="eraLens"></div>
- <div class="era-nav" data-era="wilfilm">Wilfilm</div>
- <div class="era-nav" data-era="wildbrain">Wildbrain</div>
- <div class="era-nav" data-era="dr">DR</div>
+<!-- DETACHED FLOATING ERA BAR (WILFILM | WILDBRAIN | DR) -->
+<nav class="era-bar bubble-shell" id="eraBar" aria-label="Era Selector">
+  <div class="glass-lens" id="eraLens"></div>
+  <div class="era-nav" data-era="wilfilm">Wilfilm</div>
+  <div class="era-nav" data-era="wildbrain">Wildbrain</div>
+  <div class="era-nav" data-era="dr">DR</div>
 </nav>
 
-<!-- FOUR ITEM CRYSTAL LIQUID GLASS BOTTOM TAB BAR -->
-<nav class="bottom liquid-glass" id="bottomNav" aria-label="Main Navigation">
- <div class="glass-lens visible" id="bottomLens"></div>
- <div class="nav active" data-tab="home">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>Home
- </div>
- <div class="nav" data-tab="search">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg>Search
- </div>
- <div class="nav" data-tab="settings">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="m19.4 15 .1.1 1.1 1.8-2 3.4-2.1-.4a8 8 0 0 1-1.6.9l-.7 2.1h-4l-.7-2.1a8 8 0 0 1-1.6-.9l-2.1.4-2-3.4 1.1-1.8a8 8 0 0 1 0-1.9l-1.1-1.8 2-3.4 2.1.4a8 8 0 0 1 1.6-.9l.7-2.1h4l.7 2.1a8 8 0 0 1 1.6.9l2.1-.4 2 3.4-1.1 1.8a8 8 0 0 1-.1 1.8z" transform="translate(0 -1) scale(.9)"/></svg>Settings
- </div>
- <div class="nav" data-tab="profile">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account
- </div>
+<!-- MAIN 4-ITEM BOTTOM NAVIGATION BAR -->
+<nav class="bottom bubble-shell" id="bottomNav" aria-label="Main Navigation">
+  <div class="glass-lens visible" id="bottomLens"></div>
+  <div class="nav active" data-tab="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>Home
+  </div>
+  <div class="nav" data-tab="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg>Search
+  </div>
+  <div class="nav" data-tab="settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="m19.4 15 .1.1 1.1 1.8-2 3.4-2.1-.4a8 8 0 0 1-1.6.9l-.7 2.1h-4l-.7-2.1a8 8 0 0 1-1.6-.9l-2.1.4-2-3.4 1.1-1.8a8 8 0 0 1 0-1.9l-1.1-1.8 2-3.4 2.1.4a8 8 0 0 1 1.6-.9l.7-2.1h4l.7 2.1a8 8 0 0 1 1.6.9l2.1-.4 2 3.4-1.1 1.8a8 8 0 0 1-.1 1.8z" transform="translate(0 -1) scale(.9)"/></svg>Settings
+  </div>
+  <div class="nav" data-tab="profile">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account
+  </div>
 </nav>
 
 <script>
-/* LEGO SERIES THEMES CONFIGURATION */
+/* ==========================================================================
+   SERIES & ERA DEFINITIONS
+   ========================================================================== */
 const legoSeries = {
- ninjago: {
-  id: "ninjago",
-  brand: "Ninjago",
-  tag: "NINJAGO",
-  subtitle: "Masters of Spinjitzu",
-  eyebrow: "✦ YOUR NINJA UNIVERSE",
-  desc: "Discover the world of NINJAGO. Explore seasons, track your collection and get ready for the next adventure.",
-  colText: "Keep your favorite episodes together and revisit your ninja adventures.",
-  symbol: "忍",
-  art1: "🥷",
-  art2: "🐉",
-  accent1: "#65dcff",
-  accent2: "#a58aff",
-  accentMid: "#82baff",
-  glow1: "#174b8b88",
-  glow2: "#722f9a66",
-  hero1: "#10294e",
-  hero2: "#14152d",
-  hero3: "#321b4b"
- },
- nexoknights: {
-  id: "nexoknights",
-  brand: "NexoKnights",
-  tag: "NEXO KNIGHTS",
-  subtitle: "Digital Kingdom of Knighton",
-  eyebrow: "✦ DIGITAL KNIGHTON REALM",
-  desc: "Enter the futuristic kingdom of Knighton. Download Nexo Powers, explore chapters and defend the realm.",
-  colText: "Keep your favorite Nexo Knights episodes together and power up your shields.",
-  symbol: "⚔",
-  art1: "🛡️",
-  art2: "⚔️",
-  accent1: "#ff8a3d",
-  accent2: "#3b9eff",
-  accentMid: "#ff6b6b",
-  glow1: "#9a3b0c88",
-  glow2: "#154b9e77",
-  hero1: "#4a1d0b",
-  hero2: "#121a2e",
-  hero3: "#103566"
- },
- chima: {
-  id: "chima",
-  brand: "Chima",
-  tag: "LEGENDS OF CHIMA",
-  subtitle: "Kingdom of Animal Tribes",
-  eyebrow: "✦ POWER OF THE CHI",
-  desc: "Journey across the mystical land of Chima. Explore tribal chapters and harness the golden energy of Chi.",
-  colText: "Save your favorite tribal adventures and keep the Chi balanced.",
-  symbol: "獅",
-  art1: "🦁",
-  art2: "🦅",
-  accent1: "#34d399",
-  accent2: "#fbbf24",
-  accentMid: "#6ee7b7",
-  glow1: "#0c6e4c88",
-  glow2: "#8a5a0c77",
-  hero1: "#0c3d2e",
-  hero2: "#121c1a",
-  hero3: "#47310a"
- },
- dreamzzz: {
-  id: "dreamzzz",
-  brand: "DreamZzz",
-  tag: "LEGO DREAMZZZ",
-  subtitle: "Realm of Infinite Imagination",
-  eyebrow: "✦ ENTER THE DREAM WORLD",
-  desc: "Cross into the Dream World where imagination shapes reality. Explore chapters and craft new adventures.",
-  colText: "Collect your favorite DreamZzz episodes and revisit your dream crafting.",
-  symbol: "夢",
-  art1: "🌙",
-  art2: "⏳",
-  accent1: "#f472b6",
-  accent2: "#818cf8",
-  accentMid: "#c084fc",
-  glow1: "#8c1d5e88",
-  glow2: "#382f9c77",
-  hero1: "#471236",
-  hero2: "#16132b",
-  hero3: "#281d5c"
- },
- monkie: {
-  id: "monkie",
-  brand: "MonkieKid",
-  tag: "MONKIE KID",
-  subtitle: "Legend of the Golden Staff",
-  eyebrow: "✦ HERO OF MEGAPOLIS",
-  desc: "Wield the Golden Staff in Megapolis. Explore legendary chapters inspired by Journey to the West.",
-  colText: "Organize your favorite Monkie Kid episodes and master your powers.",
-  symbol: "悟",
-  art1: "🐵",
-  art2: "🔥",
-  accent1: "#facc15",
-  accent2: "#f87171",
-  accentMid: "#fb923c",
-  glow1: "#8f620888",
-  glow2: "#8f191977",
-  hero1: "#4a3307",
-  hero2: "#1f1212",
-  hero3: "#541313"
- }
+  ninjago: {
+    id: "ninjago",
+    brand: "Ninjago",
+    tag: "NINJAGO",
+    subtitle: "Masters of Spinjitzu",
+    eyebrow: "✦ YOUR NINJA UNIVERSE",
+    desc: "Discover the world of NINJAGO. Explore seasons, track your collection and get ready for the next adventure.",
+    colText: "Keep your favorite episodes together and revisit your ninja adventures.",
+    symbol: "忍",
+    art1: "🥷",
+    art2: "🐉",
+    accent1: "#65dcff",
+    accent2: "#a58aff",
+    accentMid: "#82baff",
+    glow1: "#174b8b88",
+    glow2: "#722f9a66",
+    hero1: "#10294e",
+    hero2: "#14152d",
+    hero3: "#321b4b"
+  },
+  nexoknights: {
+    id: "nexoknights",
+    brand: "NexoKnights",
+    tag: "NEXO KNIGHTS",
+    subtitle: "Digital Kingdom of Knighton",
+    eyebrow: "✦ DIGITAL KNIGHTON REALM",
+    desc: "Enter the futuristic kingdom of Knighton. Download Nexo Powers, explore chapters and defend the realm.",
+    colText: "Keep your favorite Nexo Knights episodes together and power up your shields.",
+    symbol: "⚔",
+    art1: "🛡️",
+    art2: "⚔️",
+    accent1: "#ff8a3d",
+    accent2: "#3b9eff",
+    accentMid: "#ff6b6b",
+    glow1: "#9a3b0c88",
+    glow2: "#154b9e77",
+    hero1: "#4a1d0b",
+    hero2: "#121a2e",
+    hero3: "#103566"
+  },
+  chima: {
+    id: "chima",
+    brand: "Chima",
+    tag: "LEGENDS OF CHIMA",
+    subtitle: "Kingdom of Animal Tribes",
+    eyebrow: "✦ POWER OF THE CHI",
+    desc: "Journey across the mystical land of Chima. Explore tribal chapters and harness the golden energy of Chi.",
+    colText: "Save your favorite tribal adventures and keep the Chi balanced.",
+    symbol: "獅",
+    art1: "🦁",
+    art2: "🦅",
+    accent1: "#34d399",
+    accent2: "#fbbf24",
+    accentMid: "#6ee7b7",
+    glow1: "#0c6e4c88",
+    glow2: "#8a5a0c77",
+    hero1: "#0c3d2e",
+    hero2: "#121c1a",
+    hero3: "#47310a"
+  },
+  dreamzzz: {
+    id: "dreamzzz",
+    brand: "DreamZzz",
+    tag: "LEGO DREAMZZZ",
+    subtitle: "Realm of Infinite Imagination",
+    eyebrow: "✦ ENTER THE DREAM WORLD",
+    desc: "Cross into the Dream World where imagination shapes reality. Explore chapters and craft new adventures.",
+    colText: "Collect your favorite DreamZzz episodes and revisit your dream crafting.",
+    symbol: "夢",
+    art1: "🌙",
+    art2: "⏳",
+    accent1: "#f472b6",
+    accent2: "#818cf8",
+    accentMid: "#c084fc",
+    glow1: "#8c1d5e88",
+    glow2: "#382f9c77",
+    hero1: "#471236",
+    hero2: "#16132b",
+    hero3: "#281d5c"
+  },
+  monkie: {
+    id: "monkie",
+    brand: "MonkieKid",
+    tag: "MONKIE KID",
+    subtitle: "Legend of the Golden Staff",
+    eyebrow: "✦ HERO OF MEGAPOLIS",
+    desc: "Wield the Golden Staff in Megapolis. Explore legendary chapters inspired by Journey to the West.",
+    colText: "Organize your favorite Monkie Kid episodes and master your powers.",
+    symbol: "悟",
+    art1: "🐵",
+    art2: "🔥",
+    accent1: "#facc15",
+    accent2: "#f87171",
+    accentMid: "#fb923c",
+    glow1: "#8f620888",
+    glow2: "#8f191977",
+    hero1: "#4a3307",
+    hero2: "#1f1212",
+    hero3: "#541313"
+  }
 };
 
-/* ERAS CONFIGURATION (WILFILM 1-10, WILDBRAIN 11-16, DR 1-5) */
 const eraConfig = {
- wilfilm: {
-  title: "Wilfilm Era",
-  range: "01 — 10",
-  subtitle: "Original classic chapters from Season 1 to Season 10.",
-  prefix: "Season",
-  seasons: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
- },
- wildbrain: {
-  title: "Wildbrain Era",
-  range: "11 — 16",
-  subtitle: "Modern chapters from Season 11 to Season 16.",
-  prefix: "Season",
-  seasons: [11, 12, 13, 14, 15, 16]
- },
- dr: {
-  title: "Dragons Rising (DR)",
-  range: "01 — 05",
-  subtitle: "The Merged Realms saga — Seasons 1 to 5.",
-  prefix: "DR Season",
-  seasons: [1, 2, 3, 4, 5]
- }
+  wilfilm: {
+    title: "Wilfilm Era",
+    range: "01 — 10",
+    subtitle: "Original classic chapters from Season 1 to Season 10.",
+    prefix: "Season",
+    seasons: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  },
+  wildbrain: {
+    title: "Wildbrain Era",
+    range: "11 — 16",
+    subtitle: "Modern chapters from Season 11 to Season 16.",
+    prefix: "Season",
+    seasons: [11, 12, 13, 14, 15, 16]
+  },
+  dr: {
+    title: "Dragons Rising (DR)",
+    range: "01 — 05",
+    subtitle: "The Merged Realms saga — Seasons 1 to 5.",
+    prefix: "DR Season",
+    seasons: [1, 2, 3, 4, 5]
+  }
 };
 
+/* ==========================================================================
+   STORAGE & ACCOUNT STATE
+   ========================================================================== */
 const accountKey = "nwAccountsV05";
 const currentKey = "nwCurrentV05";
 const seriesKey = "nwSeriesG3";
 
-function safeStorageGet(k){
- try{ return localStorage.getItem(k); }catch{ return null; }
+function safeStorageGet(k) {
+  try { return localStorage.getItem(k); } catch { return null; }
 }
-function safeStorageSet(k, v){
- try{ localStorage.setItem(k, v); return true; }catch{ return false; }
+function safeStorageSet(k, v) {
+  try { localStorage.setItem(k, v); return true; } catch { return false; }
 }
 
 const oldTheme = safeStorageGet("nwTheme") || "dark";
@@ -1049,744 +2070,870 @@ let activeSeriesId = safeStorageGet(seriesKey) || "ninjago";
 if (!legoSeries[activeSeriesId]) activeSeriesId = "ninjago";
 let activeEra = "wilfilm";
 
-function uid(){return "acc_"+Date.now()+"_"+Math.random().toString(36).slice(2,7)}
-function newAccount(name){
- return {
-  id:uid(),
-  name:name||"Ninja Viewer",
-  bio:"Your personal ninja space",
-  avatar:"🥷",
-  avatarImg:"",
-  bannerPreset:"theme",
-  bannerImg:"",
-  theme:"dark",
-  favorites:[],
-  recent:[]
- };
+function uid() {
+  return "acc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+}
+
+function newAccount(name) {
+  return {
+    id: uid(),
+    name: name || "Ninja Viewer",
+    bio: "Your personal ninja space",
+    avatar: "🥷",
+    avatarImg: "",
+    bannerPreset: "theme",
+    bannerImg: "",
+    theme: "dark",
+    favorites: [],
+    recent: []
+  };
 }
 
 let accounts;
-try{accounts=JSON.parse(safeStorageGet(accountKey))}catch{accounts=null}
-if(!Array.isArray(accounts)||!accounts.length){
- let oldFav=[],oldRecent=[];
- try{oldFav=JSON.parse(safeStorageGet("nwFavorites"))||[]}catch{}
- try{oldRecent=JSON.parse(safeStorageGet("nwRecent"))||[]}catch{}
- let first=newAccount(safeStorageGet("nwName")||"Ninja Viewer");
- first.avatar=safeStorageGet("nwAvatar")||"🥷";
- first.theme=oldTheme;
- first.favorites=oldFav;first.recent=oldRecent;
- accounts=[first];safeStorageSet(currentKey,first.id);
-}
-let currentId=safeStorageGet(currentKey)||accounts[0].id;
-if(!accounts.some(a=>a.id===currentId))currentId=accounts[0].id;
-let selected=null,profileSection="favorites",lastSeason=1,lastEra="wilfilm";
-
-function account(){return accounts.find(a=>a.id===currentId)||accounts[0]}
-function series(){return legoSeries[activeSeriesId]||legoSeries.ninjago}
-function persist(){
- const ok1 = safeStorageSet(accountKey,JSON.stringify(accounts));
- const ok2 = safeStorageSet(currentKey,currentId);
- return ok1 && ok2;
+try { accounts = JSON.parse(safeStorageGet(accountKey)); } catch { accounts = null; }
+if (!Array.isArray(accounts) || !accounts.length) {
+  let oldFav = [], oldRecent = [];
+  try { oldFav = JSON.parse(safeStorageGet("nwFavorites")) || []; } catch {}
+  try { oldRecent = JSON.parse(safeStorageGet("nwRecent")) || []; } catch {}
+  const first = newAccount(safeStorageGet("nwName") || "Ninja Viewer");
+  first.avatar = safeStorageGet("nwAvatar") || "🥷";
+  first.theme = oldTheme;
+  first.favorites = oldFav;
+  first.recent = oldRecent;
+  accounts = [first];
+  safeStorageSet(currentKey, first.id);
 }
 
-/* TOAST HELPER */
+let currentId = safeStorageGet(currentKey) || accounts[0].id;
+if (!accounts.some(a => a.id === currentId)) currentId = accounts[0].id;
+
+let selected = null;
+let profileSection = "favorites";
+let lastSeason = 1;
+let lastEra = "wilfilm";
+
+function account() {
+  return accounts.find(a => a.id === currentId) || accounts[0];
+}
+function series() {
+  return legoSeries[activeSeriesId] || legoSeries.ninjago;
+}
+function persist() {
+  const ok1 = safeStorageSet(accountKey, JSON.stringify(accounts));
+  const ok2 = safeStorageSet(currentKey, currentId);
+  return ok1 && ok2;
+}
+
+/* ==========================================================================
+   TOAST & DYNAMIC ISLAND SERIES SWITCHER
+   ========================================================================== */
 let toastTimer;
-function showToast(msg){
- const t=document.getElementById("toast");
- if(!t)return;
- t.textContent=msg;t.classList.add("show");
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>t.classList.remove("show"),2400);
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
 }
 
-/* SERIES SWITCHER LOGIC */
-function toggleSeriesMenu(e){
- if(e)e.stopPropagation();
- const wrap=document.getElementById("headerWrap");
- const island=wrap && wrap.querySelector(".top-island");
- const isOpen=wrap.classList.toggle("open");
- if(island) island.setAttribute("aria-expanded", String(isOpen));
-}
-function closeSeriesMenu(){
- const wrap=document.getElementById("headerWrap");
- const island=wrap && wrap.querySelector(".top-island");
- if(wrap) wrap.classList.remove("open");
- if(island) island.setAttribute("aria-expanded", "false");
-}
-window.addEventListener("click",closeSeriesMenu);
-
-function renderSeriesMenu(){
- const list=document.getElementById("seriesOptionsList");
- if(!list)return;
- list.innerHTML="";
- Object.values(legoSeries).forEach(s=>{
-  const opt=document.createElement("div");
-  opt.className="series-option"+(s.id===activeSeriesId?" active":"");
-  opt.innerHTML=`
-   <div class="series-left">
-    <div class="series-swatch" style="background:linear-gradient(135deg,${s.accent1},${s.accent2})">${s.art1}</div>
-    <div class="series-meta">
-     <strong>${s.brand}Watch</strong>
-     <small>${s.subtitle}</small>
-    </div>
-   </div>
-   <div class="series-check">✓</div>
-  `;
-  opt.onclick=()=>{selectSeries(s.id);closeSeriesMenu()};
-  list.append(opt);
- });
+function setSeriesMenuOpen(open) {
+  const island = document.getElementById("topIsland");
+  if (!island) return;
+  island.classList.toggle("expanded", Boolean(open));
+  island.setAttribute("aria-expanded", String(Boolean(open)));
 }
 
-function selectSeries(id){
- if(!legoSeries[id])return;
- activeSeriesId=id;
- safeStorageSet(seriesKey,id);
- applySeriesTheme();
- renderSeriesMenu();
- buildEraSeasons(activeEra);
- if(document.getElementById("search").classList.contains("active"))doSearch();
- if(document.getElementById("profile").classList.contains("active"))renderProfile();
- showToast("Switched to "+legoSeries[id].brand+"Watch");
+function toggleSeriesMenu(e) {
+  if (e) e.stopPropagation();
+  const island = document.getElementById("topIsland");
+  if (!island) return;
+  setSeriesMenuOpen(!island.classList.contains("expanded"));
 }
 
-function applySeriesTheme(){
- const s=series();
- const root=document.documentElement.style;
- root.setProperty("--accent1",s.accent1);
- root.setProperty("--accent2",s.accent2);
- root.setProperty("--accent-mid",s.accentMid);
- root.setProperty("--glow1",s.glow1);
- root.setProperty("--glow2",s.glow2);
- root.setProperty("--hero1",s.hero1);
- root.setProperty("--hero2",s.hero2);
- root.setProperty("--hero3",s.hero3);
-
- document.title=s.brand+"Watch G.3";
- document.getElementById("brandName").textContent=s.brand;
- document.getElementById("heroCard").setAttribute("data-symbol",s.symbol);
- document.getElementById("heroEyebrow").textContent=s.eyebrow;
- document.getElementById("heroDesc").textContent=s.desc;
- document.getElementById("featureColText").textContent=s.colText;
- document.getElementById("featureArt1").textContent=s.art1;
- document.getElementById("featureArt2").textContent=s.art2;
- document.getElementById("searchSubtitle").textContent="Find "+s.tag+" seasons and episodes in your collection.";
- document.getElementById("detailSeriesTag").textContent=s.tag+" COLLECTION";
+function closeSeriesMenu() {
+  setSeriesMenuOpen(false);
 }
 
-/* REFERENCE-INSPIRED LIQUID GLASS LENS BUBBLE CONTROLLER */
-function snapLensToItem(barEl, lensEl, itemEl, show = true){
- if(!barEl || !lensEl) return;
- if(!itemEl || !show){
-  lensEl.classList.remove("visible", "dragging");
-  return;
- }
- const barRect = barEl.getBoundingClientRect();
- const itemRect = itemEl.getBoundingClientRect();
- if(!barRect.width || !itemRect.width) return;
- const left = itemRect.left - barRect.left;
- const width = itemRect.width;
- lensEl.classList.remove("dragging");
- lensEl.style.width = width + "px";
- lensEl.style.transform = `translate3d(${left}px, 0, 0) scale(1)`;
- lensEl.classList.add("visible");
+window.addEventListener("click", closeSeriesMenu);
+window.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeSeriesMenu();
+});
+
+function renderSeriesMenu() {
+  const list = document.getElementById("seriesOptionsList");
+  if (!list) return;
+  list.innerHTML = "";
+  Object.values(legoSeries).forEach(s => {
+    const opt = document.createElement("div");
+    opt.className = "series-option" + (s.id === activeSeriesId ? " active" : "");
+    opt.innerHTML = `
+      <div class="series-left">
+        <div class="series-swatch" style="background:linear-gradient(135deg,${s.accent1},${s.accent2})">${s.art1}</div>
+        <div class="series-meta">
+          <strong>${s.brand}Watch</strong>
+          <small>${s.subtitle}</small>
+        </div>
+      </div>
+      <div class="series-check">✓</div>
+    `;
+    opt.onclick = e => {
+      e.stopPropagation();
+      selectSeries(s.id);
+      closeSeriesMenu();
+    };
+    list.append(opt);
+  });
 }
 
-function setupLiquidLensBar({ barId, lensId, itemSelector, dataAttr, onSelect, hideWhenUnselected = false }){
- const bar = document.getElementById(barId);
- const lens = document.getElementById(lensId);
- const items = Array.from(bar.querySelectorAll(itemSelector));
- let dragging = false;
- let lastX = 0;
- let lastTime = 0;
- let currentHoverValue = null;
+function selectSeries(id) {
+  if (!legoSeries[id]) return;
+  activeSeriesId = id;
+  safeStorageSet(seriesKey, id);
+  applySeriesTheme();
+  renderSeriesMenu();
+  buildEraSeasons(activeEra);
+  if (document.getElementById("search").classList.contains("active")) doSearch();
+  if (document.getElementById("profile").classList.contains("active")) renderProfile();
+  showToast("Switched to " + legoSeries[id].brand + "Watch");
+}
 
- function itemByValue(val){
-  return items.find(el => el.dataset[dataAttr] === val) || null;
- }
+function applySeriesTheme() {
+  const s = series();
+  const root = document.documentElement.style;
+  root.setProperty("--accent1", s.accent1);
+  root.setProperty("--accent2", s.accent2);
+  root.setProperty("--accent-mid", s.accentMid);
+  root.setProperty("--glow1", s.glow1);
+  root.setProperty("--glow2", s.glow2);
+  root.setProperty("--hero1", s.hero1);
+  root.setProperty("--hero2", s.hero2);
+  root.setProperty("--hero3", s.hero3);
 
- function moveLensContinuous(clientX){
-  const barRect = bar.getBoundingClientRect();
-  const sampleRect = items[0].getBoundingClientRect();
-  const baseW = sampleRect.width;
-  /* Slightly enlarged bubble lens when pressed/sliding like reference image */
-  const puffW = Math.min(barRect.width - 8, baseW * 1.07);
-  const pad = 4;
-  const minX = pad;
-  const maxX = Math.max(pad, barRect.width - puffW - pad);
+  document.title = s.brand + "Watch G.3";
+  document.getElementById("brandName").textContent = s.brand;
+  document.getElementById("heroCard").setAttribute("data-symbol", s.symbol);
+  document.getElementById("heroEyebrow").textContent = s.eyebrow;
+  document.getElementById("heroDesc").textContent = s.desc;
+  document.getElementById("featureColText").textContent = s.colText;
+  document.getElementById("featureArt1").textContent = s.art1;
+  document.getElementById("featureArt2").textContent = s.art2;
+  document.getElementById("searchSubtitle").textContent = "Find " + s.tag + " seasons and episodes in your collection.";
+  document.getElementById("detailSeriesTag").textContent = s.tag + " COLLECTION";
+}
 
-  let targetX = clientX - barRect.left - puffW / 2;
-  targetX = Math.max(minX, Math.min(maxX, targetX));
+/* ==========================================================================
+   ANIMATED SLIDING GLASS LENS BUBBLE CONTROLLER (DRAG + TAP)
+   ========================================================================== */
+function snapLensToItem(barEl, lensEl, itemEl, show = true, animateHop = false) {
+  if (!barEl || !lensEl) return;
+  if (!itemEl || !show) {
+    lensEl.classList.remove("visible", "dragging", "hop");
+    return;
+  }
+  const barRect = barEl.getBoundingClientRect();
+  const itemRect = itemEl.getBoundingClientRect();
+  if (!barRect.width || !itemRect.width) return;
 
-  const now = performance.now();
-  const dt = Math.max(1, now - lastTime);
-  const vx = (clientX - lastX) / dt;
-  lastX = clientX;
-  lastTime = now;
+  const left = itemRect.left - barRect.left;
+  const width = itemRect.width;
+  const prevLeft = parseFloat(lensEl.dataset.posX || String(left));
+  const delta = Math.abs(left - prevLeft);
 
-  const speed = Math.min(Math.abs(vx), 2.0);
-  const scaleX = 1.05 + speed * 0.11;
-  const scaleY = 1.07 - speed * 0.04;
+  lensEl.classList.remove("dragging");
+  lensEl.dataset.posX = String(left);
 
-  lens.classList.add("dragging", "visible");
-  lens.style.width = puffW + "px";
-  lens.style.transform = `translate3d(${targetX}px, 0, 0) scaleX(${scaleX.toFixed(3)}) scaleY(${scaleY.toFixed(3)})`;
+  if (animateHop && delta > 4) {
+    lensEl.classList.remove("hop");
+    void lensEl.offsetWidth;
+    lensEl.classList.add("hop");
+    const stretch = Math.min(1.16, 1.03 + delta / (barRect.width * 1.35));
+    lensEl.style.width = width + "px";
+    lensEl.style.transform = `translate3d(${left}px, 0, 0) scaleX(${stretch.toFixed(3)}) scaleY(1.06)`;
+    lensEl.classList.add("visible");
 
-  let closest = items[0];
-  let bestDist = Infinity;
-  items.forEach(it => {
-   const r = it.getBoundingClientRect();
-   const center = r.left + r.width / 2;
-   const dist = Math.abs(clientX - center);
-   if(dist < bestDist){ bestDist = dist; closest = it; }
+    clearTimeout(lensEl._hopTimer);
+    lensEl._hopTimer = setTimeout(() => {
+      lensEl.classList.remove("hop");
+      lensEl.style.transform = `translate3d(${left}px, 0, 0) scale(1)`;
+    }, 190);
+  } else {
+    lensEl.classList.remove("hop");
+    lensEl.style.width = width + "px";
+    lensEl.style.transform = `translate3d(${left}px, 0, 0) scale(1)`;
+    lensEl.classList.add("visible");
+  }
+}
+
+function setupLiquidLensBar({ barId, lensId, itemSelector, dataAttr, onSelect, hideWhenUnselected = false }) {
+  const bar = document.getElementById(barId);
+  const lens = document.getElementById(lensId);
+  const items = Array.from(bar.querySelectorAll(itemSelector));
+  let dragging = false;
+  let lastX = 0;
+  let lastTime = 0;
+  let currentHoverValue = null;
+
+  function itemByValue(val) {
+    return items.find(el => el.dataset[dataAttr] === val) || null;
+  }
+
+  function moveLensContinuous(clientX) {
+    const barRect = bar.getBoundingClientRect();
+    const sampleRect = items[0].getBoundingClientRect();
+    const baseW = sampleRect.width;
+    const puffW = Math.min(barRect.width - 8, baseW * 1.08);
+    const pad = 4;
+    const minX = pad;
+    const maxX = Math.max(pad, barRect.width - puffW - pad);
+
+    let targetX = clientX - barRect.left - puffW / 2;
+    targetX = Math.max(minX, Math.min(maxX, targetX));
+
+    const now = performance.now();
+    const dt = Math.max(1, now - lastTime);
+    const vx = (clientX - lastX) / dt;
+    lastX = clientX;
+    lastTime = now;
+
+    const speed = Math.min(Math.abs(vx), 2.0);
+    const scaleX = 1.05 + speed * 0.12;
+    const scaleY = 1.08 - speed * 0.04;
+
+    lens.classList.remove("hop");
+    lens.classList.add("dragging", "visible");
+    lens.dataset.posX = String(targetX);
+    lens.style.width = puffW + "px";
+    lens.style.transform = `translate3d(${targetX}px, 0, 0) scaleX(${scaleX.toFixed(3)}) scaleY(${scaleY.toFixed(3)})`;
+
+    let closest = items[0];
+    let bestDist = Infinity;
+    items.forEach(it => {
+      const r = it.getBoundingClientRect();
+      const center = r.left + r.width / 2;
+      const dist = Math.abs(clientX - center);
+      if (dist < bestDist) {
+        bestDist = dist;
+        closest = it;
+      }
+    });
+
+    const hoveredVal = closest.dataset[dataAttr];
+    items.forEach(it => it.classList.toggle("active", it === closest));
+    if (hoveredVal !== currentHoverValue) {
+      currentHoverValue = hoveredVal;
+      onSelect(hoveredVal, true);
+    }
+  }
+
+  bar.addEventListener("pointerdown", e => {
+    if (e.button !== undefined && e.button !== 0) return;
+    dragging = true;
+    lastX = e.clientX;
+    lastTime = performance.now();
+    currentHoverValue = null;
+    if (bar.setPointerCapture) bar.setPointerCapture(e.pointerId);
+    moveLensContinuous(e.clientX);
   });
 
-  const hoveredVal = closest.dataset[dataAttr];
-  items.forEach(it => it.classList.toggle("active", it === closest));
-  if(hoveredVal !== currentHoverValue){
-   currentHoverValue = hoveredVal;
-   onSelect(hoveredVal, true);
+  bar.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    moveLensContinuous(e.clientX);
+  });
+
+  function finishDrag(e) {
+    if (!dragging) return;
+    dragging = false;
+    if (bar.releasePointerCapture && e.pointerId !== undefined) {
+      try { bar.releasePointerCapture(e.pointerId); } catch {}
+    }
+    const activeItem = bar.querySelector(itemSelector + ".active") || items[0];
+    const val = activeItem.dataset[dataAttr];
+    snapLensToItem(bar, lens, activeItem, true, true);
+    onSelect(val, false);
   }
- }
 
- bar.addEventListener("pointerdown", e => {
-  if(e.button !== undefined && e.button !== 0) return;
-  dragging = true;
-  lastX = e.clientX;
-  lastTime = performance.now();
-  currentHoverValue = null;
-  if(bar.setPointerCapture) bar.setPointerCapture(e.pointerId);
-  moveLensContinuous(e.clientX);
- });
+  bar.addEventListener("pointerup", finishDrag);
+  bar.addEventListener("pointercancel", finishDrag);
 
- bar.addEventListener("pointermove", e => {
-  if(!dragging) return;
-  moveLensContinuous(e.clientX);
- });
+  window.addEventListener("resize", () => {
+    const activeItem = bar.querySelector(itemSelector + ".active");
+    if (activeItem) {
+      snapLensToItem(bar, lens, activeItem, true, false);
+    } else if (!hideWhenUnselected) {
+      snapLensToItem(bar, lens, items[0], true, false);
+    }
+  });
 
- function finishDrag(e){
-  if(!dragging) return;
-  dragging = false;
-  if(bar.releasePointerCapture && e.pointerId !== undefined){
-   try{ bar.releasePointerCapture(e.pointerId); }catch{}
-  }
-  const activeItem = bar.querySelector(itemSelector + ".active") || items[0];
-  const val = activeItem.dataset[dataAttr];
-  snapLensToItem(bar, lens, activeItem, true);
-  onSelect(val, false);
- }
-
- bar.addEventListener("pointerup", finishDrag);
- bar.addEventListener("pointercancel", finishDrag);
-
- window.addEventListener("resize", () => {
-  const activeItem = bar.querySelector(itemSelector + ".active");
-  if(activeItem){
-   snapLensToItem(bar, lens, activeItem, true);
-  } else if(!hideWhenUnselected){
-   snapLensToItem(bar, lens, items[0], true);
-  }
- });
-
- return {
-  sync(val){
-   const target = itemByValue(val);
-   items.forEach(it => it.classList.toggle("active", it === target));
-   snapLensToItem(bar, lens, target, Boolean(target));
-  }
- };
+  return {
+    sync(val, animateHop = false) {
+      const target = itemByValue(val);
+      items.forEach(it => it.classList.toggle("active", it === target));
+      snapLensToItem(bar, lens, target, Boolean(target), animateHop);
+    }
+  };
 }
 
-/* NAVIGATION & ERA SWITCHING */
+/* ==========================================================================
+   PAGE & ERA NAVIGATION
+   ========================================================================== */
 let bottomBarCtrl = null;
 let eraBarCtrl = null;
 
-function showPage(id, isScrubbing = false){
- if(!isScrubbing) closeSeriesMenu();
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- const page=document.getElementById(id);if(!page)return;
- page.classList.add("active");
+function showPage(id, isScrubbing = false) {
+  if (!isScrubbing) closeSeriesMenu();
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  const page = document.getElementById(id);
+  if (!page) return;
+  page.classList.add("active");
 
- if(bottomBarCtrl) bottomBarCtrl.sync(id);
- if(id!=="seasons"&&id!=="episodes"){
-  if(eraBarCtrl) eraBarCtrl.sync(null);
- }
- if(id==="profile")renderProfile();
- if(id==="settings")renderAccounts();
- if(!isScrubbing) window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function selectEra(eraKey, isScrubbing = false){
- if(!eraConfig[eraKey])return;
- activeEra=eraKey;
- lastEra=eraKey;
- if(!isScrubbing) closeSeriesMenu();
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById("seasons").classList.add("active");
-
- if(bottomBarCtrl) bottomBarCtrl.sync(null);
- if(eraBarCtrl) eraBarCtrl.sync(eraKey);
-
- buildEraSeasons(eraKey);
- if(!isScrubbing) window.scrollTo({top:0,behavior:"smooth"});
+  if (bottomBarCtrl) bottomBarCtrl.sync(id, !isScrubbing);
+  if (id !== "seasons" && id !== "episodes") {
+    if (eraBarCtrl) eraBarCtrl.sync(null, false);
+  }
+  if (id === "profile") renderProfile();
+  if (id === "settings") renderAccounts();
+  if (!isScrubbing) window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function backToEra(){
- selectEra(lastEra||"wilfilm");
+function selectEra(eraKey, isScrubbing = false) {
+  if (!eraConfig[eraKey]) return;
+  activeEra = eraKey;
+  lastEra = eraKey;
+  if (!isScrubbing) closeSeriesMenu();
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById("seasons").classList.add("active");
+
+  if (bottomBarCtrl) bottomBarCtrl.sync(null, false);
+  if (eraBarCtrl) eraBarCtrl.sync(eraKey, !isScrubbing);
+
+  buildEraSeasons(eraKey);
+  if (!isScrubbing) window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* APPEARANCE MODES */
-function setTheme(theme){
- account().theme=theme;persist();applyTheme();
-}
-function applyTheme(){
- const t=account().theme||"dark";
- document.body.classList.remove("light","blind");
- if(t==="light")document.body.classList.add("light");
- if(t==="blind")document.body.classList.add("blind");
- ["dark","light","blind"].forEach(x=>{
-  const el=document.getElementById(x+"Mode");
-  if(el) el.classList.toggle("active",x===t);
- });
+function backToEra() {
+  selectEra(lastEra || "wilfilm");
 }
 
-/* LOCAL ACCOUNTS */
-function renderAccounts(){
- const sel=document.getElementById("accountSelect");if(!sel)return;
- sel.innerHTML="";
- accounts.forEach(a=>{
-  const o=document.createElement("option");o.value=a.id;o.textContent=a.name;
-  o.selected=a.id===currentId;sel.append(o);
- });
-}
-function switchAccount(id){
- if(!accounts.some(a=>a.id===id))return;
- currentId=id;persist();applyTheme();renderAccounts();renderProfile();
- showToast("Account: "+account().name);
-}
-function createAccount(){
- const name=prompt("Enter a name for your new account:","Ninja Viewer");
- if(!name||!name.trim())return;
- const a=newAccount(name.trim().slice(0,24));accounts.push(a);
- currentId=a.id;persist();applyTheme();renderAccounts();renderProfile();
- showToast("Created "+a.name);
-}
-function renameAccount(){
- const name=prompt("New account name:",account().name);
- if(!name||!name.trim())return;
- account().name=name.trim().slice(0,24);persist();renderAccounts();renderProfile();
- showToast("Renamed to "+account().name);
-}
-function deleteAccount(){
- if(accounts.length===1){showToast("You must keep at least one account.");return}
- if(!confirm("Delete this local account and its favorites/history?"))return;
- accounts=accounts.filter(a=>a.id!==currentId);currentId=accounts[0].id;
- persist();applyTheme();renderAccounts();renderProfile();
- showToast("Account deleted");
+/* ==========================================================================
+   THEME & ACCOUNT MANAGEMENT
+   ========================================================================== */
+function setTheme(theme) {
+  account().theme = theme;
+  persist();
+  applyTheme();
 }
 
-/* PROFILE STUDIO */
-const avatarIcons = ["🥷","🐉","🐲","🟢","🔵","🔴","⚡","🔥","❄️","🐯","👑","🌟","🛡️","⚔️","🦁","🌙"];
+function applyTheme() {
+  const t = account().theme || "dark";
+  document.body.classList.remove("light", "blind");
+  if (t === "light") document.body.classList.add("light");
+  if (t === "blind") document.body.classList.add("blind");
+  ["dark", "light", "blind"].forEach(x => {
+    const el = document.getElementById(x + "Mode");
+    if (el) el.classList.toggle("active", x === t);
+  });
+}
+
+function renderAccounts() {
+  const sel = document.getElementById("accountSelect");
+  if (!sel) return;
+  sel.innerHTML = "";
+  accounts.forEach(a => {
+    const o = document.createElement("option");
+    o.value = a.id;
+    o.textContent = a.name;
+    o.selected = a.id === currentId;
+    sel.append(o);
+  });
+}
+
+function switchAccount(id) {
+  if (!accounts.some(a => a.id === id)) return;
+  currentId = id;
+  persist();
+  applyTheme();
+  renderAccounts();
+  renderProfile();
+  showToast("Account: " + account().name);
+}
+
+function createAccount() {
+  const name = prompt("Enter a name for your new account:", "Ninja Viewer");
+  if (!name || !name.trim()) return;
+  const a = newAccount(name.trim().slice(0, 24));
+  accounts.push(a);
+  currentId = a.id;
+  persist();
+  applyTheme();
+  renderAccounts();
+  renderProfile();
+  showToast("Created " + a.name);
+}
+
+function renameAccount() {
+  const name = prompt("New account name:", account().name);
+  if (!name || !name.trim()) return;
+  account().name = name.trim().slice(0, 24);
+  persist();
+  renderAccounts();
+  renderProfile();
+  showToast("Renamed to " + account().name);
+}
+
+function deleteAccount() {
+  if (accounts.length === 1) {
+    showToast("You must keep at least one account.");
+    return;
+  }
+  if (!confirm("Delete this local account and its favorites/history?")) return;
+  accounts = accounts.filter(a => a.id !== currentId);
+  currentId = accounts[0].id;
+  persist();
+  applyTheme();
+  renderAccounts();
+  renderProfile();
+  showToast("Account deleted");
+}
+
+/* ==========================================================================
+   PROFILE STUDIO (BANNER, AVATAR, BIO, FAVORITES & HISTORY)
+   ========================================================================== */
+const avatarIcons = ["🥷", "🐉", "🐲", "🟢", "🔵", "🔴", "⚡", "🔥", "❄️", "🐯", "👑", "🌟", "🛡️", "⚔️", "🦁", "🌙"];
 const bannerPresets = {
- theme: { label: "Theme Sync", css: "linear-gradient(125deg, var(--hero1), var(--accent1), var(--hero3))" },
- dragon: { label: "Golden Dragon", css: "linear-gradient(125deg, #4a2c05, #f59e0b, #78350f)" },
- cyber: { label: "Cyber Dojo", css: "linear-gradient(125deg, #091e3a, #00f2fe, #7c3aed)" },
- crimson: { label: "Crimson Flame", css: "linear-gradient(125deg, #3b0a14, #ef4444, #1e1024)" },
- midnight: { label: "Midnight Void", css: "linear-gradient(125deg, #090d1f, #3b82f6, #1e1b4b)" },
- emerald: { label: "Celestial Jade", css: "linear-gradient(125deg, #062e24, #10b981, #0f172a)" }
+  theme: { label: "Theme Sync", css: "linear-gradient(125deg, var(--hero1), var(--accent1), var(--hero3))" },
+  dragon: { label: "Golden Dragon", css: "linear-gradient(125deg, #4a2c05, #f59e0b, #78350f)" },
+  cyber: { label: "Cyber Dojo", css: "linear-gradient(125deg, #091e3a, #00f2fe, #7c3aed)" },
+  crimson: { label: "Crimson Flame", css: "linear-gradient(125deg, #3b0a14, #ef4444, #1e1024)" },
+  midnight: { label: "Midnight Void", css: "linear-gradient(125deg, #090d1f, #3b82f6, #1e1b4b)" },
+  emerald: { label: "Celestial Jade", css: "linear-gradient(125deg, #062e24, #10b981, #0f172a)" }
 };
 
 let draftProfile = { avatar: "🥷", avatarImg: "", bannerPreset: "theme", bannerImg: "" };
 
-function compressImageToDataURL(file, maxW, maxH, quality = 0.8){
- return new Promise((resolve, reject) => {
-  const reader = new FileReader();
-  reader.onerror = () => reject(new Error("File read failed"));
-  reader.onload = ev => {
-   const img = new Image();
-   img.onerror = () => reject(new Error("Invalid image"));
-   img.onload = () => {
-    let w = img.width, h = img.height;
-    const ratio = Math.min(maxW / w, maxH / h, 1);
-    w = Math.max(1, Math.round(w * ratio));
-    h = Math.max(1, Math.round(h * ratio));
-    const canvas = document.createElement("canvas");
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext("2d");
-    ctx.drawImage(img, 0, 0, w, h);
-    resolve(canvas.toDataURL("image/jpeg", quality));
-   };
-   img.src = ev.target.result;
+function compressImageToDataURL(file, maxW, maxH, quality = 0.8) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("File read failed"));
+    reader.onload = ev => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Invalid image"));
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        const ratio = Math.min(maxW / w, maxH / h, 1);
+        w = Math.max(1, Math.round(w * ratio));
+        h = Math.max(1, Math.round(h * ratio));
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function openProfileEditor() {
+  const a = account();
+  draftProfile = {
+    avatar: a.avatar || "🥷",
+    avatarImg: a.avatarImg || "",
+    bannerPreset: a.bannerPreset || "theme",
+    bannerImg: a.bannerImg || ""
   };
-  reader.readAsDataURL(file);
- });
-}
-
-function openProfileEditor(){
- const a = account();
- draftProfile = {
-  avatar: a.avatar || "🥷",
-  avatarImg: a.avatarImg || "",
-  bannerPreset: a.bannerPreset || "theme",
-  bannerImg: a.bannerImg || ""
- };
- document.getElementById("editNameInput").value = a.name || "";
- document.getElementById("editBioInput").value = a.bio || "";
- renderEditorChoices();
- document.getElementById("profileModal").classList.add("open");
-}
-
-function closeProfileEditor(){
- document.getElementById("profileModal").classList.remove("open");
-}
-
-function renderEditorChoices(){
- const avBox = document.getElementById("avatarChoices");
- avBox.innerHTML = "";
- avatarIcons.forEach(ic => {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "emoji-btn" + (!draftProfile.avatarImg && draftProfile.avatar === ic ? " active" : "");
-  b.textContent = ic;
-  b.onclick = () => {
-   draftProfile.avatar = ic;
-   draftProfile.avatarImg = "";
-   renderEditorChoices();
-  };
-  avBox.append(b);
- });
-
- const bnBox = document.getElementById("bannerChoices");
- bnBox.innerHTML = "";
- Object.entries(bannerPresets).forEach(([key, val]) => {
-  const d = document.createElement("div");
-  d.className = "banner-preset" + (!draftProfile.bannerImg && draftProfile.bannerPreset === key ? " active" : "");
-  d.style.background = val.css;
-  d.textContent = val.label;
-  d.onclick = () => {
-   draftProfile.bannerPreset = key;
-   draftProfile.bannerImg = "";
-   renderEditorChoices();
-  };
-  bnBox.append(d);
- });
-}
-
-async function handleAvatarUpload(e){
- const file = e.target.files && e.target.files[0];
- if(!file) return;
- try {
-  draftProfile.avatarImg = await compressImageToDataURL(file, 260, 260, 0.82);
+  document.getElementById("editNameInput").value = a.name || "";
+  document.getElementById("editBioInput").value = a.bio || "";
   renderEditorChoices();
-  showToast("Avatar photo ready — click Save Changes");
- } catch {
-  showToast("Could not load image");
- }
- e.target.value = "";
+  document.getElementById("profileModal").classList.add("open");
 }
 
-function clearAvatarImage(){
- draftProfile.avatarImg = "";
- renderEditorChoices();
- showToast("Switched back to icon avatar");
+function closeProfileEditor() {
+  document.getElementById("profileModal").classList.remove("open");
 }
 
-async function handleBannerUpload(e){
- const file = e.target.files && e.target.files[0];
- if(!file) return;
- try {
-  draftProfile.bannerImg = await compressImageToDataURL(file, 960, 360, 0.78);
-  renderEditorChoices();
-  showToast("Banner image ready — click Save Changes");
- } catch {
-  showToast("Could not load banner image");
- }
- e.target.value = "";
-}
-
-function resetBannerPreset(){
- draftProfile.bannerImg = "";
- draftProfile.bannerPreset = "theme";
- renderEditorChoices();
- showToast("Banner reset to Theme Sync");
-}
-
-function saveProfileEdits(){
- const a = account();
- const prev = { ...a };
- const newName = document.getElementById("editNameInput").value.trim();
- const newBio = document.getElementById("editBioInput").value.trim();
- if(newName) a.name = newName.slice(0, 24);
- a.bio = newBio ? newBio.slice(0, 48) : "Your personal ninja space";
- a.avatar = draftProfile.avatar;
- a.avatarImg = draftProfile.avatarImg;
- a.bannerPreset = draftProfile.bannerPreset;
- a.bannerImg = draftProfile.bannerImg;
- if(!persist()){
-  Object.assign(a, prev);
-  showToast("Storage full — try a smaller image");
-  return;
- }
- renderAccounts();
- renderProfile();
- closeProfileEditor();
- showToast("Profile updated");
-}
-
-function renderProfile(){
- const a = account();
- document.getElementById("profileName").textContent = a.name;
- document.getElementById("profileSubtitle").textContent = a.bio || ("Local account · " + a.name);
-
- const avEl = document.getElementById("profileAvatar");
- if(a.avatarImg){
-  avEl.innerHTML = `<img src="${a.avatarImg}" alt="${a.name}">`;
- } else {
-  avEl.textContent = a.avatar || "🥷";
- }
-
- const bnEl = document.getElementById("profileBanner");
- if(a.bannerImg){
-  bnEl.style.background = `url(${a.bannerImg}) center/cover no-repeat`;
- } else {
-  const preset = bannerPresets[a.bannerPreset] || bannerPresets.theme;
-  bnEl.style.background = preset.css;
- }
- renderProfileCollection();
-}
-
-/* SEASONS BUILDER (WILFILM 1-10, WILDBRAIN 11-16, DR 1-5 WITH COMING SOON ON 5) */
-function buildEraSeasons(eraKey){
- const cfg=eraConfig[eraKey]||eraConfig.wilfilm;
- const s=series();
- document.getElementById("eraHeading").textContent=cfg.title;
- document.getElementById("eraRange").textContent=cfg.range;
- document.getElementById("eraSubtitle").textContent=s.tag+" · "+cfg.subtitle;
-
- const g=document.getElementById("seasonGrid");
- g.innerHTML="";
-
- cfg.seasons.forEach(n=>{
-  const isDRComingSoon=(eraKey==="dr"&&n===5);
-  const d=document.createElement("div");
-  d.className="season-card"+(isDRComingSoon?" coming-soon":"");
-
-  if(isDRComingSoon){
-   d.innerHTML=`
-    <div class="season-number">CHAPTER ${String(n).padStart(2,"0")}</div>
-    <div class="season-art">${String(n).padStart(2,"0")}</div>
-    <div class="season-info">
-     <h3>${cfg.prefix} ${n}</h3>
-     <div class="coming-badge">✦ COMING SOON</div>
-     <div class="mini-countdown">
-      <div class="mini-cd-box"><strong class="cd-d">000</strong><span>DAYS</span></div>
-      <div class="mini-cd-box"><strong class="cd-h">00</strong><span>HRS</span></div>
-      <div class="mini-cd-box"><strong class="cd-m">00</strong><span>MIN</span></div>
-      <div class="mini-cd-box"><strong class="cd-s">00</strong><span>SEC</span></div>
-     </div>
-    </div>
-   `;
-   d.onclick=()=>showToast("DR Season 5 releases April 1, 2027 — Coming Soon!");
-  } else {
-   d.innerHTML=`
-    <div class="season-number">CHAPTER ${String(n).padStart(2,"0")}</div>
-    <div class="season-art">${String(n).padStart(2,"0")}</div>
-    <div class="season-info">
-     <h3>${cfg.prefix} ${n}</h3>
-     <p>${s.tag} COLLECTION</p>
-     <div class="season-open">EXPLORE CHAPTER ↗</div>
-    </div>
-   `;
-   d.onclick=()=>openSeason(n,eraKey);
-  }
-  g.append(d);
- });
- countdown();
-}
-
-function openSeason(n,eraKey="wilfilm"){
- lastSeason=n;
- lastEra=eraKey;
- const cfg=eraConfig[eraKey]||eraConfig.wilfilm;
- const s=series();
- showPage("episodes");
- document.getElementById("episodeHeading").textContent=cfg.prefix+" "+n;
- document.getElementById("seasonDescription").textContent="Select an episode from "+s.tag+" · "+cfg.prefix+" "+n+".";
- const g=document.getElementById("episodeGrid");g.innerHTML="";
- for(let e=1;e<=10;e++){
-  const d=document.createElement("div");d.className="card";
-  d.innerHTML=`<div class="card-art">${String(e).padStart(2,"0")}</div><div class="card-info">Episode ${e}<small>${cfg.prefix} ${n} · ${s.tag}</small></div>`;
-  d.onclick=()=>openDetails(n,e,eraKey);g.append(d);
- }
-}
-
-function openDetails(sNum,eNum,eraKey="wilfilm"){
- const cfg=eraConfig[eraKey]||eraConfig.wilfilm;
- const label=cfg.prefix+" "+sNum;
- const ser=series();
- selected={season:sNum,episode:eNum,era:eraKey,label,seriesTag:ser.tag,key:eraKey+"_s"+sNum+"e"+eNum};
- const a=account();
- a.recent=a.recent.filter(x=>x.key!==selected.key);
- a.recent.unshift({...selected,watchedAt:Date.now()});a.recent=a.recent.slice(0,60);
- persist();
- showPage("details");
- document.getElementById("detailTitle").textContent=label+" · Episode "+eNum;
- document.getElementById("detailDesc").textContent="This episode has been added to your recently viewed list.";
- document.getElementById("detailMeta").textContent=ser.tag+" · "+label+" · Episode "+eNum;
- updateFavoriteButton();
-}
-
-function toggleFavorite(){
- if(!selected)return;
- const a=account(),i=a.favorites.findIndex(x=>x.key===selected.key);
- if(i>=0)a.favorites.splice(i,1);else a.favorites.unshift({...selected});
- persist();updateFavoriteButton();renderProfileCollection();
-}
-
-function updateFavoriteButton(){
- if(!selected)return;
- const yes=account().favorites.some(x=>x.key===selected.key);
- document.getElementById("favoriteButton").textContent=yes?"♥ Added to Favorites":"♡ Add to Favorites";
-}
-
-function profileTab(tab){
- profileSection=tab;
- document.getElementById("favTab").classList.toggle("active",tab==="favorites");
- document.getElementById("recentTab").classList.toggle("active",tab==="recent");
- renderProfileCollection();
-}
-
-function renderProfileCollection(){
- const g=document.getElementById("profileGrid");g.innerHTML="";
- const data=profileSection==="favorites"?account().favorites:account().recent;
- document.getElementById("favCount").textContent=account().favorites.length;
- document.getElementById("recentCount").textContent=account().recent.length;
- document.getElementById("profileEmpty").style.display=data.length?"none":"block";
- document.getElementById("profileEmpty").textContent=profileSection==="favorites"?"No favorites yet. Add episodes to your collection.":"Your viewing history is empty.";
- data.forEach(x=>{
-  const lbl=x.label||("Season "+x.season);
-  const tag=x.seriesTag||series().tag;
-  const d=document.createElement("div");d.className="profile-item";
-  d.innerHTML=`<strong>${lbl} · Episode ${x.episode}</strong><small>${tag}</small>`;
-  d.onclick=()=>openDetails(x.season,x.episode,x.era||"wilfilm");g.append(d);
- });
-}
-
-function doSearch(){
- const q=document.getElementById("searchInput").value.trim().toLowerCase();
- const g=document.getElementById("searchResults");g.innerHTML="";
- const s=series();
- if(!q){
-  document.getElementById("searchEmpty").style.display="block";
-  document.getElementById("searchEmpty").textContent="Start typing to search.";
-  return;
- }
- let count=0;
- Object.entries(eraConfig).forEach(([eraKey,cfg])=>{
-  cfg.seasons.forEach(secNum=>{
-   if(eraKey==="dr"&&secNum===5)return;
-   const title=cfg.prefix+" "+secNum;
-   if((title+" "+s.tag+" "+cfg.title).toLowerCase().includes(q)){
-    const d=document.createElement("div");d.className="result";
-    d.innerHTML=`<strong>${title}</strong><span>${s.tag} · ${cfg.title}</span>`;
-    d.onclick=()=>openSeason(secNum,eraKey);g.append(d);count++;
-   }
-   for(let e=1;e<=10;e++){
-    if((title+" episode "+e+" "+s.tag).toLowerCase().includes(q)){
-     const d=document.createElement("div");d.className="result";
-     d.innerHTML=`<strong>${title} · Episode ${e}</strong><span>${s.tag} · Episode</span>`;
-     d.onclick=()=>openDetails(secNum,e,eraKey);g.append(d);count++;
-    }
-   }
-  });
- });
- document.getElementById("searchEmpty").style.display=count?"none":"block";
- document.getElementById("searchEmpty").textContent=count?"":"No matching results.";
-}
-
-function clearHistory(){
- if(!confirm("Clear this account's viewing history?"))return;
- account().recent=[];persist();renderProfileCollection();
- showToast("History cleared");
-}
-function resetFavorites(){
- if(!confirm("Clear this account's favorites?"))return;
- account().favorites=[];persist();renderProfileCollection();
- showToast("Favorites cleared");
-}
-
-/* SYNCHRONIZED COUNTDOWN TO APRIL 1, 2027 */
-function countdown(){
- const target=new Date("2027-04-01T00:00:00").getTime();
- let diff=Math.max(0,target-Date.now());
- const d=String(Math.floor(diff/86400000)).padStart(3,"0");diff%=86400000;
- const h=String(Math.floor(diff/3600000)).padStart(2,"0");diff%=3600000;
- const m=String(Math.floor(diff/60000)).padStart(2,"0");
- const s=String(Math.floor(diff%60000/1000)).padStart(2,"0");
-
- const elD=document.getElementById("days");
- const elH=document.getElementById("hours");
- const elM=document.getElementById("minutes");
- const elS=document.getElementById("seconds");
- if(elD) elD.textContent=d;
- if(elH) elH.textContent=h;
- if(elM) elM.textContent=m;
- if(elS) elS.textContent=s;
-
- document.querySelectorAll(".cd-d").forEach(el=>el.textContent=d);
- document.querySelectorAll(".cd-h").forEach(el=>el.textContent=h);
- document.querySelectorAll(".cd-m").forEach(el=>el.textContent=m);
- document.querySelectorAll(".cd-s").forEach(el=>el.textContent=s);
-}
-
-/* SAFE INITIALIZATION */
-function initApp(){
- try {
-  bottomBarCtrl = setupLiquidLensBar({
-   barId: "bottomNav",
-   lensId: "bottomLens",
-   itemSelector: ".nav",
-   dataAttr: "tab",
-   hideWhenUnselected: true,
-   onSelect: (tab, isScrubbing) => showPage(tab, isScrubbing)
+function renderEditorChoices() {
+  const avBox = document.getElementById("avatarChoices");
+  avBox.innerHTML = "";
+  avatarIcons.forEach(ic => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "emoji-btn" + (!draftProfile.avatarImg && draftProfile.avatar === ic ? " active" : "");
+    b.textContent = ic;
+    b.onclick = () => {
+      draftProfile.avatar = ic;
+      draftProfile.avatarImg = "";
+      renderEditorChoices();
+    };
+    avBox.append(b);
   });
 
-  eraBarCtrl = setupLiquidLensBar({
-   barId: "eraBar",
-   lensId: "eraLens",
-   itemSelector: ".era-nav",
-   dataAttr: "era",
-   hideWhenUnselected: true,
-   onSelect: (era, isScrubbing) => selectEra(era, isScrubbing)
+  const bnBox = document.getElementById("bannerChoices");
+  bnBox.innerHTML = "";
+  Object.entries(bannerPresets).forEach(([key, val]) => {
+    const d = document.createElement("div");
+    d.className = "banner-preset" + (!draftProfile.bannerImg && draftProfile.bannerPreset === key ? " active" : "");
+    d.style.background = val.css;
+    d.textContent = val.label;
+    d.onclick = () => {
+      draftProfile.bannerPreset = key;
+      draftProfile.bannerImg = "";
+      renderEditorChoices();
+    };
+    bnBox.append(d);
   });
- } catch (err) {
-  console.warn("Liquid lens bar init fallback:", err);
- }
+}
 
- try { applySeriesTheme(); } catch (err) { console.warn(err); }
- try { renderSeriesMenu(); } catch (err) { console.warn(err); }
- try { buildEraSeasons("wilfilm"); } catch (err) { console.warn(err); }
- try { applyTheme(); } catch (err) { console.warn(err); }
- try { renderAccounts(); } catch (err) { console.warn(err); }
- try { renderProfile(); } catch (err) { console.warn(err); }
- try { countdown(); } catch (err) { console.warn(err); }
-
- setInterval(() => {
-  try { countdown(); } catch {}
- }, 1000);
-
- requestAnimationFrame(() => {
+async function handleAvatarUpload(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
   try {
-   if(bottomBarCtrl) bottomBarCtrl.sync("home");
-   if(eraBarCtrl) eraBarCtrl.sync(null);
-  } catch {}
- });
+    draftProfile.avatarImg = await compressImageToDataURL(file, 260, 260, 0.82);
+    renderEditorChoices();
+    showToast("Avatar photo ready — click Save Changes");
+  } catch {
+    showToast("Could not load image");
+  }
+  e.target.value = "";
+}
+
+function clearAvatarImage() {
+  draftProfile.avatarImg = "";
+  renderEditorChoices();
+  showToast("Switched back to icon avatar");
+}
+
+async function handleBannerUpload(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  try {
+    draftProfile.bannerImg = await compressImageToDataURL(file, 960, 360, 0.78);
+    renderEditorChoices();
+    showToast("Banner image ready — click Save Changes");
+  } catch {
+    showToast("Could not load banner image");
+  }
+  e.target.value = "";
+}
+
+function resetBannerPreset() {
+  draftProfile.bannerImg = "";
+  draftProfile.bannerPreset = "theme";
+  renderEditorChoices();
+  showToast("Banner reset to Theme Sync");
+}
+
+function saveProfileEdits() {
+  const a = account();
+  const prev = { ...a };
+  const newName = document.getElementById("editNameInput").value.trim();
+  const newBio = document.getElementById("editBioInput").value.trim();
+  if (newName) a.name = newName.slice(0, 24);
+  a.bio = newBio ? newBio.slice(0, 48) : "Your personal ninja space";
+  a.avatar = draftProfile.avatar;
+  a.avatarImg = draftProfile.avatarImg;
+  a.bannerPreset = draftProfile.bannerPreset;
+  a.bannerImg = draftProfile.bannerImg;
+  if (!persist()) {
+    Object.assign(a, prev);
+    showToast("Storage full — try a smaller image");
+    return;
+  }
+  renderAccounts();
+  renderProfile();
+  closeProfileEditor();
+  showToast("Profile updated");
+}
+
+function renderProfile() {
+  const a = account();
+  document.getElementById("profileName").textContent = a.name;
+  document.getElementById("profileSubtitle").textContent = a.bio || ("Local account · " + a.name);
+
+  const avEl = document.getElementById("profileAvatar");
+  if (a.avatarImg) {
+    avEl.innerHTML = `<img src="${a.avatarImg}" alt="${a.name}">`;
+  } else {
+    avEl.textContent = a.avatar || "🥷";
+  }
+
+  const bnEl = document.getElementById("profileBanner");
+  if (a.bannerImg) {
+    bnEl.style.background = `url(${a.bannerImg}) center/cover no-repeat`;
+  } else {
+    const preset = bannerPresets[a.bannerPreset] || bannerPresets.theme;
+    bnEl.style.background = preset.css;
+  }
+  renderProfileCollection();
+}
+
+/* ==========================================================================
+   SEASONS, EPISODES, FAVORITES, HISTORY & SEARCH
+   ========================================================================== */
+function buildEraSeasons(eraKey) {
+  const cfg = eraConfig[eraKey] || eraConfig.wilfilm;
+  const s = series();
+  document.getElementById("eraHeading").textContent = cfg.title;
+  document.getElementById("eraRange").textContent = cfg.range;
+  document.getElementById("eraSubtitle").textContent = s.tag + " · " + cfg.subtitle;
+
+  const g = document.getElementById("seasonGrid");
+  g.innerHTML = "";
+
+  cfg.seasons.forEach(n => {
+    const isDRComingSoon = (eraKey === "dr" && n === 5);
+    const d = document.createElement("div");
+    d.className = "season-card" + (isDRComingSoon ? " coming-soon" : "");
+
+    if (isDRComingSoon) {
+      d.innerHTML = `
+        <div class="season-number">CHAPTER ${String(n).padStart(2, "0")}</div>
+        <div class="season-art">${String(n).padStart(2, "0")}</div>
+        <div class="season-info">
+          <h3>${cfg.prefix} ${n}</h3>
+          <div class="coming-badge">✦ COMING SOON</div>
+          <div class="mini-countdown">
+            <div class="mini-cd-box"><strong class="cd-d">000</strong><span>DAYS</span></div>
+            <div class="mini-cd-box"><strong class="cd-h">00</strong><span>HRS</span></div>
+            <div class="mini-cd-box"><strong class="cd-m">00</strong><span>MIN</span></div>
+            <div class="mini-cd-box"><strong class="cd-s">00</strong><span>SEC</span></div>
+          </div>
+        </div>
+      `;
+      d.onclick = () => showToast("DR Season 5 releases April 1, 2027 — Coming Soon!");
+    } else {
+      d.innerHTML = `
+        <div class="season-number">CHAPTER ${String(n).padStart(2, "0")}</div>
+        <div class="season-art">${String(n).padStart(2, "0")}</div>
+        <div class="season-info">
+          <h3>${cfg.prefix} ${n}</h3>
+          <p>${s.tag} COLLECTION</p>
+          <div class="season-open">EXPLORE CHAPTER ↗</div>
+        </div>
+      `;
+      d.onclick = () => openSeason(n, eraKey);
+    }
+    g.append(d);
+  });
+  countdown();
+}
+
+function openSeason(n, eraKey = "wilfilm") {
+  lastSeason = n;
+  lastEra = eraKey;
+  const cfg = eraConfig[eraKey] || eraConfig.wilfilm;
+  const s = series();
+  showPage("episodes");
+  document.getElementById("episodeHeading").textContent = cfg.prefix + " " + n;
+  document.getElementById("seasonDescription").textContent = "Select an episode from " + s.tag + " · " + cfg.prefix + " " + n + ".";
+  const g = document.getElementById("episodeGrid");
+  g.innerHTML = "";
+  for (let e = 1; e <= 10; e++) {
+    const d = document.createElement("div");
+    d.className = "card";
+    d.innerHTML = `<div class="card-art">${String(e).padStart(2, "0")}</div><div class="card-info">Episode ${e}<small>${cfg.prefix} ${n} · ${s.tag}</small></div>`;
+    d.onclick = () => openDetails(n, e, eraKey);
+    g.append(d);
+  }
+}
+
+function openDetails(sNum, eNum, eraKey = "wilfilm") {
+  const cfg = eraConfig[eraKey] || eraConfig.wilfilm;
+  const label = cfg.prefix + " " + sNum;
+  const ser = series();
+  selected = { season: sNum, episode: eNum, era: eraKey, label, seriesTag: ser.tag, key: eraKey + "_s" + sNum + "e" + eNum };
+  const a = account();
+  a.recent = a.recent.filter(x => x.key !== selected.key);
+  a.recent.unshift({ ...selected, watchedAt: Date.now() });
+  a.recent = a.recent.slice(0, 60);
+  persist();
+  showPage("details");
+  document.getElementById("detailTitle").textContent = label + " · Episode " + eNum;
+  document.getElementById("detailDesc").textContent = "This episode has been added to your recently viewed list.";
+  document.getElementById("detailMeta").textContent = ser.tag + " · " + label + " · Episode " + eNum;
+  updateFavoriteButton();
+}
+
+function toggleFavorite() {
+  if (!selected) return;
+  const a = account();
+  const i = a.favorites.findIndex(x => x.key === selected.key);
+  if (i >= 0) a.favorites.splice(i, 1);
+  else a.favorites.unshift({ ...selected });
+  persist();
+  updateFavoriteButton();
+  renderProfileCollection();
+}
+
+function updateFavoriteButton() {
+  if (!selected) return;
+  const yes = account().favorites.some(x => x.key === selected.key);
+  document.getElementById("favoriteButton").textContent = yes ? "♥ Added to Favorites" : "♡ Add to Favorites";
+}
+
+function profileTab(tab) {
+  profileSection = tab;
+  document.getElementById("favTab").classList.toggle("active", tab === "favorites");
+  document.getElementById("recentTab").classList.toggle("active", tab === "recent");
+  renderProfileCollection();
+}
+
+function renderProfileCollection() {
+  const g = document.getElementById("profileGrid");
+  g.innerHTML = "";
+  const data = profileSection === "favorites" ? account().favorites : account().recent;
+  document.getElementById("favCount").textContent = account().favorites.length;
+  document.getElementById("recentCount").textContent = account().recent.length;
+  document.getElementById("profileEmpty").style.display = data.length ? "none" : "block";
+  document.getElementById("profileEmpty").textContent = profileSection === "favorites"
+    ? "No favorites yet. Add episodes to your collection."
+    : "Your viewing history is empty.";
+  data.forEach(x => {
+    const lbl = x.label || ("Season " + x.season);
+    const tag = x.seriesTag || series().tag;
+    const d = document.createElement("div");
+    d.className = "profile-item";
+    d.innerHTML = `<strong>${lbl} · Episode ${x.episode}</strong><small>${tag}</small>`;
+    d.onclick = () => openDetails(x.season, x.episode, x.era || "wilfilm");
+    g.append(d);
+  });
+}
+
+function doSearch() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const g = document.getElementById("searchResults");
+  g.innerHTML = "";
+  const s = series();
+  if (!q) {
+    document.getElementById("searchEmpty").style.display = "block";
+    document.getElementById("searchEmpty").textContent = "Start typing to search.";
+    return;
+  }
+  let count = 0;
+  Object.entries(eraConfig).forEach(([eraKey, cfg]) => {
+    cfg.seasons.forEach(secNum => {
+      if (eraKey === "dr" && secNum === 5) return;
+      const title = cfg.prefix + " " + secNum;
+      if ((title + " " + s.tag + " " + cfg.title).toLowerCase().includes(q)) {
+        const d = document.createElement("div");
+        d.className = "result";
+        d.innerHTML = `<strong>${title}</strong><span>${s.tag} · ${cfg.title}</span>`;
+        d.onclick = () => openSeason(secNum, eraKey);
+        g.append(d);
+        count++;
+      }
+      for (let e = 1; e <= 10; e++) {
+        if ((title + " episode " + e + " " + s.tag).toLowerCase().includes(q)) {
+          const d = document.createElement("div");
+          d.className = "result";
+          d.innerHTML = `<strong>${title} · Episode ${e}</strong><span>${s.tag} · Episode</span>`;
+          d.onclick = () => openDetails(secNum, e, eraKey);
+          g.append(d);
+          count++;
+        }
+      }
+    });
+  });
+  document.getElementById("searchEmpty").style.display = count ? "none" : "block";
+  document.getElementById("searchEmpty").textContent = count ? "" : "No matching results.";
+}
+
+function clearHistory() {
+  if (!confirm("Clear this account's viewing history?")) return;
+  account().recent = [];
+  persist();
+  renderProfileCollection();
+  showToast("History cleared");
+}
+
+function resetFavorites() {
+  if (!confirm("Clear this account's favorites?")) return;
+  account().favorites = [];
+  persist();
+  renderProfileCollection();
+  showToast("Favorites cleared");
+}
+
+/* ==========================================================================
+   COUNTDOWN TO APRIL 1, 2027
+   ========================================================================== */
+function countdown() {
+  const target = new Date("2027-04-01T00:00:00").getTime();
+  let diff = Math.max(0, target - Date.now());
+  const d = String(Math.floor(diff / 86400000)).padStart(3, "0");
+  diff %= 86400000;
+  const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+  diff %= 3600000;
+  const m = String(Math.floor(diff / 60000)).padStart(2, "0");
+  const s = String(Math.floor(diff % 60000 / 1000)).padStart(2, "0");
+
+  const elD = document.getElementById("days");
+  const elH = document.getElementById("hours");
+  const elM = document.getElementById("minutes");
+  const elS = document.getElementById("seconds");
+  if (elD) elD.textContent = d;
+  if (elH) elH.textContent = h;
+  if (elM) elM.textContent = m;
+  if (elS) elS.textContent = s;
+
+  document.querySelectorAll(".cd-d").forEach(el => { el.textContent = d; });
+  document.querySelectorAll(".cd-h").forEach(el => { el.textContent = h; });
+  document.querySelectorAll(".cd-m").forEach(el => { el.textContent = m; });
+  document.querySelectorAll(".cd-s").forEach(el => { el.textContent = s; });
+}
+
+/* ==========================================================================
+   APPLICATION BOOTSTRAP
+   ========================================================================== */
+function initApp() {
+  try {
+    bottomBarCtrl = setupLiquidLensBar({
+      barId: "bottomNav",
+      lensId: "bottomLens",
+      itemSelector: ".nav",
+      dataAttr: "tab",
+      hideWhenUnselected: true,
+      onSelect: (tab, isScrubbing) => showPage(tab, isScrubbing)
+    });
+
+    eraBarCtrl = setupLiquidLensBar({
+      barId: "eraBar",
+      lensId: "eraLens",
+      itemSelector: ".era-nav",
+      dataAttr: "era",
+      hideWhenUnselected: true,
+      onSelect: (era, isScrubbing) => selectEra(era, isScrubbing)
+    });
+  } catch (err) {
+    console.warn("Liquid lens bar initialization fallback:", err);
+  }
+
+  try { applySeriesTheme(); } catch (err) { console.warn(err); }
+  try { renderSeriesMenu(); } catch (err) { console.warn(err); }
+  try { buildEraSeasons("wilfilm"); } catch (err) { console.warn(err); }
+  try { applyTheme(); } catch (err) { console.warn(err); }
+  try { renderAccounts(); } catch (err) { console.warn(err); }
+  try { renderProfile(); } catch (err) { console.warn(err); }
+  try { countdown(); } catch (err) { console.warn(err); }
+
+  setInterval(() => {
+    try { countdown(); } catch {}
+  }, 1000);
+
+  requestAnimationFrame(() => {
+    try {
+      if (bottomBarCtrl) bottomBarCtrl.sync("home");
+      if (eraBarCtrl) eraBarCtrl.sync(null);
+    } catch {}
+  });
 }
 
 if (document.readyState === "loading") {
- document.addEventListener("DOMContentLoaded", initApp);
+  document.addEventListener("DOMContentLoaded", initApp);
 } else {
- initApp();
+  initApp();
 }
 </script>
 </body>
