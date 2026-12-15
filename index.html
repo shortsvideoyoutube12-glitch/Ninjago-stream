@@ -1,38 +1,50 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080c18">
-<title>NinjagoWatch V0.5</title>
+<title>NinjagoWatch V0.7</title>
 
 <style>
 :root{
- --bg:#080b16;--text:#f7f9ff;--muted:#a5b1ca;
- --blue:#65dcff;--purple:#a58aff;
+ --bg:#080b16;
+ --text:#f7f9ff;
+ --muted:#a5b1ca;
+ --accent1:#65dcff;
+ --accent2:#a58aff;
+ --accent-mid:#82baff;
+ --glow1:#174b8b88;
+ --glow2:#722f9a66;
+ --hero1:#10294e;
+ --hero2:#14152d;
+ --hero3:#321b4b;
  --glass:rgba(255,255,255,.075);
- --line:rgba(255,255,255,.22);
+ --line:rgba(255,255,255,.26);
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);scroll-behavior:smooth}
 body{
  margin:0;color:var(--text);
  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  background:
- radial-gradient(ellipse at 10% 0%,#174b8b77,transparent 35%),
- radial-gradient(ellipse at 90% 15%,#722f9a55,transparent 32%),
+ radial-gradient(ellipse at 12% 0%,var(--glow1),transparent 38%),
+ radial-gradient(ellipse at 88% 15%,var(--glow2),transparent 35%),
  var(--bg);
  min-height:100vh;min-height:100dvh;
- padding-bottom:calc(120px + env(safe-area-inset-bottom));
+ padding-bottom:calc(185px + env(safe-area-inset-bottom));
  overflow-x:hidden;
- transition:background .3s,color .3s;
+ transition:background .45s ease,color .3s ease;
 }
+
+/* LIGHT & BLINDNESS MODES */
 body.light{
- --bg:#edf2ff;--text:#17233b;--muted:#63718c;
- --glass:rgba(255,255,255,.55);--line:#ffffffb8;
- background:radial-gradient(ellipse at 10% 0%,#8bcaff77,transparent 35%),
- radial-gradient(ellipse at 90% 15%,#d5a5ff66,transparent 32%),#edf2ff;
+ --bg:#edf2ff;--text:#17233b;--muted:#5b6b88;
+ --glass:rgba(255,255,255,.65);--line:#ffffffd8;
+ background:
+ radial-gradient(ellipse at 12% 0%,var(--glow1),transparent 42%),
+ radial-gradient(ellipse at 88% 15%,var(--glow2),transparent 38%),
+ #edf2ff;
 }
 body.blind{
  --bg:#000;--text:#fff;--muted:#c5c5c5;
@@ -41,121 +53,297 @@ body.blind{
  filter:grayscale(1);
 }
 body.light .glass,body.light .panel,body.light .top-island,
-body.light .bottom,body.light .season-card{color:#17233b}
-body.light input,body.light select{color:#17233b;background:#ffffffa8}
-body.light .nav{color:#52617d}
-body.light .nav.active{color:#087fb4}
-body.light .secondary{color:#17233b}
-body.light .season-info{background:linear-gradient(transparent,#ffffffef)}
+body.light .bottom,body.light .era-bar,body.light .season-card,
+body.light .series-menu,body.light .modal-card,body.light .profile-card{color:#17233b}
+body.light input,body.light select{color:#17233b;background:rgba(255,255,255,.82);border-color:rgba(255,255,255,.95)}
+body.light .nav,body.light .era-nav{color:#4d5d7a}
+body.light .nav.active{color:#087fb4;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,255,255,.45))}
+body.light .era-nav.active{color:#091324}
+body.light .secondary{
+ color:#17233b;
+ background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.45));
+ border-color:rgba(255,255,255,.95);
+ box-shadow:0 8px 24px rgba(15,23,42,.08),inset 0 1px 1px #fff;
+}
+body.light .season-info{background:linear-gradient(transparent,#ffffffef 45%)}
 body.light .season-info p{color:#596a85}
+body.light .card-info{background:linear-gradient(transparent,#ffffffef 45%);color:#17233b}
+body.light .card-info small{color:#596a85}
+body.light .series-menu,body.light .modal-card{
+ background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(240,246,255,.78));
+ border-color:#fff;
+ box-shadow:0 24px 60px rgba(15,23,42,.18),inset 0 1.5px 1px #fff;
+}
+body.light .top-island,body.light .bottom,body.light .era-bar{
+ background:
+  radial-gradient(120% 140% at 15% 0%,rgba(255,255,255,.95),rgba(255,255,255,.42) 55%),
+  linear-gradient(135deg,rgba(255,255,255,.8),rgba(236,243,255,.55));
+ border-top:1px solid #fff;
+ border-left:1px solid rgba(255,255,255,.9);
+ border-right:1px solid rgba(255,255,255,.55);
+ border-bottom:1px solid rgba(180,200,235,.55);
+ box-shadow:0 16px 42px rgba(15,28,58,.14),inset 0 1.5px 1px #fff,inset 0 -1px 1px rgba(160,185,225,.35);
+}
 
+/* LIQUID GLASS REUSABLE SURFACE */
+.liquid-glass{
+ background:
+  radial-gradient(130% 150% at 12% 0%,rgba(255,255,255,.28),transparent 52%),
+  linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.03) 48%,rgba(255,255,255,.12)),
+  rgba(14,20,38,.46);
+ border-top:1px solid rgba(255,255,255,.58);
+ border-left:1px solid rgba(255,255,255,.38);
+ border-right:1px solid rgba(255,255,255,.18);
+ border-bottom:1px solid rgba(255,255,255,.14);
+ backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ -webkit-backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ box-shadow:
+  0 18px 50px rgba(0,0,0,.46),
+  inset 0 1.5px 1px rgba(255,255,255,.62),
+  inset 0 -1px 1px rgba(255,255,255,.12),
+  inset 0 0 24px rgba(255,255,255,.06);
+}
+
+/* TOP ISLAND & SERIES SWITCHER */
 header{
  position:sticky;top:calc(env(safe-area-inset-top) + 10px);
- z-index:100;width:min(650px,calc(100% - 22px));margin:0 auto;
+ z-index:200;width:min(650px,calc(100% - 22px));margin:0 auto;
 }
 .top-island{
- position:relative;display:flex;align-items:center;justify-content:center;
- min-height:65px;padding:13px 22px;border-radius:38px;overflow:hidden;
- background:linear-gradient(125deg,#ffffff22,#ffffff04 45%,#80baff15),rgba(15,22,42,.35);
- border:1px solid #ffffff36;
- backdrop-filter:blur(48px) saturate(230%);
- -webkit-backdrop-filter:blur(48px) saturate(230%);
- box-shadow:0 12px 45px #0004,inset 0 1px 1px #ffffff90,inset 0 -1px #ffffff18;
+ position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
+ min-height:66px;padding:13px 24px;border-radius:38px;overflow:hidden;cursor:pointer;
+ transition:transform .22s ease,box-shadow .3s ease,border-color .3s ease;
+ user-select:none;
 }
+.top-island:hover{transform:translateY(-1px);border-color:var(--accent1)}
+.top-island:active{transform:scale(.97)}
 .top-island:before{
  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
- background:linear-gradient(115deg,#ffffff22,transparent 30%,transparent 70%,#ffffff12);
+ background:linear-gradient(115deg,rgba(255,255,255,.3),transparent 32%,transparent 68%,rgba(255,255,255,.12));
 }
-.logo{position:relative;font-size:clamp(23px,6vw,29px);font-weight:950;letter-spacing:-1.5px}
-.watch{background:linear-gradient(120deg,#66e6ff,#9ab9ff,#d6a5ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{position:relative;font-size:clamp(22px,5.8vw,28px);font-weight:950;letter-spacing:-1.3px;display:flex;align-items:center}
+.watch{
+ background:linear-gradient(120deg,var(--accent1),var(--accent-mid),var(--accent2));
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ transition:background .4s;
+}
+.series-chevron{
+ font-size:12px;color:var(--accent1);margin-left:8px;
+ transition:transform .28s ease;display:inline-flex;align-items:center;
+}
+header.open .series-chevron{transform:rotate(180deg)}
 
-main{max-width:1250px;margin:auto;padding:28px 5%}
+/* SERIES DROPDOWN MENU */
+.series-menu{
+ position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(-8px) scale(.97);
+ width:min(400px,100%);padding:12px;border-radius:30px;
+ background:
+  radial-gradient(120% 140% at 15% 0%,rgba(255,255,255,.24),transparent 52%),
+  linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04)),
+  rgba(13,18,34,.82);
+ border-top:1px solid rgba(255,255,255,.52);
+ border-left:1px solid rgba(255,255,255,.35);
+ border-right:1px solid rgba(255,255,255,.18);
+ border-bottom:1px solid rgba(255,255,255,.14);
+ backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ -webkit-backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ box-shadow:0 26px 70px rgba(0,0,0,.65),inset 0 1.5px 1px rgba(255,255,255,.62);
+ opacity:0;pointer-events:none;transition:.25s cubic-bezier(.2,.9,.3,1);
+ z-index:250;
+}
+header.open .series-menu{
+ opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0) scale(1);
+}
+.series-menu-title{
+ font-size:10px;letter-spacing:2px;font-weight:900;color:var(--muted);
+ padding:6px 12px 10px;text-transform:uppercase;
+}
+.series-option{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:12px 14px;border-radius:20px;cursor:pointer;transition:.2s;
+ border:1px solid transparent;
+}
+.series-option:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22)}
+.series-option.active{
+ background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.06));
+ border-color:var(--accent1);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.55);
+}
+.series-left{display:flex;align-items:center;gap:12px}
+.series-swatch{
+ width:36px;height:36px;border-radius:13px;display:grid;place-items:center;
+ font-size:18px;border:1px solid rgba(255,255,255,.4);box-shadow:0 4px 12px rgba(0,0,0,.25);
+}
+.series-meta strong{display:block;font-size:14px}
+.series-meta small{display:block;font-size:11px;color:var(--muted)}
+.series-check{font-size:13px;font-weight:900;color:var(--accent1);opacity:0}
+.series-option.active .series-check{opacity:1}
+
+main{max-width:1250px;margin:auto;padding:24px 5%}
 .page{display:none}
 .page.active{display:block;animation:enter .3s ease}
 @keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-button{border:0;border-radius:16px;padding:13px 17px;font-weight:800;cursor:pointer;transition:.2s;font-size:14px}
+
+button{border:0;border-radius:17px;padding:13px 18px;font-weight:800;cursor:pointer;transition:.2s;font-size:14px}
 button:active{transform:scale(.96)}
-.primary{background:linear-gradient(120deg,#65e7ff,#82baff 55%,#c3a2ff);color:#091324;box-shadow:0 7px 25px #56cfff30,inset 0 1px #ffffffc9}
-.secondary{color:white;background:linear-gradient(135deg,#ffffff20,#ffffff05);border:1px solid #ffffff50;backdrop-filter:blur(20px)}
-.heading{display:flex;align-items:center;justify-content:space-between;margin:28px 0 17px}
-.heading h2{margin:0;font-size:23px;letter-spacing:-.6px}
+.primary{
+ background:linear-gradient(120deg,var(--accent1),var(--accent-mid) 55%,var(--accent2));
+ color:#071222;
+ box-shadow:0 8px 26px rgba(0,0,0,.3),inset 0 1.5px 1px rgba(255,255,255,.88);
+ transition:background .4s,transform .2s;
+}
+.secondary{
+ color:var(--text);
+ background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04));
+ border-top:1px solid rgba(255,255,255,.48);
+ border-left:1px solid rgba(255,255,255,.32);
+ border-right:1px solid rgba(255,255,255,.16);
+ border-bottom:1px solid rgba(255,255,255,.14);
+ backdrop-filter:blur(32px) saturate(200%);
+ -webkit-backdrop-filter:blur(32px) saturate(200%);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 8px 22px rgba(0,0,0,.22);
+}
+.secondary:hover{border-color:var(--accent1)}
+
+.heading{display:flex;align-items:center;justify-content:space-between;margin:26px 0 16px;gap:12px}
+.heading h2{margin:0;font-size:24px;letter-spacing:-.7px}
 .muted{color:var(--muted)}
 .glass,.panel{
- border:1px solid var(--line);
- background:linear-gradient(135deg,#ffffff15,#ffffff03),var(--glass);
- backdrop-filter:blur(35px) saturate(180%);
- -webkit-backdrop-filter:blur(35px) saturate(180%);
- box-shadow:inset 0 1px #ffffff45,0 15px 40px #0002;
- border-radius:27px;padding:22px;
+ border-top:1px solid rgba(255,255,255,.48);
+ border-left:1px solid rgba(255,255,255,.32);
+ border-right:1px solid rgba(255,255,255,.16);
+ border-bottom:1px solid rgba(255,255,255,.14);
+ background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03)),var(--glass);
+ backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ -webkit-backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.12),0 16px 45px rgba(0,0,0,.28);
+ border-radius:28px;padding:22px;
 }
+
+/* HERO */
 .hero{
- position:relative;overflow:hidden;border-radius:32px;padding:clamp(22px,5vw,45px);
- min-height:350px;border:1px solid #ffffff45;
- background:radial-gradient(circle at 85% 20%,#70e7ff66,transparent 25%),
- radial-gradient(circle at 80% 90%,#a56aff88,transparent 38%),
- linear-gradient(125deg,#10294e,#14152d 50%,#321b4b);
- box-shadow:0 25px 80px #0005,inset 0 1px #ffffff80;
+ position:relative;overflow:hidden;border-radius:34px;padding:clamp(24px,5vw,46px);
+ min-height:350px;
+ border-top:1px solid rgba(255,255,255,.55);
+ border-left:1px solid rgba(255,255,255,.38);
+ border-right:1px solid rgba(255,255,255,.18);
+ border-bottom:1px solid rgba(255,255,255,.15);
+ background:
+ radial-gradient(circle at 85% 20%,var(--accent1),transparent 34%),
+ radial-gradient(circle at 80% 90%,var(--accent2),transparent 42%),
+ linear-gradient(125deg,var(--hero1),var(--hero2) 52%,var(--hero3));
+ box-shadow:0 28px 85px rgba(0,0,0,.52),inset 0 1.5px 1px rgba(255,255,255,.65);
+ transition:background .5s ease;
 }
 .hero:after{
- content:"忍";position:absolute;right:2%;top:-65px;font-size:clamp(180px,40vw,360px);
- font-weight:950;color:#ffffff0b;pointer-events:none;
+ content:attr(data-symbol);position:absolute;right:3%;top:-55px;font-size:clamp(180px,38vw,340px);
+ font-weight:950;color:#ffffff0e;pointer-events:none;
 }
 .hero-content{position:relative;z-index:2;max-width:650px}
-.eyebrow{display:inline-flex;font-size:10px;letter-spacing:3px;font-weight:900;color:#8ceaff;border:1px solid #a9edff66;border-radius:30px;padding:9px 13px;background:#ffffff13}
-.hero h1{font-size:clamp(40px,8vw,75px);line-height:.98;margin:20px 0 13px;letter-spacing:-3px}
-.hero p{color:#d6e2f6;line-height:1.7;max-width:510px}
+.eyebrow{
+ display:inline-flex;font-size:10px;letter-spacing:3px;font-weight:900;
+ color:var(--accent1);border:1px solid var(--accent1);
+ border-radius:30px;padding:9px 14px;background:rgba(255,255,255,.1);
+ backdrop-filter:blur(16px);
+}
+.hero h1{font-size:clamp(40px,8vw,74px);line-height:.98;margin:20px 0 13px;letter-spacing:-3px;color:#fff}
+.hero p{color:#dce6f8;line-height:1.7;max-width:510px}
 .hero-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero .secondary{color:#fff;background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.45)}
+
+/* COUNTDOWN */
 .countdown{
- margin-top:18px;border-radius:28px;padding:22px;
- background:linear-gradient(135deg,#ffffff18,#ffffff05);
- border:1px solid #ffffff35;backdrop-filter:blur(25px);
+ margin-top:18px;border-radius:30px;padding:22px;
+ background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+ border-top:1px solid rgba(255,255,255,.48);
+ border-left:1px solid rgba(255,255,255,.32);
+ border-right:1px solid rgba(255,255,255,.16);
+ border-bottom:1px solid rgba(255,255,255,.14);
+ backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ -webkit-backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.12),0 14px 40px rgba(0,0,0,.25);
 }
 .countdown-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .countdown-head strong{font-size:14px}
-.countdown-head span{font-size:11px;color:#8ceaff;letter-spacing:1px}
+.countdown-head span{font-size:11px;color:var(--accent1);letter-spacing:1px;font-weight:800}
 .time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
-.time-box{text-align:center;border-radius:18px;padding:16px 5px;background:#ffffff0c;border:1px solid #ffffff20}
-.time-box strong{font-size:clamp(23px,6vw,35px);display:block;font-variant-numeric:tabular-nums}
-.time-box span{font-size:10px;letter-spacing:1px;color:#aab8d2}
-.home-feature{
- display:grid;grid-template-columns:1.1fr .9fr;gap:15px;margin-top:18px;
+.time-box{
+ text-align:center;border-radius:20px;padding:16px 5px;
+ background:rgba(255,255,255,.08);
+ border-top:1px solid rgba(255,255,255,.36);
+ border-left:1px solid rgba(255,255,255,.22);
+ border-right:1px solid rgba(255,255,255,.1);
+ border-bottom:1px solid rgba(255,255,255,.08);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.32);
 }
-.feature-card{min-height:160px;position:relative;overflow:hidden;border-radius:25px;padding:22px;border:1px solid #ffffff35;background:linear-gradient(135deg,#ffffff15,#ffffff04)}
+.time-box strong{font-size:clamp(23px,6vw,35px);display:block;font-variant-numeric:tabular-nums}
+.time-box span{font-size:10px;letter-spacing:1px;color:var(--muted)}
+
+.home-feature{display:grid;grid-template-columns:1.1fr .9fr;gap:15px;margin-top:18px}
+.feature-card{
+ min-height:165px;position:relative;overflow:hidden;border-radius:28px;padding:24px;
+ border-top:1px solid rgba(255,255,255,.48);
+ border-left:1px solid rgba(255,255,255,.32);
+ border-right:1px solid rgba(255,255,255,.16);
+ border-bottom:1px solid rgba(255,255,255,.14);
+ background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03));
+ backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ -webkit-backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.12),0 14px 36px rgba(0,0,0,.22);
+}
 .feature-card h3{margin:0 0 9px;font-size:20px}
-.feature-card p{color:var(--muted);font-size:13px;line-height:1.5}
-.feature-art{font-size:70px;position:absolute;right:12px;bottom:0;opacity:.3}
-.feature-card button{position:relative;z-index:2}
+.feature-card p{color:var(--muted);font-size:13px;line-height:1.5;max-width:82%}
+.feature-art{font-size:68px;position:absolute;right:14px;bottom:4px;opacity:.34;pointer-events:none}
+.feature-card button{position:relative;z-index:2;margin-top:6px}
 
 input,select{
- width:100%;padding:15px 17px;border-radius:17px;
- background:#ffffff0c;border:1px solid #ffffff35;color:var(--text);
- margin:12px 0;outline:none;backdrop-filter:blur(25px);
+ width:100%;padding:15px 17px;border-radius:18px;
+ background:rgba(255,255,255,.08);
+ border-top:1px solid rgba(255,255,255,.42);
+ border-left:1px solid rgba(255,255,255,.28);
+ border-right:1px solid rgba(255,255,255,.16);
+ border-bottom:1px solid rgba(255,255,255,.14);
+ color:var(--text);margin:12px 0;outline:none;backdrop-filter:blur(30px);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.28);
 }
+input:focus,select:focus{border-color:var(--accent1)}
 select option{background:#17223c;color:white}
+
 .search-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .result{
- border:1px solid #ffffff30;border-radius:20px;padding:18px;
- background:linear-gradient(135deg,#ffffff13,#ffffff04);
- cursor:pointer;transition:.2s;
+ border-top:1px solid rgba(255,255,255,.42);
+ border-left:1px solid rgba(255,255,255,.28);
+ border-right:1px solid rgba(255,255,255,.15);
+ border-bottom:1px solid rgba(255,255,255,.12);
+ border-radius:22px;padding:18px;
+ background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
+ backdrop-filter:blur(32px);cursor:pointer;transition:.2s;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.45);
 }
-.result:hover{transform:translateY(-3px);border-color:#75dcff}
+.result:hover{transform:translateY(-3px);border-color:var(--accent1)}
 .result strong{display:block;font-size:17px}
 .result span{display:block;color:var(--muted);font-size:12px;margin-top:6px}
 
+/* SEASONS & COMING SOON */
 .season-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .season-card{
- position:relative;min-height:210px;border-radius:23px;overflow:hidden;cursor:pointer;
- isolation:isolate;border:1px solid #ffffff28;
+ position:relative;min-height:220px;border-radius:25px;overflow:hidden;cursor:pointer;
+ isolation:isolate;
+ border-top:1px solid rgba(255,255,255,.48);
+ border-left:1px solid rgba(255,255,255,.32);
+ border-right:1px solid rgba(255,255,255,.16);
+ border-bottom:1px solid rgba(255,255,255,.14);
  background:linear-gradient(145deg,var(--c1),var(--c2));
- transition:transform .22s,border .22s;
+ box-shadow:inset 0 1.5px 1px rgba(255,255,255,.52),inset 0 -1px 1px rgba(255,255,255,.12),0 12px 32px rgba(0,0,0,.3);
+ transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
 }
-.season-card:hover{transform:translateY(-4px);border-color:#ffffff70}
-.season-number{position:absolute;top:14px;left:15px;font-size:10px;letter-spacing:2px;color:#ffffffb8}
-.season-art{position:absolute;right:12px;top:8px;font-size:90px;font-weight:950;color:#ffffff13}
-.season-info{position:absolute;bottom:0;left:0;right:0;padding:20px 16px 16px;background:linear-gradient(transparent,#050812ed)}
+.season-card:hover{transform:translateY(-4px);border-color:var(--accent1);box-shadow:0 18px 40px rgba(0,0,0,.42),inset 0 1.5px 1px rgba(255,255,255,.7)}
+.season-number{position:absolute;top:14px;left:15px;font-size:10px;letter-spacing:2px;color:#ffffffcc;font-weight:800}
+.season-art{position:absolute;right:12px;top:8px;font-size:86px;font-weight:950;color:#ffffff16;pointer-events:none}
+.season-info{position:absolute;bottom:0;left:0;right:0;padding:22px 16px 16px;background:linear-gradient(transparent,#050812f2 35%)}
 .season-info h3{margin:0;font-size:20px;color:white}
-.season-info p{margin:6px 0 0;font-size:11px;color:#c5d2e8}
-.season-open{font-size:10px;letter-spacing:1.5px;color:#8ceaff;margin-top:13px;font-weight:900}
+.season-info p{margin:5px 0 0;font-size:11px;color:#c5d2e8}
+.season-open{font-size:10px;letter-spacing:1.5px;color:var(--accent1);margin-top:11px;font-weight:900}
 .season-card:nth-child(6n+1){--c1:#783a38;--c2:#171421}
 .season-card:nth-child(6n+2){--c1:#235a91;--c2:#111829}
 .season-card:nth-child(6n+3){--c1:#26705f;--c2:#111b23}
@@ -163,91 +351,280 @@ select option{background:#17223c;color:white}
 .season-card:nth-child(6n+5){--c1:#8a4269;--c2:#211522}
 .season-card:nth-child(6n){--c1:#936321;--c2:#20151c}
 
+/* COMING SOON CARD (DR SEASON 5) */
+.season-card.coming-soon{
+ --c1:#1e294f;--c2:#2d1542;
+ border-color:var(--accent1);
+}
+.coming-badge{
+ display:inline-block;margin-top:8px;padding:4px 10px;border-radius:20px;
+ font-size:9px;font-weight:900;letter-spacing:1.5px;
+ background:linear-gradient(120deg,var(--accent1),var(--accent2));color:#071222;
+}
+.mini-countdown{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;
+}
+.mini-cd-box{
+ background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+ border-radius:10px;padding:5px 2px;text-align:center;backdrop-filter:blur(12px);
+}
+.mini-cd-box strong{display:block;font-size:12px;color:#fff;font-variant-numeric:tabular-nums}
+.mini-cd-box span{display:block;font-size:7px;letter-spacing:.6px;color:#cbd5e1}
+
 .episode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.card{min-height:145px;border-radius:22px;overflow:hidden;border:1px solid #ffffff30;cursor:pointer;position:relative;background:linear-gradient(145deg,#ffffff15,#ffffff04)}
+.card{
+ min-height:145px;border-radius:23px;overflow:hidden;
+ border-top:1px solid rgba(255,255,255,.42);
+ border-left:1px solid rgba(255,255,255,.28);
+ border-right:1px solid rgba(255,255,255,.15);
+ border-bottom:1px solid rgba(255,255,255,.12);
+ cursor:pointer;position:relative;
+ background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+ backdrop-filter:blur(30px);transition:.2s;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.45);
+}
+.card:hover{transform:translateY(-3px);border-color:var(--accent1)}
 .card-art{font-size:70px;font-weight:900;opacity:.35;padding:12px}
 .card-info{position:absolute;bottom:0;left:0;right:0;padding:17px;background:linear-gradient(transparent,#050812ed);font-weight:800}
 .card-info small{display:block;color:#c5d2e8;font-size:12px;margin-top:5px;font-weight:500}
-.detail{border-radius:30px;padding:clamp(23px,5vw,40px);background:linear-gradient(135deg,#ffffff18,#ffffff04);border:1px solid #ffffff45;backdrop-filter:blur(35px)}
+.detail{
+ border-radius:32px;padding:clamp(24px,5vw,42px);
+ background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04));
+ border-top:1px solid rgba(255,255,255,.5);
+ border-left:1px solid rgba(255,255,255,.34);
+ border-right:1px solid rgba(255,255,255,.16);
+ border-bottom:1px solid rgba(255,255,255,.14);
+ backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ -webkit-backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ box-shadow:inset 0 1.5px 1px rgba(255,255,255,.6),0 20px 50px rgba(0,0,0,.35);
+}
 .detail h1{font-size:clamp(30px,5vw,45px);margin:14px 0}
 .detail p{color:var(--muted);line-height:1.6}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
 
-/* PROFILE */
-.profile-card{text-align:center;border-radius:30px;padding:25px;border:1px solid #ffffff35;background:linear-gradient(135deg,#ffffff15,#ffffff04);backdrop-filter:blur(35px)}
-.profile-avatar{width:100px;height:100px;margin:0 auto 15px;border-radius:50%;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#173e71,#542b77);border:3px solid #9deaff;box-shadow:0 0 28px #72dfff35}
-.profile-card h2{margin:8px}
-.profile-stats{display:flex;justify-content:center;gap:35px;margin:20px}
+/* ACCOUNT / PROFILE WITH BANNER & EDIT STUDIO */
+.profile-card{
+ position:relative;overflow:hidden;text-align:center;border-radius:32px;padding:0 24px 28px;
+ border-top:1px solid rgba(255,255,255,.48);
+ border-left:1px solid rgba(255,255,255,.32);
+ border-right:1px solid rgba(255,255,255,.16);
+ border-bottom:1px solid rgba(255,255,255,.14);
+ background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03));
+ backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ -webkit-backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.35);
+}
+.profile-banner{
+ position:relative;height:148px;margin:0 -24px;
+ background:linear-gradient(125deg,var(--hero1),var(--accent1),var(--hero3));
+ background-size:cover;background-position:center;
+ border-bottom:1px solid rgba(255,255,255,.35);
+ transition:background .4s ease;
+}
+.profile-banner:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(to bottom,rgba(0,0,0,.04),rgba(8,11,22,.46));
+ pointer-events:none;
+}
+.profile-avatar{
+ position:relative;z-index:2;width:104px;height:104px;margin:-52px auto 14px;border-radius:50%;
+ display:grid;place-items:center;overflow:hidden;
+ font-size:48px;background:linear-gradient(135deg,var(--hero1),var(--hero3));
+ border:3.5px solid var(--accent1);
+ box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.7);
+}
+.profile-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.profile-card h2{margin:6px 0 4px}
+.profile-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.profile-stats{display:flex;justify-content:center;gap:35px;margin:18px 0}
 .profile-stats strong{display:block;font-size:24px}
 .profile-stats span{font-size:12px;color:var(--muted)}
 .profile-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:24px 0 15px}
-.profile-tab{border:1px solid #ffffff30;background:#ffffff08;color:var(--muted)}
-.profile-tab.active{color:#77e4ff;border-color:#76dfff88;background:#ffffff15}
+.profile-tab{border:1px solid #ffffff35;background:#ffffff0a;color:var(--muted)}
+.profile-tab.active{color:var(--accent1);border-color:var(--accent1);background:#ffffff18}
 .profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.profile-item{padding:18px;border-radius:20px;background:#ffffff0b;border:1px solid #ffffff25;cursor:pointer}
+.profile-item{padding:18px;border-radius:21px;background:#ffffff0d;border:1px solid #ffffff28;cursor:pointer;transition:.2s}
+.profile-item:hover{border-color:var(--accent1)}
 .profile-item strong{display:block}
 .profile-item small{color:var(--muted)}
 .empty{color:var(--muted);padding:15px}
 
+/* PROFILE EDITOR MODAL (LIQUID GLASS) */
+.modal-backdrop{
+ position:fixed;inset:0;z-index:1200;
+ background:rgba(4,7,16,.7);
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal-backdrop.open{display:flex;animation:enter .24s ease}
+.modal-card{
+ width:min(500px,100%);max-height:86vh;overflow-y:auto;
+ border-radius:32px;padding:24px;
+ background:
+  radial-gradient(120% 140% at 15% 0%,rgba(255,255,255,.22),transparent 52%),
+  linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.04)),
+  rgba(14,20,38,.88);
+ border-top:1px solid rgba(255,255,255,.52);
+ border-left:1px solid rgba(255,255,255,.35);
+ border-right:1px solid rgba(255,255,255,.18);
+ border-bottom:1px solid rgba(255,255,255,.14);
+ backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ -webkit-backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 1.5px 1px rgba(255,255,255,.65);
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.modal-head h3{margin:0;font-size:20px;letter-spacing:-.5px}
+.icon-close{
+ width:36px;height:36px;padding:0;border-radius:50%;display:grid;place-items:center;
+ background:rgba(255,255,255,.12);color:var(--text);border:1px solid rgba(255,255,255,.28);
+}
+.edit-section{margin-top:16px}
+.edit-label{display:block;font-size:11px;font-weight:900;letter-spacing:1.4px;color:var(--accent1);text-transform:uppercase;margin-bottom:6px}
+.edit-section input[type="text"]{margin:4px 0 0}
+.avatar-choices{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:8px}
+.emoji-btn{
+ padding:9px 0;border-radius:14px;font-size:20px;text-align:center;
+ background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);color:var(--text);
+}
+.emoji-btn.active{border-color:var(--accent1);background:rgba(255,255,255,.22);box-shadow:0 0 14px rgba(101,220,255,.28)}
+.banner-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.banner-preset{
+ height:48px;border-radius:14px;cursor:pointer;position:relative;overflow:hidden;
+ border:1.5px solid rgba(255,255,255,.28);display:flex;align-items:flex-end;padding:6px 8px;
+ font-size:10px;font-weight:800;color:#fff;text-shadow:0 1px 4px #000a;
+}
+.banner-preset.active{border-color:var(--accent1);box-shadow:0 0 0 2px var(--accent1)}
+.upload-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.upload-btn{
+ flex:1;text-align:center;padding:11px 14px;border-radius:16px;font-size:12px;font-weight:800;
+ cursor:pointer;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);
+ color:var(--text);transition:.2s;
+}
+.upload-btn:hover{border-color:var(--accent1)}
+.modal-footer{display:flex;gap:10px;margin-top:22px}
+.modal-footer button{flex:1}
+
 /* SETTINGS */
-.settings-panel{border-radius:25px;padding:22px;border:1px solid #ffffff30;background:linear-gradient(135deg,#ffffff12,#ffffff04);backdrop-filter:blur(30px);margin-bottom:17px}
-.setting-line{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid #ffffff15}
-.setting-line:last-child{border-bottom:0}
-.setting-line p{color:var(--muted);font-size:12px;margin:5px 0}
+.settings-panel{
+ border-radius:28px;padding:22px;
+ border-top:1px solid rgba(255,255,255,.48);
+ border-left:1px solid rgba(255,255,255,.32);
+ border-right:1px solid rgba(255,255,255,.16);
+ border-bottom:1px solid rgba(255,255,255,.14);
+ background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.03));
+ backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ -webkit-backdrop-filter:blur(48px) saturate(230%) brightness(1.08);
+ box-shadow:inset 0 1.5px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.12);
+ margin-bottom:17px;
+}
 .account-actions{display:flex;gap:10px;flex-wrap:wrap}
 .account-actions button{flex:1}
 .mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
-.mode-button{background:#ffffff0b;border:1px solid #ffffff30;color:var(--text);padding:15px 5px}
-.mode-button.active{border-color:#78e3ff;color:#7ce6ff;background:#ffffff16}
-.release{padding:15px 0;border-bottom:1px solid #ffffff15}
+.mode-button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);color:var(--text);padding:15px 5px}
+.mode-button.active{border-color:var(--accent1);color:var(--accent1);background:rgba(255,255,255,.18);box-shadow:inset 0 1px 1px rgba(255,255,255,.5)}
+.release{padding:15px 0;border-bottom:1px solid rgba(255,255,255,.15)}
 .release:last-child{border:0}
-.release h3{margin:0 0 7px;color:#82e5ff}
+.release h3{margin:0 0 7px;color:var(--accent1)}
 .release p{color:var(--muted);line-height:1.6;margin:0}
 
-/* GLASS TAB BAR */
-.bottom{
- position:fixed;bottom:calc(9px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
- width:min(680px,calc(100% - 18px));padding:7px;border-radius:38px;
- display:flex;justify-content:space-around;align-items:stretch;z-index:999;overflow:hidden;
- background:linear-gradient(120deg,#ffffff20,#ffffff04 45%,#80baff12),rgba(18,23,42,.42);
- border:1px solid #ffffff38;
- backdrop-filter:blur(48px) saturate(230%) brightness(1.13);
- -webkit-backdrop-filter:blur(48px) saturate(230%) brightness(1.13);
- box-shadow:0 18px 55px #0005,inset 0 1.5px 1px #ffffff80,inset 0 -1px #ffffff15;
+/* COMPACT LIQUID GLASS ERA BAR (DETACHED ABOVE BOTTOM BAR) */
+.era-bar{
+ position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ width:min(360px,calc(100% - 76px));padding:5px;border-radius:30px;
+ display:flex;justify-content:space-between;align-items:center;gap:4px;z-index:998;overflow:hidden;
  touch-action:none;
 }
-.bottom:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,#ffffff25,transparent 28%,transparent 70%,#ffffff10)}
-.nav{
- position:relative;z-index:2;flex:1;min-width:0;text-align:center;padding:10px 2px;
- border-radius:28px;color:#cbd6eb;font-size:10px;font-weight:800;cursor:pointer;
- display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
- transition:.2s;user-select:none;-webkit-user-select:none;
+.era-bar:before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(110deg,rgba(255,255,255,.32),transparent 30%,transparent 70%,rgba(255,255,255,.15));
 }
-.nav svg{width:23px;height:23px;display:block}
-.nav.active{color:#7de3ff;background:#ffffff16;border:1px solid #ffffff40;box-shadow:inset 0 1px #ffffff65,0 0 22px #51cfff18}
-.nav.active svg{filter:drop-shadow(0 0 5px #65dcff55)}
+.era-nav{
+ position:relative;z-index:2;flex:1;text-align:center;padding:8px 6px;
+ border-radius:24px;color:#d6e0f5;font-size:11px;font-weight:850;letter-spacing:.3px;
+ cursor:pointer;transition:.22s cubic-bezier(.2,.9,.3,1);user-select:none;-webkit-user-select:none;
+ border:1px solid transparent;
+}
+.era-nav.active{
+ color:#071222;
+ background:linear-gradient(120deg,var(--accent1),var(--accent2));
+ border-top:1px solid rgba(255,255,255,.88);
+ border-left:1px solid rgba(255,255,255,.7);
+ box-shadow:0 4px 16px rgba(0,0,0,.28),inset 0 1px 1px rgba(255,255,255,.92);
+}
+
+/* FOUR ITEM ULTRA LIQUID GLASS BOTTOM TAB BAR */
+.bottom{
+ position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ width:min(640px,calc(100% - 20px));padding:7px;border-radius:38px;
+ display:flex;justify-content:space-around;align-items:stretch;z-index:999;overflow:hidden;
+ touch-action:none;
+}
+.bottom:before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(115deg,rgba(255,255,255,.35),transparent 28%,transparent 68%,rgba(255,255,255,.16));
+}
+.nav{
+ position:relative;z-index:2;flex:1;min-width:0;text-align:center;padding:9px 2px;
+ border-radius:28px;color:#d2dcf0;font-size:10px;font-weight:800;cursor:pointer;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ transition:.22s cubic-bezier(.2,.9,.3,1);user-select:none;-webkit-user-select:none;
+ border:1px solid transparent;
+}
+.nav svg{width:22px;height:22px;display:block;transition:transform .2s}
+.nav.active{
+ color:var(--accent1);
+ background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.06));
+ border-top:1px solid rgba(255,255,255,.62);
+ border-left:1px solid rgba(255,255,255,.45);
+ border-right:1px solid rgba(255,255,255,.22);
+ border-bottom:1px solid rgba(255,255,255,.18);
+ box-shadow:inset 0 1.5px 1px rgba(255,255,255,.78),0 4px 20px rgba(0,0,0,.22);
+}
+.nav.active svg{filter:drop-shadow(0 0 6px var(--accent1));transform:translateY(-1px)}
+
+/* TOAST NOTIFICATION */
+.toast{
+ position:fixed;top:92px;left:50%;transform:translateX(-50%) translateY(-10px);
+ background:rgba(15,23,42,.92);color:#fff;padding:11px 20px;border-radius:26px;
+ border:1px solid var(--accent1);font-size:13px;font-weight:700;
+ backdrop-filter:blur(28px);box-shadow:0 12px 35px rgba(0,0,0,.5);
+ opacity:0;pointer-events:none;transition:.25s;z-index:1500;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 @media(max-width:750px){
  .season-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .season-card{min-height:190px}
+ .season-card{min-height:200px}
  .episode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .search-results{grid-template-columns:repeat(2,minmax(0,1fr))}
  .home-feature{grid-template-columns:1fr}
- main{padding:22px 4%}
+ main{padding:20px 4%}
  .hero{border-radius:27px}
  .profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .avatar-choices{grid-template-columns:repeat(6,1fr)}
 }
 @media(max-width:370px){
  .nav{font-size:9px}.nav svg{width:20px;height:20px}
- .bottom{padding:5px}.nav{padding:9px 1px}
+ .era-nav{font-size:10px;padding:7px 4px}
+ .bottom{padding:5px}.nav{padding:8px 1px}
 }
 </style>
 </head>
 <body>
 
-<header>
- <div class="top-island">
-  <div class="logo">Ninjago<span class="watch">Watch</span></div>
+<div id="toast" class="toast"></div>
+
+<header id="headerWrap">
+ <div class="top-island liquid-glass" id="topIsland" onclick="toggleSeriesMenu(event)">
+  <div class="logo">
+   <span id="brandName">Ninjago</span><span class="watch">Watch</span>
+   <span class="series-chevron">▼</span>
+  </div>
+ </div>
+
+ <div class="series-menu" id="seriesMenu" onclick="event.stopPropagation()">
+  <div class="series-menu-title">Select LEGO Universe</div>
+  <div id="seriesOptionsList"></div>
  </div>
 </header>
 
@@ -255,13 +632,13 @@ select option{background:#17223c;color:white}
 
 <!-- HOME -->
 <section id="home" class="page active">
- <div class="hero">
+ <div class="hero" id="heroCard" data-symbol="忍">
   <div class="hero-content">
-   <div class="eyebrow">✦ YOUR NINJA UNIVERSE</div>
+   <div class="eyebrow" id="heroEyebrow">✦ YOUR NINJA UNIVERSE</div>
    <h1>A new chapter<br>is coming.</h1>
-   <p>Discover the world of NINJAGO. Explore seasons, track your collection and get ready for the next adventure.</p>
+   <p id="heroDesc">Discover the world of NINJAGO. Explore seasons, track your collection and get ready for the next adventure.</p>
    <div class="hero-buttons">
-    <button class="primary" onclick="showPage('seasons')">Explore Seasons ↗</button>
+    <button class="primary" onclick="selectEra('willfilm')">Explore Seasons ↗</button>
     <button class="secondary" onclick="showPage('search')">⌕ Search</button>
    </div>
   </div>
@@ -283,15 +660,15 @@ select option{background:#17223c;color:white}
  <div class="home-feature">
   <div class="feature-card">
    <h3>Your collection</h3>
-   <p>Keep your favorite episodes together and revisit your ninja adventures.</p>
-   <button class="secondary" onclick="showPage('profile')">Open Profile ↗</button>
-   <div class="feature-art">🥷</div>
+   <p id="featureColText">Keep your favorite episodes together and revisit your ninja adventures.</p>
+   <button class="secondary" onclick="showPage('profile')">Open Account ↗</button>
+   <div class="feature-art" id="featureArt1">🥷</div>
   </div>
   <div class="feature-card">
-   <h3>16 chapters</h3>
-   <p>Explore the season collection and choose your next chapter.</p>
-   <button class="primary" onclick="showPage('seasons')">Browse seasons</button>
-   <div class="feature-art">🐉</div>
+   <h3>Explore Eras</h3>
+   <p id="featureEraText">Jump directly into Willfilm (1–10), Wildbrain (11–16), or Dragons Rising (1–5).</p>
+   <button class="primary" onclick="selectEra('dr')">Dragons Rising ↗</button>
+   <div class="feature-art" id="featureArt2">🐉</div>
   </div>
  </div>
 </section>
@@ -299,22 +676,22 @@ select option{background:#17223c;color:white}
 <!-- SEARCH -->
 <section id="search" class="page">
  <div class="heading"><h2>Search</h2><span class="muted">⌕ Discover</span></div>
- <p class="muted">Find seasons and episodes in your collection.</p>
+ <p class="muted" id="searchSubtitle">Find seasons and episodes in your collection.</p>
  <input id="searchInput" placeholder="Search seasons or episodes..." oninput="doSearch()">
  <div id="searchResults" class="search-results"></div>
  <p class="empty" id="searchEmpty">Start typing to search.</p>
 </section>
 
-<!-- SEASONS -->
+<!-- SEASONS (CONTROLLED BY WILLFILM / WILDBRAIN / DR) -->
 <section id="seasons" class="page">
- <div class="heading"><h2>Seasons</h2><span class="muted">01 — 16</span></div>
- <p class="muted">A clean collection of legendary chapters.</p>
+ <div class="heading"><h2 id="eraHeading">Willfilm Era</h2><span class="muted" id="eraRange">01 — 10</span></div>
+ <p class="muted" id="eraSubtitle">Classic chapters from the original saga.</p>
  <div class="season-grid" id="seasonGrid"></div>
 </section>
 
 <!-- EPISODES -->
 <section id="episodes" class="page">
- <div class="heading"><h2 id="episodeHeading">Season</h2><button class="secondary" onclick="showPage('seasons')">← Seasons</button></div>
+ <div class="heading"><h2 id="episodeHeading">Season</h2><button class="secondary" onclick="backToEra()">← Back</button></div>
  <p class="muted" id="seasonDescription">Choose an episode.</p>
  <div class="episode-grid" id="episodeGrid"></div>
 </section>
@@ -322,7 +699,7 @@ select option{background:#17223c;color:white}
 <!-- DETAILS -->
 <section id="details" class="page">
  <div class="detail">
-  <div class="eyebrow">NINJAGOWATCH COLLECTION</div>
+  <div class="eyebrow" id="detailSeriesTag">NINJAGOWATCH COLLECTION</div>
   <h1 id="detailTitle">Episode</h1>
   <p id="detailDesc">Your selected episode.</p>
   <div class="actions">
@@ -335,7 +712,7 @@ select option{background:#17223c;color:white}
 
 <!-- SETTINGS -->
 <section id="settings" class="page">
- <div class="heading"><h2>Settings</h2><span class="muted">V0.5</span></div>
+ <div class="heading"><h2>Settings</h2><span class="muted">V0.7</span></div>
 
  <div class="settings-panel">
   <h3>Accounts</h3>
@@ -361,9 +738,9 @@ select option{background:#17223c;color:white}
 
  <div class="settings-panel">
   <h3>Update history</h3>
-  <div class="release"><h3>V0.5 · Current</h3><p>Countdown home, separate search, redesigned season cards, swipeable glass navigation, local account switching and three appearance modes.</p></div>
-  <div class="release"><h3>V0.4</h3><p>Improved home layout, Liquid Glass interface and profile redesign.</p></div>
-  <div class="release"><h3>V0.3</h3><p>Profile customization, favorites, viewing history and theme settings.</p></div>
+  <div class="release"><h3>V0.7 · Current</h3><p>Detached floating Liquid Glass Era pill, upgraded directional specular glass borders across dark & light modes, and Profile Studio (custom avatar image/emoji, custom banner presets/upload, display name & bio editor).</p></div>
+  <div class="release"><h3>V0.6</h3><p>Interactive LEGO series switcher in the top island, compact Era bar (Willfilm, Wildbrain, DR with Season 5 countdown) and streamlined 4-item bottom dock.</p></div>
+  <div class="release"><h3>V0.5</h3><p>Countdown home, separate search, redesigned season cards, swipeable glass navigation, local account switching and three appearance modes.</p></div>
  </div>
 
  <div class="settings-panel">
@@ -374,9 +751,10 @@ select option{background:#17223c;color:white}
  </div>
 </section>
 
-<!-- PROFILE -->
+<!-- ACCOUNT (WITH BANNER & EDIT PROFILE) -->
 <section id="profile" class="page">
  <div class="profile-card">
+  <div class="profile-banner" id="profileBanner"></div>
   <div class="profile-avatar" id="profileAvatar">🥷</div>
   <h2 id="profileName">Ninja Viewer</h2>
   <p class="muted" id="profileSubtitle">Your personal ninja space</p>
@@ -384,7 +762,9 @@ select option{background:#17223c;color:white}
    <div><strong id="favCount">0</strong><span>Favorites</span></div>
    <div><strong id="recentCount">0</strong><span>Recently viewed</span></div>
   </div>
-  <button class="secondary" onclick="changeAvatar()">Change Avatar</button>
+  <div class="profile-actions">
+   <button class="primary" onclick="openProfileEditor()">✎ Edit Profile</button>
+  </div>
  </div>
  <div class="profile-tabs">
   <button class="profile-tab active" id="favTab" onclick="profileTab('favorites')">⭐ Favorites</button>
@@ -396,35 +776,233 @@ select option{background:#17223c;color:white}
 
 </main>
 
-<!-- FIVE ITEM GLASS NAV -->
-<nav class="bottom" id="bottomNav">
+<!-- PROFILE EDITOR MODAL -->
+<div class="modal-backdrop" id="profileModal" onclick="closeProfileEditor()">
+ <div class="modal-card" onclick="event.stopPropagation()">
+  <div class="modal-head">
+   <h3>✎ Edit Profile</h3>
+   <button class="icon-close" onclick="closeProfileEditor()" aria-label="Close">✕</button>
+  </div>
+
+  <div class="edit-section">
+   <label class="edit-label" for="editNameInput">Profile Name</label>
+   <input type="text" id="editNameInput" maxlength="24" placeholder="Enter your ninja name...">
+  </div>
+
+  <div class="edit-section">
+   <label class="edit-label" for="editBioInput">Bio / Tagline</label>
+   <input type="text" id="editBioInput" maxlength="48" placeholder="Master of Spinjitzu...">
+  </div>
+
+  <div class="edit-section">
+   <span class="edit-label">Profile Avatar (Icon or Photo)</span>
+   <div class="avatar-choices" id="avatarChoices"></div>
+   <div class="upload-row">
+    <label class="upload-btn">
+     📷 Upload Photo
+     <input type="file" id="avatarFileInput" accept="image/*" hidden onchange="handleAvatarUpload(event)">
+    </label>
+    <button type="button" class="secondary" style="padding:10px 14px;font-size:12px" onclick="clearAvatarImage()">Use Icon</button>
+   </div>
+  </div>
+
+  <div class="edit-section">
+   <span class="edit-label">Profile Banner (Preset or Image)</span>
+   <div class="banner-choices" id="bannerChoices"></div>
+   <div class="upload-row">
+    <label class="upload-btn">
+     🖼️ Upload Banner
+     <input type="file" id="bannerFileInput" accept="image/*" hidden onchange="handleBannerUpload(event)">
+    </label>
+    <button type="button" class="secondary" style="padding:10px 14px;font-size:12px" onclick="resetBannerPreset()">Reset Banner</button>
+   </div>
+  </div>
+
+  <div class="modal-footer">
+   <button class="secondary" onclick="closeProfileEditor()">Cancel</button>
+   <button class="primary" onclick="saveProfileEdits()">Save Changes</button>
+  </div>
+ </div>
+</div>
+
+<!-- COMPACT LIQUID GLASS ERA BAR (DETACHED ABOVE BOTTOM BAR) -->
+<nav class="era-bar liquid-glass" id="eraBar" aria-label="Era Selector">
+ <div class="era-nav" data-era="willfilm" onclick="selectEra('willfilm')">Willfilm</div>
+ <div class="era-nav" data-era="wildbrain" onclick="selectEra('wildbrain')">Wildbrain</div>
+ <div class="era-nav" data-era="dr" onclick="selectEra('dr')">DR</div>
+</nav>
+
+<!-- FOUR ITEM ULTRA LIQUID GLASS NAV -->
+<nav class="bottom liquid-glass" id="bottomNav" aria-label="Main Navigation">
  <div class="nav active" data-tab="home" onclick="showPage('home')">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>Home
  </div>
  <div class="nav" data-tab="search" onclick="showPage('search')">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg>Search
  </div>
- <div class="nav" data-tab="seasons" onclick="showPage('seasons')">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 3v18M3 9h5M3 15h5"/></svg>Seasons
- </div>
  <div class="nav" data-tab="settings" onclick="showPage('settings')">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><path d="m19.4 15 .1.1 1.1 1.8-2 3.4-2.1-.4a8 8 0 0 1-1.6.9l-.7 2.1h-4l-.7-2.1a8 8 0 0 1-1.6-.9l-2.1.4-2-3.4 1.1-1.8a8 8 0 0 1 0-1.9l-1.1-1.8 2-3.4 2.1.4a8 8 0 0 1 1.6-.9l.7-2.1h4l.7 2.1a8 8 0 0 1 1.6.9l2.1-.4 2 3.4-1.1 1.8a8 8 0 0 1-.1 1.8z" transform="translate(0 -1) scale(.9)"/></svg>Settings
  </div>
  <div class="nav" data-tab="profile" onclick="showPage('profile')">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Account
  </div>
 </nav>
 
 <script>
-const seasonCount=16;
-const accountKey="nwAccountsV05";
-const currentKey="nwCurrentV05";
-const oldTheme=localStorage.getItem("nwTheme")||"dark";
+/* LEGO SERIES THEMES CONFIGURATION */
+const legoSeries = {
+ ninjago: {
+  id: "ninjago",
+  brand: "Ninjago",
+  tag: "NINJAGO",
+  subtitle: "Masters of Spinjitzu",
+  eyebrow: "✦ YOUR NINJA UNIVERSE",
+  desc: "Discover the world of NINJAGO. Explore seasons, track your collection and get ready for the next adventure.",
+  colText: "Keep your favorite episodes together and revisit your ninja adventures.",
+  symbol: "忍",
+  art1: "🥷",
+  art2: "🐉",
+  accent1: "#65dcff",
+  accent2: "#a58aff",
+  accentMid: "#82baff",
+  glow1: "#174b8b88",
+  glow2: "#722f9a66",
+  hero1: "#10294e",
+  hero2: "#14152d",
+  hero3: "#321b4b"
+ },
+ nexoknights: {
+  id: "nexoknights",
+  brand: "NexoKnights",
+  tag: "NEXO KNIGHTS",
+  subtitle: "Digital Kingdom of Knighton",
+  eyebrow: "✦ DIGITAL KNIGHTON REALM",
+  desc: "Enter the futuristic kingdom of Knighton. Download Nexo Powers, explore chapters and defend the realm.",
+  colText: "Keep your favorite Nexo Knights episodes together and power up your shields.",
+  symbol: "⚔",
+  art1: "🛡️",
+  art2: "⚔️",
+  accent1: "#ff8a3d",
+  accent2: "#3b9eff",
+  accentMid: "#ff6b6b",
+  glow1: "#9a3b0c88",
+  glow2: "#154b9e77",
+  hero1: "#4a1d0b",
+  hero2: "#121a2e",
+  hero3: "#103566"
+ },
+ chima: {
+  id: "chima",
+  brand: "Chima",
+  tag: "LEGENDS OF CHIMA",
+  subtitle: "Kingdom of Animal Tribes",
+  eyebrow: "✦ POWER OF THE CHI",
+  desc: "Journey across the mystical land of Chima. Explore tribal chapters and harness the golden energy of Chi.",
+  colText: "Save your favorite tribal adventures and keep the Chi balanced.",
+  symbol: "獅",
+  art1: "🦁",
+  art2: "🦅",
+  accent1: "#34d399",
+  accent2: "#fbbf24",
+  accentMid: "#6ee7b7",
+  glow1: "#0c6e4c88",
+  glow2: "#8a5a0c77",
+  hero1: "#0c3d2e",
+  hero2: "#121c1a",
+  hero3: "#47310a"
+ },
+ dreamzzz: {
+  id: "dreamzzz",
+  brand: "DreamZzz",
+  tag: "LEGO DREAMZZZ",
+  subtitle: "Realm of Infinite Imagination",
+  eyebrow: "✦ ENTER THE DREAM WORLD",
+  desc: "Cross into the Dream World where imagination shapes reality. Explore chapters and craft new adventures.",
+  colText: "Collect your favorite DreamZzz episodes and revisit your dream crafting.",
+  symbol: "夢",
+  art1: "🌙",
+  art2: "⏳",
+  accent1: "#f472b6",
+  accent2: "#818cf8",
+  accentMid: "#c084fc",
+  glow1: "#8c1d5e88",
+  glow2: "#382f9c77",
+  hero1: "#471236",
+  hero2: "#16132b",
+  hero3: "#281d5c"
+ },
+ monkie: {
+  id: "monkie",
+  brand: "MonkieKid",
+  tag: "MONKIE KID",
+  subtitle: "Legend of the Golden Staff",
+  eyebrow: "✦ HERO OF MEGAPOLIS",
+  desc: "Wield the Golden Staff in Megapolis. Explore legendary chapters inspired by Journey to the West.",
+  colText: "Organize your favorite Monkie Kid episodes and master your powers.",
+  symbol: "悟",
+  art1: "🐵",
+  art2: "🔥",
+  accent1: "#facc15",
+  accent2: "#f87171",
+  accentMid: "#fb923c",
+  glow1: "#8f620888",
+  glow2: "#8f191977",
+  hero1: "#4a3307",
+  hero2: "#1f1212",
+  hero3: "#541313"
+ }
+};
+
+/* ERAS CONFIGURATION */
+const eraConfig = {
+ willfilm: {
+  title: "Willfilm Era",
+  range: "01 — 10",
+  subtitle: "Original classic chapters from Season 1 to Season 10.",
+  prefix: "Season",
+  seasons: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+ },
+ wildbrain: {
+  title: "Wildbrain Era",
+  range: "11 — 16",
+  subtitle: "Modern chapters from Season 11 to Season 16.",
+  prefix: "Season",
+  seasons: [11, 12, 13, 14, 15, 16]
+ },
+ dr: {
+  title: "Dragons Rising (DR)",
+  range: "01 — 05",
+  subtitle: "The Merged Realms saga — Seasons 1 to 5.",
+  prefix: "DR Season",
+  seasons: [1, 2, 3, 4, 5]
+ }
+};
+
+const accountKey = "nwAccountsV05";
+const currentKey = "nwCurrentV05";
+const seriesKey = "nwSeriesV07";
+const oldTheme = localStorage.getItem("nwTheme") || "dark";
+
+let activeSeriesId = localStorage.getItem(seriesKey) || "ninjago";
+if (!legoSeries[activeSeriesId]) activeSeriesId = "ninjago";
+let activeEra = "willfilm";
 
 function uid(){return "acc_"+Date.now()+"_"+Math.random().toString(36).slice(2,7)}
 function newAccount(name){
- return {id:uid(),name:name||"Ninja Viewer",avatar:"🥷",theme:"dark",favorites:[],recent:[]};
+ return {
+  id:uid(),
+  name:name||"Ninja Viewer",
+  bio:"Your personal ninja space",
+  avatar:"🥷",
+  avatarImg:"",
+  bannerPreset:"theme",
+  bannerImg:"",
+  theme:"dark",
+  favorites:[],
+  recent:[]
+ };
 }
+
 let accounts;
 try{accounts=JSON.parse(localStorage.getItem(accountKey))}catch{accounts=null}
 if(!Array.isArray(accounts)||!accounts.length){
@@ -439,22 +1017,124 @@ if(!Array.isArray(accounts)||!accounts.length){
 }
 let currentId=localStorage.getItem(currentKey)||accounts[0].id;
 if(!accounts.some(a=>a.id===currentId))currentId=accounts[0].id;
-let selected=null,profileSection="favorites",lastSeason=1;
+let selected=null,profileSection="favorites",lastSeason=1,lastEra="willfilm";
 
 function account(){return accounts.find(a=>a.id===currentId)||accounts[0]}
+function series(){return legoSeries[activeSeriesId]||legoSeries.ninjago}
 function persist(){
  localStorage.setItem(accountKey,JSON.stringify(accounts));
  localStorage.setItem(currentKey,currentId);
 }
+
+/* TOAST HELPER */
+let toastTimer;
+function showToast(msg){
+ const t=document.getElementById("toast");
+ t.textContent=msg;t.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.classList.remove("show"),2400);
+}
+
+/* SERIES SWITCHER LOGIC */
+function toggleSeriesMenu(e){
+ if(e)e.stopPropagation();
+ document.getElementById("headerWrap").classList.toggle("open");
+}
+function closeSeriesMenu(){
+ document.getElementById("headerWrap").classList.remove("open");
+}
+window.addEventListener("click",closeSeriesMenu);
+
+function renderSeriesMenu(){
+ const list=document.getElementById("seriesOptionsList");
+ list.innerHTML="";
+ Object.values(legoSeries).forEach(s=>{
+  const opt=document.createElement("div");
+  opt.className="series-option"+(s.id===activeSeriesId?" active":"");
+  opt.innerHTML=`
+   <div class="series-left">
+    <div class="series-swatch" style="background:linear-gradient(135deg,${s.accent1},${s.accent2})">${s.art1}</div>
+    <div class="series-meta">
+     <strong>${s.brand}Watch</strong>
+     <small>${s.subtitle}</small>
+    </div>
+   </div>
+   <div class="series-check">✓</div>
+  `;
+  opt.onclick=()=>{selectSeries(s.id);closeSeriesMenu()};
+  list.append(opt);
+ });
+}
+
+function selectSeries(id){
+ if(!legoSeries[id])return;
+ activeSeriesId=id;
+ localStorage.setItem(seriesKey,id);
+ applySeriesTheme();
+ renderSeriesMenu();
+ buildEraSeasons(activeEra);
+ if(document.getElementById("search").classList.contains("active"))doSearch();
+ if(document.getElementById("profile").classList.contains("active"))renderProfile();
+ showToast("Switched to "+legoSeries[id].brand+"Watch");
+}
+
+function applySeriesTheme(){
+ const s=series();
+ const root=document.documentElement.style;
+ root.setProperty("--accent1",s.accent1);
+ root.setProperty("--accent2",s.accent2);
+ root.setProperty("--accent-mid",s.accentMid);
+ root.setProperty("--glow1",s.glow1);
+ root.setProperty("--glow2",s.glow2);
+ root.setProperty("--hero1",s.hero1);
+ root.setProperty("--hero2",s.hero2);
+ root.setProperty("--hero3",s.hero3);
+
+ document.title=s.brand+"Watch V0.7";
+ document.getElementById("brandName").textContent=s.brand;
+ document.getElementById("heroCard").setAttribute("data-symbol",s.symbol);
+ document.getElementById("heroEyebrow").textContent=s.eyebrow;
+ document.getElementById("heroDesc").textContent=s.desc;
+ document.getElementById("featureColText").textContent=s.colText;
+ document.getElementById("featureArt1").textContent=s.art1;
+ document.getElementById("featureArt2").textContent=s.art2;
+ document.getElementById("searchSubtitle").textContent="Find "+s.tag+" seasons and episodes in your collection.";
+ document.getElementById("detailSeriesTag").textContent=s.tag+" COLLECTION";
+}
+
+/* NAVIGATION & ERA SWITCHING */
 function showPage(id){
+ closeSeriesMenu();
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  const page=document.getElementById(id);if(!page)return;
  page.classList.add("active");
  document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.tab===id));
+ if(id!=="seasons"&&id!=="episodes"){
+  document.querySelectorAll(".era-nav").forEach(e=>e.classList.remove("active"));
+ }
  if(id==="profile")renderProfile();
  if(id==="settings")renderAccounts();
  window.scrollTo({top:0,behavior:"smooth"});
 }
+
+function selectEra(eraKey){
+ if(!eraConfig[eraKey])return;
+ activeEra=eraKey;
+ lastEra=eraKey;
+ closeSeriesMenu();
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById("seasons").classList.add("active");
+ document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+ document.querySelectorAll(".era-nav").forEach(e=>e.classList.toggle("active",e.dataset.era===eraKey));
+ buildEraSeasons(eraKey);
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function backToEra(){
+ selectEra(lastEra||"willfilm");
+}
+
+/* APPEARANCE MODES */
 function setTheme(theme){
  account().theme=theme;persist();applyTheme();
 }
@@ -465,6 +1145,8 @@ function applyTheme(){
  if(t==="blind")document.body.classList.add("blind");
  ["dark","light","blind"].forEach(x=>document.getElementById(x+"Mode").classList.toggle("active",x===t));
 }
+
+/* LOCAL ACCOUNTS */
 function renderAccounts(){
  const sel=document.getElementById("accountSelect");sel.innerHTML="";
  accounts.forEach(a=>{
@@ -475,85 +1157,301 @@ function renderAccounts(){
 function switchAccount(id){
  if(!accounts.some(a=>a.id===id))return;
  currentId=id;persist();applyTheme();renderAccounts();renderProfile();
+ showToast("Account: "+account().name);
 }
 function createAccount(){
  const name=prompt("Enter a name for your new account:","Ninja Viewer");
  if(!name||!name.trim())return;
  const a=newAccount(name.trim().slice(0,24));accounts.push(a);
  currentId=a.id;persist();applyTheme();renderAccounts();renderProfile();
+ showToast("Created "+a.name);
 }
 function renameAccount(){
  const name=prompt("New account name:",account().name);
  if(!name||!name.trim())return;
  account().name=name.trim().slice(0,24);persist();renderAccounts();renderProfile();
+ showToast("Renamed to "+account().name);
 }
 function deleteAccount(){
- if(accounts.length===1){alert("You must keep at least one account.");return}
+ if(accounts.length===1){showToast("You must keep at least one account.");return}
  if(!confirm("Delete this local account and its favorites/history?"))return;
  accounts=accounts.filter(a=>a.id!==currentId);currentId=accounts[0].id;
  persist();applyTheme();renderAccounts();renderProfile();
+ showToast("Account deleted");
 }
-function changeAvatar(){
- const choices=["🥷","🐉","🐲","🟢","🔵","🔴","⚡","🔥","❄️","🐯","👑","🌟"];
- const current=account().avatar;
- const next=choices[(choices.indexOf(current)+1)%choices.length];
- account().avatar=next;persist();renderProfile();
+
+/* PROFILE STUDIO (BANNER, AVATAR UPLOAD/EMOJI, NAME & BIO) */
+const avatarIcons = ["🥷","🐉","🐲","🟢","🔵","🔴","⚡","🔥","❄️","🐯","👑","🌟","🛡️","⚔️","🦁","🌙"];
+const bannerPresets = {
+ theme: { label: "Theme Sync", css: "linear-gradient(125deg, var(--hero1), var(--accent1), var(--hero3))" },
+ dragon: { label: "Golden Dragon", css: "linear-gradient(125deg, #4a2c05, #f59e0b, #78350f)" },
+ cyber: { label: "Cyber Dojo", css: "linear-gradient(125deg, #091e3a, #00f2fe, #7c3aed)" },
+ crimson: { label: "Crimson Flame", css: "linear-gradient(125deg, #3b0a14, #ef4444, #1e1024)" },
+ midnight: { label: "Midnight Void", css: "linear-gradient(125deg, #090d1f, #3b82f6, #1e1b4b)" },
+ emerald: { label: "Celestial Jade", css: "linear-gradient(125deg, #062e24, #10b981, #0f172a)" }
+};
+
+let draftProfile = { avatar: "🥷", avatarImg: "", bannerPreset: "theme", bannerImg: "" };
+
+function compressImageToDataURL(file, maxW, maxH, quality = 0.82){
+ return new Promise((resolve, reject) => {
+  const reader = new FileReader();
+  reader.onerror = () => reject(new Error("File read failed"));
+  reader.onload = ev => {
+   const img = new Image();
+   img.onerror = () => reject(new Error("Invalid image"));
+   img.onload = () => {
+    let w = img.width, h = img.height;
+    const ratio = Math.min(maxW / w, maxH / h, 1);
+    w = Math.round(w * ratio);
+    h = Math.round(h * ratio);
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, w, h);
+    resolve(canvas.toDataURL("image/jpeg", quality));
+   };
+   img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+ });
 }
+
+function openProfileEditor(){
+ const a = account();
+ draftProfile = {
+  avatar: a.avatar || "🥷",
+  avatarImg: a.avatarImg || "",
+  bannerPreset: a.bannerPreset || "theme",
+  bannerImg: a.bannerImg || ""
+ };
+ document.getElementById("editNameInput").value = a.name || "";
+ document.getElementById("editBioInput").value = a.bio || "";
+ renderEditorChoices();
+ document.getElementById("profileModal").classList.add("open");
+}
+
+function closeProfileEditor(){
+ document.getElementById("profileModal").classList.remove("open");
+}
+
+function renderEditorChoices(){
+ const avBox = document.getElementById("avatarChoices");
+ avBox.innerHTML = "";
+ avatarIcons.forEach(ic => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "emoji-btn" + (!draftProfile.avatarImg && draftProfile.avatar === ic ? " active" : "");
+  b.textContent = ic;
+  b.onclick = () => {
+   draftProfile.avatar = ic;
+   draftProfile.avatarImg = "";
+   renderEditorChoices();
+  };
+  avBox.append(b);
+ });
+
+ const bnBox = document.getElementById("bannerChoices");
+ bnBox.innerHTML = "";
+ Object.entries(bannerPresets).forEach(([key, val]) => {
+  const d = document.createElement("div");
+  d.className = "banner-preset" + (!draftProfile.bannerImg && draftProfile.bannerPreset === key ? " active" : "");
+  d.style.background = val.css;
+  d.textContent = val.label;
+  d.onclick = () => {
+   draftProfile.bannerPreset = key;
+   draftProfile.bannerImg = "";
+   renderEditorChoices();
+  };
+  bnBox.append(d);
+ });
+}
+
+async function handleAvatarUpload(e){
+ const file = e.target.files && e.target.files[0];
+ if(!file) return;
+ try {
+  draftProfile.avatarImg = await compressImageToDataURL(file, 260, 260, 0.85);
+  renderEditorChoices();
+  showToast("Avatar photo ready — click Save Changes");
+ } catch {
+  showToast("Could not load image");
+ }
+ e.target.value = "";
+}
+
+function clearAvatarImage(){
+ draftProfile.avatarImg = "";
+ renderEditorChoices();
+ showToast("Switched back to icon avatar");
+}
+
+async function handleBannerUpload(e){
+ const file = e.target.files && e.target.files[0];
+ if(!file) return;
+ try {
+  draftProfile.bannerImg = await compressImageToDataURL(file, 960, 360, 0.82);
+  renderEditorChoices();
+  showToast("Banner image ready — click Save Changes");
+ } catch {
+  showToast("Could not load banner image");
+ }
+ e.target.value = "";
+}
+
+function resetBannerPreset(){
+ draftProfile.bannerImg = "";
+ draftProfile.bannerPreset = "theme";
+ renderEditorChoices();
+ showToast("Banner reset to Theme Sync");
+}
+
+function saveProfileEdits(){
+ const a = account();
+ const newName = document.getElementById("editNameInput").value.trim();
+ const newBio = document.getElementById("editBioInput").value.trim();
+ if(newName) a.name = newName.slice(0, 24);
+ a.bio = newBio ? newBio.slice(0, 48) : "Your personal ninja space";
+ a.avatar = draftProfile.avatar;
+ a.avatarImg = draftProfile.avatarImg;
+ a.bannerPreset = draftProfile.bannerPreset;
+ a.bannerImg = draftProfile.bannerImg;
+ try {
+  persist();
+ } catch {
+  showToast("Storage full — try a smaller image");
+  return;
+ }
+ renderAccounts();
+ renderProfile();
+ closeProfileEditor();
+ showToast("Profile updated");
+}
+
 function renderProfile(){
- document.getElementById("profileName").textContent=account().name;
- document.getElementById("profileSubtitle").textContent="Local account · "+account().name;
- document.getElementById("profileAvatar").textContent=account().avatar;
+ const a = account();
+ document.getElementById("profileName").textContent = a.name;
+ document.getElementById("profileSubtitle").textContent = a.bio || ("Local account · " + a.name);
+
+ const avEl = document.getElementById("profileAvatar");
+ if(a.avatarImg){
+  avEl.innerHTML = `<img src="${a.avatarImg}" alt="${a.name}">`;
+ } else {
+  avEl.textContent = a.avatar || "🥷";
+ }
+
+ const bnEl = document.getElementById("profileBanner");
+ if(a.bannerImg){
+  bnEl.style.background = `url(${a.bannerImg}) center/cover no-repeat`;
+ } else {
+  const preset = bannerPresets[a.bannerPreset] || bannerPresets.theme;
+  bnEl.style.background = preset.css;
+ }
  renderProfileCollection();
 }
-function seasonCard(n){
- const d=document.createElement("div");d.className="season-card";
- d.innerHTML=`<div class="season-number">CHAPTER ${String(n).padStart(2,"0")}</div><div class="season-art">${String(n).padStart(2,"0")}</div><div class="season-info"><h3>Season ${n}</h3><p>NINJAGO COLLECTION</p><div class="season-open">EXPLORE CHAPTER ↗</div></div>`;
- d.onclick=()=>openSeason(n);return d;
+
+/* SEASONS BUILDER (WILLFILM 1-10, WILDBRAIN 11-16, DR 1-5 WITH COMING SOON ON 5) */
+function buildEraSeasons(eraKey){
+ const cfg=eraConfig[eraKey]||eraConfig.willfilm;
+ const s=series();
+ document.getElementById("eraHeading").textContent=cfg.title;
+ document.getElementById("eraRange").textContent=cfg.range;
+ document.getElementById("eraSubtitle").textContent=s.tag+" · "+cfg.subtitle;
+
+ const g=document.getElementById("seasonGrid");
+ g.innerHTML="";
+
+ cfg.seasons.forEach(n=>{
+  const isDRComingSoon=(eraKey==="dr"&&n===5);
+  const d=document.createElement("div");
+  d.className="season-card"+(isDRComingSoon?" coming-soon":"");
+
+  if(isDRComingSoon){
+   d.innerHTML=`
+    <div class="season-number">CHAPTER ${String(n).padStart(2,"0")}</div>
+    <div class="season-art">${String(n).padStart(2,"0")}</div>
+    <div class="season-info">
+     <h3>${cfg.prefix} ${n}</h3>
+     <div class="coming-badge">✦ COMING SOON</div>
+     <div class="mini-countdown">
+      <div class="mini-cd-box"><strong class="cd-d">000</strong><span>DAYS</span></div>
+      <div class="mini-cd-box"><strong class="cd-h">00</strong><span>HRS</span></div>
+      <div class="mini-cd-box"><strong class="cd-m">00</strong><span>MIN</span></div>
+      <div class="mini-cd-box"><strong class="cd-s">00</strong><span>SEC</span></div>
+     </div>
+    </div>
+   `;
+   d.onclick=()=>showToast("DR Season 5 releases April 1, 2027 — Coming Soon!");
+  } else {
+   d.innerHTML=`
+    <div class="season-number">CHAPTER ${String(n).padStart(2,"0")}</div>
+    <div class="season-art">${String(n).padStart(2,"0")}</div>
+    <div class="season-info">
+     <h3>${cfg.prefix} ${n}</h3>
+     <p>${s.tag} COLLECTION</p>
+     <div class="season-open">EXPLORE CHAPTER ↗</div>
+    </div>
+   `;
+   d.onclick=()=>openSeason(n,eraKey);
+  }
+  g.append(d);
+ });
+ countdown();
 }
-function buildSeasons(){
- const g=document.getElementById("seasonGrid");g.innerHTML="";
- for(let n=1;n<=seasonCount;n++)g.append(seasonCard(n));
-}
-function openSeason(n){
- lastSeason=n;showPage("episodes");
- document.getElementById("episodeHeading").textContent="Season "+n;
- document.getElementById("seasonDescription").textContent="Select an episode from Season "+n+".";
+
+function openSeason(n,eraKey="willfilm"){
+ lastSeason=n;
+ lastEra=eraKey;
+ const cfg=eraConfig[eraKey]||eraConfig.willfilm;
+ const s=series();
+ showPage("episodes");
+ document.getElementById("episodeHeading").textContent=cfg.prefix+" "+n;
+ document.getElementById("seasonDescription").textContent="Select an episode from "+s.tag+" · "+cfg.prefix+" "+n+".";
  const g=document.getElementById("episodeGrid");g.innerHTML="";
  for(let e=1;e<=10;e++){
   const d=document.createElement("div");d.className="card";
-  d.innerHTML=`<div class="card-art">${String(e).padStart(2,"0")}</div><div class="card-info">Episode ${e}<small>Season ${n} · NINJAGO</small></div>`;
-  d.onclick=()=>openDetails(n,e);g.append(d);
+  d.innerHTML=`<div class="card-art">${String(e).padStart(2,"0")}</div><div class="card-info">Episode ${e}<small>${cfg.prefix} ${n} · ${s.tag}</small></div>`;
+  d.onclick=()=>openDetails(n,e,eraKey);g.append(d);
  }
 }
-function openDetails(s,e){
- selected={season:s,episode:e,key:"s"+s+"e"+e};
+
+function openDetails(sNum,eNum,eraKey="willfilm"){
+ const cfg=eraConfig[eraKey]||eraConfig.willfilm;
+ const label=cfg.prefix+" "+sNum;
+ const ser=series();
+ selected={season:sNum,episode:eNum,era:eraKey,label,seriesTag:ser.tag,key:eraKey+"_s"+sNum+"e"+eNum};
  const a=account();
  a.recent=a.recent.filter(x=>x.key!==selected.key);
  a.recent.unshift({...selected,watchedAt:Date.now()});a.recent=a.recent.slice(0,60);
  persist();
  showPage("details");
- document.getElementById("detailTitle").textContent="Season "+s+" · Episode "+e;
+ document.getElementById("detailTitle").textContent=label+" · Episode "+eNum;
  document.getElementById("detailDesc").textContent="This episode has been added to your recently viewed list.";
- document.getElementById("detailMeta").textContent="NINJAGO · Season "+s+" · Episode "+e;
+ document.getElementById("detailMeta").textContent=ser.tag+" · "+label+" · Episode "+eNum;
  updateFavoriteButton();
 }
+
 function toggleFavorite(){
  if(!selected)return;
  const a=account(),i=a.favorites.findIndex(x=>x.key===selected.key);
  if(i>=0)a.favorites.splice(i,1);else a.favorites.unshift({...selected});
  persist();updateFavoriteButton();renderProfileCollection();
 }
+
 function updateFavoriteButton(){
  if(!selected)return;
  const yes=account().favorites.some(x=>x.key===selected.key);
  document.getElementById("favoriteButton").textContent=yes?"♥ Added to Favorites":"♡ Add to Favorites";
 }
+
 function profileTab(tab){
  profileSection=tab;
  document.getElementById("favTab").classList.toggle("active",tab==="favorites");
  document.getElementById("recentTab").classList.toggle("active",tab==="recent");
  renderProfileCollection();
 }
+
 function renderProfileCollection(){
  const g=document.getElementById("profileGrid");g.innerHTML="";
  const data=profileSection==="favorites"?account().favorites:account().recent;
@@ -562,56 +1460,78 @@ function renderProfileCollection(){
  document.getElementById("profileEmpty").style.display=data.length?"none":"block";
  document.getElementById("profileEmpty").textContent=profileSection==="favorites"?"No favorites yet. Add episodes to your collection.":"Your viewing history is empty.";
  data.forEach(x=>{
+  const lbl=x.label||("Season "+x.season);
+  const tag=x.seriesTag||series().tag;
   const d=document.createElement("div");d.className="profile-item";
-  d.innerHTML=`<strong>Season ${x.season} · Episode ${x.episode}</strong><small>NINJAGO</small>`;
-  d.onclick=()=>openDetails(x.season,x.episode);g.append(d);
+  d.innerHTML=`<strong>${lbl} · Episode ${x.episode}</strong><small>${tag}</small>`;
+  d.onclick=()=>openDetails(x.season,x.episode,x.era||"willfilm");g.append(d);
  });
 }
-function renderProfile(){renderProfileCollection()}
+
 function doSearch(){
  const q=document.getElementById("searchInput").value.trim().toLowerCase();
  const g=document.getElementById("searchResults");g.innerHTML="";
- let count=0;
- for(let s=1;s<=seasonCount;s++){
-  if(("season "+s+" ninjago").includes(q)){
-   const d=document.createElement("div");d.className="result";
-   d.innerHTML=`<strong>Season ${s}</strong><span>NINJAGO · Season Collection</span>`;
-   d.onclick=()=>openSeason(s);g.append(d);count++;
-  }
-  for(let e=1;e<=10;e++){
-   if(("season "+s+" episode "+e+" ninjago").includes(q)){
-    const d=document.createElement("div");d.className="result";
-    d.innerHTML=`<strong>Season ${s} · Episode ${e}</strong><span>Episode</span>`;
-    d.onclick=()=>openDetails(s,e);g.append(d);count++;
-   }
-  }
+ const s=series();
+ if(!q){
+  document.getElementById("searchEmpty").style.display="block";
+  document.getElementById("searchEmpty").textContent="Start typing to search.";
+  return;
  }
+ let count=0;
+ Object.entries(eraConfig).forEach(([eraKey,cfg])=>{
+  cfg.seasons.forEach(secNum=>{
+   if(eraKey==="dr"&&secNum===5)return;
+   const title=cfg.prefix+" "+secNum;
+   if((title+" "+s.tag+" "+cfg.title).toLowerCase().includes(q)){
+    const d=document.createElement("div");d.className="result";
+    d.innerHTML=`<strong>${title}</strong><span>${s.tag} · ${cfg.title}</span>`;
+    d.onclick=()=>openSeason(secNum,eraKey);g.append(d);count++;
+   }
+   for(let e=1;e<=10;e++){
+    if((title+" episode "+e+" "+s.tag).toLowerCase().includes(q)){
+     const d=document.createElement("div");d.className="result";
+     d.innerHTML=`<strong>${title} · Episode ${e}</strong><span>${s.tag} · Episode</span>`;
+     d.onclick=()=>openDetails(secNum,e,eraKey);g.append(d);count++;
+    }
+   }
+  });
+ });
  document.getElementById("searchEmpty").style.display=count?"none":"block";
- document.getElementById("searchEmpty").textContent=q?"No matching results.":"Start typing to search.";
+ document.getElementById("searchEmpty").textContent=count?"":"No matching results.";
 }
+
 function clearHistory(){
  if(!confirm("Clear this account's viewing history?"))return;
  account().recent=[];persist();renderProfileCollection();
+ showToast("History cleared");
 }
 function resetFavorites(){
  if(!confirm("Clear this account's favorites?"))return;
  account().favorites=[];persist();renderProfileCollection();
+ showToast("Favorites cleared");
 }
 
-/* Countdown to April 1, 2027 */
+/* SYNCHRONIZED COUNTDOWN TO APRIL 1, 2027 (HOME + DR SEASON 5 CARD) */
 function countdown(){
  const target=new Date("2027-04-01T00:00:00").getTime();
  let diff=Math.max(0,target-Date.now());
- const d=Math.floor(diff/86400000);diff%=86400000;
- const h=Math.floor(diff/3600000);diff%=3600000;
- const m=Math.floor(diff/60000);const s=Math.floor(diff%60000/1000);
- document.getElementById("days").textContent=String(d).padStart(3,"0");
- document.getElementById("hours").textContent=String(h).padStart(2,"0");
- document.getElementById("minutes").textContent=String(m).padStart(2,"0");
- document.getElementById("seconds").textContent=String(s).padStart(2,"0");
+ const d=String(Math.floor(diff/86400000)).padStart(3,"0");diff%=86400000;
+ const h=String(Math.floor(diff/3600000)).padStart(2,"0");diff%=3600000;
+ const m=String(Math.floor(diff/60000)).padStart(2,"0");
+ const s=String(Math.floor(diff%60000/1000)).padStart(2,"0");
+
+ document.getElementById("days").textContent=d;
+ document.getElementById("hours").textContent=h;
+ document.getElementById("minutes").textContent=m;
+ document.getElementById("seconds").textContent=s;
+
+ document.querySelectorAll(".cd-d").forEach(el=>el.textContent=d);
+ document.querySelectorAll(".cd-h").forEach(el=>el.textContent=h);
+ document.querySelectorAll(".cd-m").forEach(el=>el.textContent=m);
+ document.querySelectorAll(".cd-s").forEach(el=>el.textContent=s);
 }
 
-/* Swipe across the tab bar without lifting finger */
+/* SWIPE SUPPORT FOR MAIN BOTTOM NAV BAR */
 const nav=document.getElementById("bottomNav");
 let navDragging=false,lastTab="";
 function activateFromPoint(x,y){
@@ -628,11 +1548,37 @@ nav.addEventListener("pointerdown",e=>{
 nav.addEventListener("pointermove",e=>{
  if(navDragging)activateFromPoint(e.clientX,e.clientY);
 });
-function endSwipe(){navDragging=false;lastTab=""}
+
+/* SWIPE SUPPORT FOR COMPACT ERA BAR */
+const eraBar=document.getElementById("eraBar");
+let eraDragging=false,lastSwipedEra="";
+function activateEraFromPoint(x,y){
+ const el=document.elementFromPoint(x,y);
+ const item=el&&el.closest(".era-nav");
+ if(item&&eraBar.contains(item)&&item.dataset.era!==lastSwipedEra){
+  lastSwipedEra=item.dataset.era;selectEra(lastSwipedEra);
+ }
+}
+eraBar.addEventListener("pointerdown",e=>{
+ eraDragging=true;lastSwipedEra="";
+ activateEraFromPoint(e.clientX,e.clientY);
+});
+eraBar.addEventListener("pointermove",e=>{
+ if(eraDragging)activateEraFromPoint(e.clientX,e.clientY);
+});
+
+function endSwipe(){navDragging=false;lastTab="";eraDragging=false;lastSwipedEra=""}
 window.addEventListener("pointerup",endSwipe);
 window.addEventListener("pointercancel",endSwipe);
 
-buildSeasons();applyTheme();renderAccounts();renderProfile();countdown();
+/* INIT APP */
+applySeriesTheme();
+renderSeriesMenu();
+buildEraSeasons("willfilm");
+applyTheme();
+renderAccounts();
+renderProfile();
+countdown();
 setInterval(countdown,1000);
 </script>
 </body>
