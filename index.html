@@ -59,7 +59,7 @@ body.light .glass,body.light .panel,body.light .top-island,
 body.light .bottom,body.light .era-bar,body.light .season-card,
 body.light .series-menu,body.light .modal-card,body.light .profile-card{color:#17233b}
 body.light input,body.light select{color:#17233b;background:rgba(255,255,255,.52);border-color:rgba(255,255,255,.92)}
-body.light .nav,body.light .era-nav{color:rgba(23,35,59,.78)}
+body.light .nav,body.light .era-nav{color:rgba(23,35,59,.82)}
 body.light .nav.active,body.light .era-nav.active{color:#0f172a}
 body.light .nav.active svg{filter:drop-shadow(0 0 6px rgba(15,23,42,.22))}
 body.light .secondary{
@@ -81,26 +81,32 @@ body.light .series-menu,body.light .modal-card{
 }
 body.light .top-island,body.light .bottom,body.light .era-bar{
  background:
-  linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,.10) 50%,rgba(255,255,255,.22));
+  linear-gradient(135deg,rgba(255,255,255,.32),rgba(255,255,255,.08) 50%,rgba(255,255,255,.18));
  border:1px solid rgba(255,255,255,.85);
- backdrop-filter:blur(12px) saturate(190%) brightness(1.06);
- -webkit-backdrop-filter:blur(12px) saturate(190%) brightness(1.06);
+ backdrop-filter:blur(10px) saturate(195%) brightness(1.06);
+ -webkit-backdrop-filter:blur(10px) saturate(195%) brightness(1.06);
  box-shadow:0 14px 36px rgba(15,28,58,.12),inset 0 1.5px 1.5px #fff,inset 0 -1px 1px rgba(160,185,225,.35);
 }
-body.light .glass-pill{
- background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.28));
- border:1px solid #fff;
- box-shadow:0 4px 16px rgba(15,28,58,.12),inset 0 1.5px 1px #fff;
+body.light .glass-lens{
+ background:
+  radial-gradient(135% 110% at 50% 0%,rgba(255,255,255,.78),rgba(255,255,255,.22) 56%,rgba(255,255,255,.48) 100%);
+ border-color:rgba(255,255,255,.96);
+ box-shadow:
+  0 10px 28px rgba(15,28,58,.18),
+  -3px 0 9px rgba(255,59,92,.28),
+  3px 0 9px rgba(0,229,255,.32),
+  inset 0 2px 1.5px #ffffff,
+  inset 0 -2px 2px rgba(120,160,255,.45);
 }
 
 /* CRYSTAL-CLEAR TRANSPARENT LIQUID GLASS */
 .liquid-glass{
- background:linear-gradient(135deg,rgba(255,255,255,.085),rgba(255,255,255,.018) 50%,rgba(255,255,255,.055));
- border:1px solid rgba(255,255,255,.36);
- backdrop-filter:blur(12px) saturate(190%) brightness(1.08);
- -webkit-backdrop-filter:blur(12px) saturate(190%) brightness(1.08);
+ background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.014) 50%,rgba(255,255,255,.048));
+ border:1px solid rgba(255,255,255,.34);
+ backdrop-filter:blur(10px) saturate(195%) brightness(1.08);
+ -webkit-backdrop-filter:blur(10px) saturate(195%) brightness(1.08);
  box-shadow:
-  0 14px 38px rgba(0,0,0,.28),
+  0 14px 38px rgba(0,0,0,.32),
   inset 0 1.5px 1.5px rgba(255,255,255,.72),
   inset 0 -1px 1px rgba(255,255,255,.18);
 }
@@ -120,7 +126,7 @@ header{
 .top-island:active{transform:scale(.97)}
 .top-island:before{
  content:"";position:absolute;top:0;left:10%;right:10%;height:1px;border-radius:inherit;pointer-events:none;
- background:linear-gradient(90deg,transparent,rgba(255,255,255,.88),transparent);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);
 }
 .logo{position:relative;font-size:clamp(22px,5.8vw,28px);font-weight:950;letter-spacing:-1.3px;display:flex;align-items:center}
 .watch{
@@ -475,38 +481,114 @@ select option{background:#17223c;color:white}
 .release h3{margin:0 0 7px;color:var(--accent1);font-size:16px}
 .release p{color:var(--muted);line-height:1.6;margin:0;font-size:14px}
 
-/* SLIDING LIQUID GLASS CAPSULE */
-.glass-pill{
+/* REFERENCE-INSPIRED LIQUID GLASS LENS BUBBLE WITH CHROMATIC PRISM RIM */
+.glass-lens{
  position:absolute;
- top:5px;bottom:5px;left:0;
- border-radius:26px;
+ top:3px;bottom:3px;left:0;
+ border-radius:999px;
  pointer-events:none;
  z-index:1;
  opacity:0;
- background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.06));
- border:1px solid rgba(255,255,255,.58);
- backdrop-filter:blur(10px) saturate(210%) brightness(1.15);
- -webkit-backdrop-filter:blur(10px) saturate(210%) brightness(1.15);
+ overflow:visible;
+ /* Clear transparent core + raised convex glass edge shading */
+ background:
+  radial-gradient(125% 105% at 50% 4%, rgba(255,255,255,.24), rgba(255,255,255,.03) 54%, rgba(255,255,255,.14) 100%);
+ border:1.5px solid rgba(255,255,255,.78);
+ backdrop-filter:blur(6px) saturate(235%) contrast(1.06) brightness(1.12);
+ -webkit-backdrop-filter:blur(6px) saturate(235%) contrast(1.06) brightness(1.12);
+ /* Chromatic aberration / rainbow-prism edge dispersion + raised specular boundary */
  box-shadow:
-  0 4px 16px rgba(0,0,0,.18),
-  inset 0 1.5px 1px rgba(255,255,255,.88),
-  inset 0 -1px 1px rgba(255,255,255,.24);
+  0 8px 24px rgba(0,0,0,.42),
+  -3.5px 0 8px rgba(255,64,102,.34),
+  -1.5px 0 5px rgba(255,176,46,.24),
+  1.5px 0 5px rgba(125,108,255,.26),
+  3.5px 0 8px rgba(48,224,255,.36),
+  0 -2.5px 7px rgba(120,220,255,.28),
+  0 2.5px 7px rgba(255,110,190,.24),
+  inset 0 2px 1.5px rgba(255,255,255,.92),
+  inset 0 -2px 2px rgba(255,255,255,.45),
+  inset 3px 0 5px rgba(255,75,115,.22),
+  inset -3px 0 5px rgba(55,225,255,.24);
  transition:
-  transform .44s cubic-bezier(.22,1.35,.36,1),
-  width .38s cubic-bezier(.22,1.35,.36,1),
-  opacity .24s ease;
- will-change:transform,width;
+  transform .42s cubic-bezier(.2,1.38,.32,1),
+  width .36s cubic-bezier(.2,1.38,.32,1),
+  height .36s cubic-bezier(.2,1.38,.32,1),
+  top .36s cubic-bezier(.2,1.38,.32,1),
+  opacity .22s ease,
+  box-shadow .25s ease;
+ will-change:transform,width,height,top;
 }
-.glass-pill.visible{opacity:1}
-.glass-pill.dragging{
- transition:opacity .18s ease;
+
+/* Top glossy crescent specular highlight inside the lens */
+.glass-lens::before{
+ content:"";
+ position:absolute;
+ top:2px;left:12%;right:12%;height:42%;
+ border-radius:999px;
+ pointer-events:none;
+ background:linear-gradient(
+  180deg,
+  rgba(255,255,255,.46) 0%,
+  rgba(255,255,255,.10) 65%,
+  transparent 100%
+ );
+}
+
+/* Prismatic rainbow dispersion ring around the curved lens boundary */
+.glass-lens::after{
+ content:"";
+ position:absolute;
+ inset:-2px;
+ border-radius:inherit;
+ pointer-events:none;
+ padding:2px;
+ background:linear-gradient(
+  105deg,
+  rgba(255,68,108,.62) 0%,
+  rgba(255,188,52,.45) 18%,
+  rgba(80,255,180,.22) 36%,
+  rgba(64,224,255,.68) 54%,
+  rgba(148,112,255,.65) 76%,
+  rgba(255,78,168,.62) 100%
+ );
+ -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;
+ mask-composite:exclude;
+ opacity:.72;
+ transition:opacity .25s ease;
+}
+
+.glass-lens.visible{opacity:1}
+
+/* Raised, puffed glass bubble while sliding/dragging finger */
+.glass-lens.dragging{
+ top:-2px;
+ bottom:-2px;
+ backdrop-filter:blur(8px) saturate(265%) contrast(1.1) brightness(1.16);
+ -webkit-backdrop-filter:blur(8px) saturate(265%) contrast(1.1) brightness(1.16);
+ box-shadow:
+  0 14px 34px rgba(0,0,0,.55),
+  -5px 0 12px rgba(255,62,104,.52),
+  -2.5px 0 7px rgba(255,186,48,.36),
+  2.5px 0 7px rgba(138,105,255,.38),
+  5px 0 12px rgba(42,226,255,.55),
+  0 -3.5px 10px rgba(110,226,255,.42),
+  0 3.5px 10px rgba(255,105,195,.36),
+  inset 0 2.5px 2px rgba(255,255,255,.98),
+  inset 0 -2.5px 2.5px rgba(255,255,255,.55),
+  inset 4.5px 0 7px rgba(255,72,115,.34),
+  inset -4.5px 0 7px rgba(52,226,255,.36);
+ transition:opacity .16s ease, box-shadow .16s ease;
+}
+.glass-lens.dragging::after{
+ opacity:1;
 }
 
 /* DETACHED ERA BAR ABOVE BOTTOM BAR (WILFILM | WILDBRAIN | DR) */
 .era-bar{
  position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
- width:min(360px,calc(100% - 76px));padding:5px;border-radius:30px;
- display:flex;justify-content:space-between;align-items:center;gap:4px;z-index:998;overflow:hidden;
+ width:min(360px,calc(100% - 76px));padding:5px;border-radius:999px;
+ display:flex;justify-content:space-between;align-items:center;gap:4px;z-index:998;overflow:visible;
  touch-action:none;
 }
 .era-bar:before{
@@ -515,40 +597,43 @@ select option{background:#17223c;color:white}
 }
 .era-nav{
  position:relative;z-index:2;flex:1;text-align:center;padding:8px 6px;
- border-radius:24px;color:#ffffff;opacity:.82;font-size:11px;font-weight:850;letter-spacing:.3px;
- cursor:pointer;transition:opacity .22s ease,transform .2s ease,text-shadow .22s ease;user-select:none;-webkit-user-select:none;
+ border-radius:999px;color:#ffffff;opacity:.84;font-size:11px;font-weight:850;letter-spacing:.3px;
+ cursor:pointer;transition:opacity .22s ease,transform .22s ease,text-shadow .22s ease;user-select:none;-webkit-user-select:none;
 }
 .era-nav.active{
- color:#ffffff;opacity:1;
- text-shadow:0 0 10px rgba(255,255,255,.6);
+ color:#ffffff;opacity:1;transform:scale(1.04);
+ text-shadow:0 0 10px rgba(255,255,255,.65);
 }
 
 /* FOUR ITEM CRYSTAL LIQUID GLASS BOTTOM TAB BAR */
 .bottom{
  position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
- width:min(640px,calc(100% - 20px));padding:6px;border-radius:38px;
- display:flex;justify-content:space-around;align-items:stretch;z-index:999;overflow:hidden;
+ width:min(640px,calc(100% - 20px));padding:6px;border-radius:999px;
+ display:flex;justify-content:space-around;align-items:stretch;z-index:999;overflow:visible;
  touch-action:none;
 }
 .bottom:before{
  content:"";position:absolute;top:0;left:10%;right:10%;height:1px;pointer-events:none;border-radius:inherit;
  background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);
 }
-.bottom .glass-pill{
- top:6px;bottom:6px;border-radius:30px;
+.bottom .glass-lens{
+ top:4px;bottom:4px;border-radius:999px;
+}
+.bottom .glass-lens.dragging{
+ top:-2px;bottom:-2px;
 }
 .nav{
  position:relative;z-index:2;flex:1;min-width:0;text-align:center;padding:9px 2px;
- border-radius:28px;color:#ffffff;opacity:.82;font-size:10px;font-weight:800;cursor:pointer;
+ border-radius:999px;color:#ffffff;opacity:.84;font-size:10px;font-weight:800;cursor:pointer;
  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
- transition:opacity .22s ease,transform .2s ease,text-shadow .22s ease;user-select:none;-webkit-user-select:none;
+ transition:opacity .22s ease,transform .22s ease,text-shadow .22s ease;user-select:none;-webkit-user-select:none;
 }
-.nav svg{width:22px;height:22px;display:block;color:#ffffff;transition:transform .25s cubic-bezier(.22,1.35,.36,1),filter .25s ease}
+.nav svg{width:22px;height:22px;display:block;color:#ffffff;transition:transform .25s cubic-bezier(.2,1.38,.32,1),filter .25s ease}
 .nav.active{
  color:#ffffff;opacity:1;
  text-shadow:0 0 10px rgba(255,255,255,.55);
 }
-.nav.active svg{filter:drop-shadow(0 0 8px rgba(255,255,255,.6));transform:translateY(-1.5px) scale(1.06)}
+.nav.active svg{filter:drop-shadow(0 0 8px rgba(255,255,255,.65));transform:translateY(-1.5px) scale(1.08)}
 
 /* TOAST NOTIFICATION */
 .toast{
@@ -703,7 +788,7 @@ select option{background:#17223c;color:white}
 
  <div class="settings-panel">
   <h3>Update history</h3>
-  <div class="release"><h3>G.3 · Current</h3><p>Crystal-clear transparent Liquid Glass bars with low-blur specular rim highlights, pure white bottom navigation icons and labels, and subtle layout &amp; glass border polish.</p></div>
+  <div class="release"><h3>G.3 · Current</h3><p>Prismatic Liquid Glass lens bubble with chromatic edge dispersion, raised magnifying glass rim, clear transparent center, pure white navigation icons/labels, and subtle visual polish.</p></div>
   <div class="release"><h3>G.2</h3><p>Fluid finger-tracking Liquid Glass capsule animations with velocity stretch on both bottom bars, ultra-transparent crystal glass surfaces, detached Wilfilm / Wildbrain / DR era switcher, and Profile Studio (custom photo/emoji avatar, banner presets/upload, name &amp; bio).</p></div>
   <div class="release"><h3>G.1</h3><p>Interactive LEGO series switcher in the top island, compact Era bar (Wilfilm, Wildbrain, DR with Season 5 countdown) and streamlined 4-item bottom dock.</p></div>
   <div class="release"><h3>V0.5</h3><p>Countdown home, separate search, redesigned season cards, swipeable glass navigation, local account switching and three appearance modes.</p></div>
@@ -795,7 +880,7 @@ select option{background:#17223c;color:white}
 
 <!-- DETACHED ERA BAR ABOVE BOTTOM BAR (WILFILM | WILDBRAIN | DR) -->
 <nav class="era-bar liquid-glass" id="eraBar" aria-label="Era Selector">
- <div class="glass-pill" id="eraPill"></div>
+ <div class="glass-lens" id="eraLens"></div>
  <div class="era-nav" data-era="wilfilm">Wilfilm</div>
  <div class="era-nav" data-era="wildbrain">Wildbrain</div>
  <div class="era-nav" data-era="dr">DR</div>
@@ -803,7 +888,7 @@ select option{background:#17223c;color:white}
 
 <!-- FOUR ITEM CRYSTAL LIQUID GLASS BOTTOM TAB BAR -->
 <nav class="bottom liquid-glass" id="bottomNav" aria-label="Main Navigation">
- <div class="glass-pill visible" id="bottomPill"></div>
+ <div class="glass-lens visible" id="bottomLens"></div>
  <div class="nav active" data-tab="home">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>Home
  </div>
@@ -1088,11 +1173,11 @@ function applySeriesTheme(){
  document.getElementById("detailSeriesTag").textContent=s.tag+" COLLECTION";
 }
 
-/* LIQUID GLASS SLIDING CAPSULE CONTROLLER */
-function snapPillToItem(barEl, pillEl, itemEl, show = true){
- if(!barEl || !pillEl) return;
+/* REFERENCE-INSPIRED LIQUID GLASS LENS BUBBLE CONTROLLER */
+function snapLensToItem(barEl, lensEl, itemEl, show = true){
+ if(!barEl || !lensEl) return;
  if(!itemEl || !show){
-  pillEl.classList.remove("visible");
+  lensEl.classList.remove("visible", "dragging");
   return;
  }
  const barRect = barEl.getBoundingClientRect();
@@ -1100,15 +1185,15 @@ function snapPillToItem(barEl, pillEl, itemEl, show = true){
  if(!barRect.width || !itemRect.width) return;
  const left = itemRect.left - barRect.left;
  const width = itemRect.width;
- pillEl.classList.remove("dragging");
- pillEl.style.width = width + "px";
- pillEl.style.transform = `translate3d(${left}px, 0, 0) scaleX(1) scaleY(1)`;
- pillEl.classList.add("visible");
+ lensEl.classList.remove("dragging");
+ lensEl.style.width = width + "px";
+ lensEl.style.transform = `translate3d(${left}px, 0, 0) scale(1)`;
+ lensEl.classList.add("visible");
 }
 
-function setupLiquidBar({ barId, pillId, itemSelector, dataAttr, onSelect, hideWhenUnselected = false }){
+function setupLiquidLensBar({ barId, lensId, itemSelector, dataAttr, onSelect, hideWhenUnselected = false }){
  const bar = document.getElementById(barId);
- const pill = document.getElementById(pillId);
+ const lens = document.getElementById(lensId);
  const items = Array.from(bar.querySelectorAll(itemSelector));
  let dragging = false;
  let lastX = 0;
@@ -1119,15 +1204,17 @@ function setupLiquidBar({ barId, pillId, itemSelector, dataAttr, onSelect, hideW
   return items.find(el => el.dataset[dataAttr] === val) || null;
  }
 
- function movePillContinuous(clientX){
+ function moveLensContinuous(clientX){
   const barRect = bar.getBoundingClientRect();
   const sampleRect = items[0].getBoundingClientRect();
-  const pillW = sampleRect.width;
-  const pad = 5;
+  const baseW = sampleRect.width;
+  /* Slightly enlarged bubble lens when pressed/sliding like reference image */
+  const puffW = Math.min(barRect.width - 8, baseW * 1.07);
+  const pad = 4;
   const minX = pad;
-  const maxX = Math.max(pad, barRect.width - pillW - pad);
+  const maxX = Math.max(pad, barRect.width - puffW - pad);
 
-  let targetX = clientX - barRect.left - pillW / 2;
+  let targetX = clientX - barRect.left - puffW / 2;
   targetX = Math.max(minX, Math.min(maxX, targetX));
 
   const now = performance.now();
@@ -1136,13 +1223,13 @@ function setupLiquidBar({ barId, pillId, itemSelector, dataAttr, onSelect, hideW
   lastX = clientX;
   lastTime = now;
 
-  const speed = Math.min(Math.abs(vx), 2.2);
-  const scaleX = 1 + speed * 0.14;
-  const scaleY = 1 - speed * 0.05;
+  const speed = Math.min(Math.abs(vx), 2.0);
+  const scaleX = 1.05 + speed * 0.11;
+  const scaleY = 1.07 - speed * 0.04;
 
-  pill.classList.add("dragging", "visible");
-  pill.style.width = pillW + "px";
-  pill.style.transform = `translate3d(${targetX}px, 0, 0) scaleX(${scaleX.toFixed(3)}) scaleY(${scaleY.toFixed(3)})`;
+  lens.classList.add("dragging", "visible");
+  lens.style.width = puffW + "px";
+  lens.style.transform = `translate3d(${targetX}px, 0, 0) scaleX(${scaleX.toFixed(3)}) scaleY(${scaleY.toFixed(3)})`;
 
   let closest = items[0];
   let bestDist = Infinity;
@@ -1168,12 +1255,12 @@ function setupLiquidBar({ barId, pillId, itemSelector, dataAttr, onSelect, hideW
   lastTime = performance.now();
   currentHoverValue = null;
   if(bar.setPointerCapture) bar.setPointerCapture(e.pointerId);
-  movePillContinuous(e.clientX);
+  moveLensContinuous(e.clientX);
  });
 
  bar.addEventListener("pointermove", e => {
   if(!dragging) return;
-  movePillContinuous(e.clientX);
+  moveLensContinuous(e.clientX);
  });
 
  function finishDrag(e){
@@ -1184,7 +1271,7 @@ function setupLiquidBar({ barId, pillId, itemSelector, dataAttr, onSelect, hideW
   }
   const activeItem = bar.querySelector(itemSelector + ".active") || items[0];
   const val = activeItem.dataset[dataAttr];
-  snapPillToItem(bar, pill, activeItem, true);
+  snapLensToItem(bar, lens, activeItem, true);
   onSelect(val, false);
  }
 
@@ -1194,9 +1281,9 @@ function setupLiquidBar({ barId, pillId, itemSelector, dataAttr, onSelect, hideW
  window.addEventListener("resize", () => {
   const activeItem = bar.querySelector(itemSelector + ".active");
   if(activeItem){
-   snapPillToItem(bar, pill, activeItem, true);
+   snapLensToItem(bar, lens, activeItem, true);
   } else if(!hideWhenUnselected){
-   snapPillToItem(bar, pill, items[0], true);
+   snapLensToItem(bar, lens, items[0], true);
   }
  });
 
@@ -1204,7 +1291,7 @@ function setupLiquidBar({ barId, pillId, itemSelector, dataAttr, onSelect, hideW
   sync(val){
    const target = itemByValue(val);
    items.forEach(it => it.classList.toggle("active", it === target));
-   snapPillToItem(bar, pill, target, Boolean(target));
+   snapLensToItem(bar, lens, target, Boolean(target));
   }
  };
 }
@@ -1655,25 +1742,25 @@ function countdown(){
 /* SAFE INITIALIZATION */
 function initApp(){
  try {
-  bottomBarCtrl = setupLiquidBar({
+  bottomBarCtrl = setupLiquidLensBar({
    barId: "bottomNav",
-   pillId: "bottomPill",
+   lensId: "bottomLens",
    itemSelector: ".nav",
    dataAttr: "tab",
    hideWhenUnselected: true,
    onSelect: (tab, isScrubbing) => showPage(tab, isScrubbing)
   });
 
-  eraBarCtrl = setupLiquidBar({
+  eraBarCtrl = setupLiquidLensBar({
    barId: "eraBar",
-   pillId: "eraPill",
+   lensId: "eraLens",
    itemSelector: ".era-nav",
    dataAttr: "era",
    hideWhenUnselected: true,
    onSelect: (era, isScrubbing) => selectEra(era, isScrubbing)
   });
  } catch (err) {
-  console.warn("Liquid bar init fallback:", err);
+  console.warn("Liquid lens bar init fallback:", err);
  }
 
  try { applySeriesTheme(); } catch (err) { console.warn(err); }
